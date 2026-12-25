@@ -178,6 +178,22 @@
   },
   {
    "asignatura": "ingenieria-estructural",
+   "titulo": "Hoja rápida: los tres problemas del examen",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "paginas": 2,
+   "archivo": "pdf/ingenieria-estructural/hoja-rapida.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Hoja rápida: fórmulas y pasos",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "paginas": 2,
+   "archivo": "pdf/procesos-quimicos/hoja-rapida.pdf"
+  },
+  {
+   "asignatura": "ingenieria-estructural",
    "titulo": "Bloque 1: hiperestatismo, Mohr y temperatura",
    "tema": "Tema 1. Procedimientos de análisis",
    "tipo": "apuntes",
