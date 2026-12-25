@@ -177,7 +177,7 @@ p+.par{margin-top:20px}
 #hero .subir{background:#fff;color:#14142b;font-weight:600;border-radius:12px;padding:0 20px;min-height:48px;margin-top:16px;display:inline-flex;align-items:center;gap:10px}
 .subir svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pri{background:var(--btn);color:#fff;font-weight:600;padding:0 24px;min-height:50px;justify-self:start}.pri:disabled{opacity:.6}
-.env>.msj{color:var(--ink);font-weight:500}.msj:empty{display:none}
+.env>.msj{color:var(--ink);font-weight:500}.msj:empty,.peso:empty{display:none}.peso{color:var(--mut);margin-top:-8px}.msj span{display:block}.msj progress{width:100%;height:10px;margin-top:12px;accent-color:var(--btn)}
 .miel{position:absolute;left:-9999px;width:1px;height:1px}
 .nada{color:var(--mut);font-size:16px;align-self:center}
 .notas{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);display:grid;gap:7px;font-size:16px;max-width:74ch}
@@ -455,26 +455,41 @@ function vTemas(a,x,ds){
 // Compañeros: lo aportado y ya revisado, y el envío al buzón privado (un script de Google; ver buzon/).
 const MAXMB=15;
 async function envia(o){const r=await fetch(datos.buzon,{method:'POST',body:JSON.stringify(o)}),j=await r.json();if(!j.ok)throw Error(j.error||'')}
+// El navegador no deja saber cuánto lleva subido a Google sin una petición previa que Google rechaza. Al elegir
+// el archivo se mide la conexión con dos envíos que el buzón descarta (campo trampa), y el avance se estima.
+let ritmo=null,midiendo=null; // segundos por MB enviado
+const mide=()=>midiendo??=(async()=>{const t=async n=>{const a=performance.now();await fetch(datos.buzon,{method:'POST',body:JSON.stringify({web:'medida',r:'x'.repeat(n)})});return(performance.now()-a)/1000};
+  try{const a=await t(10),b=await t(262144);ritmo=Math.min(60,Math.max(.3,(b-a)*4))}catch{midiendo=null}})();
+const previsto=n=>ritmo&&3+n*4/3/1048576*(ritmo+.2),tarda=s=>s<10?'unos segundos':s<55?'unos '+Math.round(s/10)*10+' segundos':s<90?'cerca de 1 minuto':'unos '+Math.round(s/60)+' minutos';
+function avance(m,n){
+  const barra=el('progress',{max:100}),t=el('span'),ini=performance.now();barra.setAttribute('aria-label','Avance estimado del envío');m.replaceChildren(t,barra);let pant;navigator.wakeLock?.request('screen').then(w=>{pant=w;if(!tic)w.release()}).catch(()=>{});
+  const pon=()=>{const s=(performance.now()-ini)/1000,p=previsto(n),q=p-s;
+    if(p)barra.value=q>0?92*s/p:92+7*(1-p/s);
+    const x=!p?'Enviando…':q>4?'Enviando. Tiempo restante: '+tarda(q)+'.':s>p*1.3+5?'Sigue enviándose. Tu conexión va más lenta de lo previsto.':'Terminando de enviar…';if(t.dataset.x!==x){t.dataset.x=x;t.textContent=x+' No cierres la página.'}};
+  let tic=setInterval(pon,300);pon();return()=>{clearInterval(tic);tic=0;pant?.release()}}
 function formulario(titulo,intro,campos,boton,prepara){
   const f=el('form',{className:'env',noValidate:true}),b=el('button',{className:'pri',textContent:boton}),m=el('p',{className:'msj'}),miel=el('input',{name:'web',tabIndex:-1,autocomplete:'off',className:'miel'});
   m.setAttribute('role','status');miel.setAttribute('aria-hidden','true');
   f.append(el('h3',{textContent:titulo}),par(intro),...campos,miel,b,m);
-  f.onsubmit=async e=>{e.preventDefault();m.textContent='';
+  f.onsubmit=async e=>{e.preventDefault();m.textContent='';let para;
     try{const o=await prepara();if(typeof o==='string'){m.textContent=o;return}
-      b.disabled=true;m.textContent='Enviando… No cierres la página.';await envia({...o,web:miel.value});f.reset();m.textContent='Enviado. Gracias. Se revisará antes de publicarlo.'}
-    catch(x){console.warn(x);m.textContent='No se ha podido enviar. '+(x.message&&!/fetch|load|JSON/i.test(x.message)?x.message:'Prueba otra vez en un rato.')}finally{b.disabled=false}};
+      b.disabled=true;if(o.pdf){para=avance(m,o.pdf.length*.75);m.scrollIntoView({block:'nearest'})}else m.textContent='Enviando…';await envia({...o,web:miel.value});f.reset();m.textContent='Enviado. Gracias. Se revisará antes de publicarlo.'}
+    catch(x){console.warn(x);m.textContent='No se ha podido enviar. '+(x.message&&!/fetch|load|JSON/i.test(x.message)?x.message:'Prueba otra vez en un rato.')}finally{para?.();b.disabled=false}};
   return f}
 const rotulo=(t,c)=>el('label',{className:'cam'},t,c);
 function vCompaneros(a,ap,ds){
   const out=[el('h3',{className:'sub',textContent:'Aportaciones de compañeros'}),ap.length?el('div',{className:'docs'},...ap.map(d=>fila(d))):par('Todavía no hay ninguna. La primera puede ser la tuya.')];
   if(!datos.buzon)return out;
   const pdf=el('input',{type:'file',accept:'application/pdf,.pdf'}),ti=el('input',{maxLength:100,autocomplete:'off'}),no=el('textarea',{maxLength:800,rows:3});
+  const peso=el('small',{className:'peso'});peso.setAttribute('role','status');
+  pdf.onchange=async()=>{const f=pdf.files[0];peso.textContent='';if(!f||f.size>MAXMB*1048576){if(f)peso.textContent='Pesa más de '+MAXMB+' MB. Prueba con una versión más ligera.';return}
+    const mb='Pesa '+(f.size/1048576).toLocaleString('es',{maximumFractionDigits:1})+' MB.';peso.textContent=mb;await mide();if(pdf.files[0]===f&&ritmo)peso.textContent=mb+' Con tu conexión tardará '+tarda(previsto(f.size))+'.'};
   const fd=formulario('Subir apuntes','PDF de hasta '+MAXMB+' MB. No hace falta cuenta. Se revisa antes de publicarlo, y puede que no se publique.',
-    [rotulo('Archivo PDF',pdf),rotulo('Título',ti),rotulo('Qué es o de dónde sale (opcional)',no)],'Enviar documento',async()=>{
+    [rotulo('Archivo PDF',pdf),peso,rotulo('Título',ti),rotulo('Qué es o de dónde sale (opcional)',no)],'Enviar documento',async()=>{
       const f=pdf.files[0];if(!f)return 'Elige un archivo PDF.';if(f.size>MAXMB*1048576)return 'El archivo pasa de '+MAXMB+' MB.';
       if(await f.slice(0,5).text()!=='%PDF-')return 'Ese archivo no es un PDF.';if(!ti.value.trim())return 'Ponle un título.';
       const d=await new Promise((s,n)=>{const l=new FileReader();l.onload=()=>s(l.result);l.onerror=()=>n(Error('No se puede leer el archivo.'));l.readAsDataURL(f)});
-      return {tipo:'documento',asignatura:a.id,titulo:ti.value.trim(),nota:no.value.trim(),pdf:d.slice(d.indexOf(',')+1)}});fd.id='subir';out.push(fd);
+      return {tipo:'documento',asignatura:a.id,titulo:ti.value.trim(),nota:no.value.trim(),pdf:d.slice(d.indexOf(',')+1)}});fd.id='subir';fd.addEventListener('reset',()=>peso.textContent='');out.push(fd);
   const cu=el('select',{},el('option',{value:'',textContent:'La página en general'}),...ds.map(d=>el('option',{value:d.archivo,textContent:d.titulo}))),er=el('textarea',{maxLength:1500,rows:4});
   out.push(formulario('Avisar de un error','Di en qué página está y qué debería poner.',[rotulo('Dónde está',cu),rotulo('Qué está mal',er)],'Enviar aviso',async()=>er.value.trim()?{tipo:'error',asignatura:a.id,titulo:cu.value,nota:er.value.trim()}:'Escribe qué está mal.'));
   return out}
