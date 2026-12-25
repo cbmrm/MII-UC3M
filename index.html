@@ -468,15 +468,15 @@ const rotulo=(t,c)=>el('label',{className:'cam'},t,c);
 function vCompaneros(a,ap,ds){
   const out=[el('h3',{className:'sub',textContent:'Aportaciones de compañeros'}),ap.length?el('div',{className:'docs'},...ap.map(d=>fila(d))):par('Todavía no hay ninguna. La primera puede ser la tuya.')];
   if(!datos.buzon)return out;
-  const pdf=el('input',{type:'file',accept:'application/pdf,.pdf'}),ti=el('input',{maxLength:100,autocomplete:'off'}),no=el('textarea',{maxLength:800,rows:3}),ok=el('input',{type:'checkbox'});
+  const pdf=el('input',{type:'file',accept:'application/pdf,.pdf'}),ti=el('input',{maxLength:100,autocomplete:'off'}),no=el('textarea',{maxLength:800,rows:3});
   const fd=formulario('Subir apuntes','PDF de hasta '+MAXMB+' MB. No hace falta cuenta. Se revisa antes de publicarlo, y puede que no se publique.',
-    [rotulo('Archivo PDF',pdf),rotulo('Título',ti),rotulo('Qué es o de dónde sale (opcional)',no),el('label',{className:'est'},ok,'No lleva nombres, correos ni otros datos personales de alumnos')],'Enviar documento',async()=>{
+    [rotulo('Archivo PDF',pdf),rotulo('Título',ti),rotulo('Qué es o de dónde sale (opcional)',no)],'Enviar documento',async()=>{
       const f=pdf.files[0];if(!f)return 'Elige un archivo PDF.';if(f.size>MAXMB*1048576)return 'El archivo pasa de '+MAXMB+' MB.';
-      if(await f.slice(0,5).text()!=='%PDF-')return 'Ese archivo no es un PDF.';if(!ti.value.trim())return 'Ponle un título.';if(!ok.checked)return 'Marca la casilla de los datos personales.';
+      if(await f.slice(0,5).text()!=='%PDF-')return 'Ese archivo no es un PDF.';if(!ti.value.trim())return 'Ponle un título.';
       const d=await new Promise((s,n)=>{const l=new FileReader();l.onload=()=>s(l.result);l.onerror=()=>n(Error('No se puede leer el archivo.'));l.readAsDataURL(f)});
       return {tipo:'documento',asignatura:a.id,titulo:ti.value.trim(),nota:no.value.trim(),pdf:d.slice(d.indexOf(',')+1)}});fd.id='subir';out.push(fd);
   const cu=el('select',{},el('option',{value:'',textContent:'La página en general'}),...ds.map(d=>el('option',{value:d.archivo,textContent:d.titulo}))),er=el('textarea',{maxLength:1500,rows:4});
-  out.push(formulario('Avisar de un error','Di en qué página está y qué debería poner. No escribas datos personales.',[rotulo('Dónde está',cu),rotulo('Qué está mal',er)],'Enviar aviso',async()=>er.value.trim()?{tipo:'error',asignatura:a.id,titulo:cu.value,nota:er.value.trim()}:'Escribe qué está mal.'));
+  out.push(formulario('Avisar de un error','Di en qué página está y qué debería poner.',[rotulo('Dónde está',cu),rotulo('Qué está mal',er)],'Enviar aviso',async()=>er.value.trim()?{tipo:'error',asignatura:a.id,titulo:cu.value,nota:er.value.trim()}:'Escribe qué está mal.'));
   return out}
 // Exámenes: simulacro con cronómetro y lista por tema. sim = {doc, fin, resto, min}; resto solo si está en pausa.
 let sim=lee('simulacro')?leeJ('simulacro'):null,saco=null,tac=null,seguro=0;
