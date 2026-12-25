@@ -11,3 +11,5 @@ Campos opcionales de un documento: `solucion` (ruta del PDF resuelto, lo pone en
 Aportaciones: un documento con `aportacion: true` sale solo en la pestaña Compañeros de su asignatura. `buzon` (en `apuntes.json`) es la dirección del script que recibe los envíos; vacía, los formularios no se ven. El código del script está en `buzon/codigo.gs`. En `asignaturas/<id>.json`, `aviso` es una nota destacada arriba de la ficha.
 
 Tras añadir o cambiar un PDF, ejecuta `python3 herramientas/portadas.py` para crear la miniatura de su primera página en `portadas/`.
+
+Exámenes: un documento con `convocatoria` (texto que ordena la lista, como `2025-06`) sale en la pestaña Exámenes en vez de en Temas. `archivo` es el enunciado y `solucion` el PDF resuelto, que no hace falta dar de alta aparte (`paginasSolucion` es su número de páginas). `minutos` es la duración que da el enunciado; sin ella, el simulacro propone 2 horas. `nota` es una advertencia que se ve junto al examen.

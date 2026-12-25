@@ -146,6 +146,13 @@ p+.par{margin-top:20px}
 .pers div{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}
 .pers a{min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
 .pers button{color:var(--blue);font-weight:600;padding:0 6px}
+.par .docs+.docs{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}.par .docs>p{color:var(--mut);font-size:16px}
+.emp>.pri,.emp>.ver{justify-self:start}.emp .cam{max-width:140px}.dos{display:flex;flex-wrap:wrap;gap:10px}.dos .ver{min-height:50px}
+#reloj{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(560px,calc(100vw - 20px));display:flex;align-items:center;gap:6px;background:#0e1230;color:#fff;border-radius:16px;padding:7px 8px 7px 16px;box-shadow:0 0 0 1px #ffffff38,0 10px 28px -8px #000a}
+#reloj b{font:700 26px/1 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#reloj button{padding:0 11px;font-weight:600;font-size:16px;white-space:nowrap}#reloj #rtit{flex:1;overflow:hidden;text-overflow:ellipsis;text-align:start;font-weight:500;font-size:15px}
+#rfin{background:#ffffff2b}#reloj.poco b{color:var(--sol)}#reloj :focus-visible{outline-color:#fff}
+.conReloj footer.w{padding-bottom:110px}.conReloj #hojas{padding-bottom:90px}
 .aviso{background:light-dark(#ffe9e2,#3b1a10);color:light-dark(#5e1c0b,#ffd2c5);border-radius:14px;padding:16px 18px;margin-bottom:24px;font-weight:500}
 .env{background:var(--soft);border-radius:20px;padding:24px;margin-top:24px;display:grid;gap:16px;max-width:680px}
 .env h3{font-size:25px}.env>p{color:var(--mut)}
@@ -221,6 +228,7 @@ footer.w{padding-block:28px max(36px,env(safe-area-inset-bottom));margin-top:48p
 <div id="barra"><button id="volver">Volver</button><strong id="tit"></strong><span id="num"></span><button id="menos" aria-label="Alejar">−</button><button id="mas" aria-label="Acercar">+</button><button id="sol" hidden>Solución</button><button id="entera">Pantalla completa</button><a id="baja" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Descargar</a></div>
 <div id="hojas" tabindex="0" aria-label="Páginas del documento"></div>
 </div>
+<div id="reloj" role="group" aria-label="Simulacro" hidden><b id="rhora"></b><button id="rtit"></button><button id="rpausa"></button><button id="rfin"></button></div>
 <script src="lib/pdf.min.js"></script>
 <script>
 {
@@ -272,7 +280,7 @@ const fecha=f=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(f||'');return m?new Date(
 const ir=h=>()=>{location.hash=h};
 const color=a=>COLORES[Math.max(0,datos.asignaturas.indexOf(a))%COLORES.length];
 const dibujo=(n,id)=>Object.hasOwn(DIBUJOS,id)&&n.insertAdjacentHTML('afterbegin','<svg class="d" viewBox="0 0 108 60" aria-hidden="true">'+DIBUJOS[id]+'</svg>');
-const docsDe=a=>datos.documentos.filter(d=>d.asignatura===a.id).sort((x,y)=>TIPOS.indexOf(norm(x.tipo))-TIPOS.indexOf(norm(y.tipo))||String(x.titulo).localeCompare(String(y.titulo),'es',{numeric:true}));
+const docsDe=a=>datos.documentos.filter(d=>d.asignatura===a.id&&!d.resuelve).sort((x,y)=>TIPOS.indexOf(norm(x.tipo))-TIPOS.indexOf(norm(y.tipo))||String(x.titulo).localeCompare(String(y.titulo),'es',{numeric:true}));
 const cuenta=n=>n?n+(n===1?' documento':' documentos'):'Sin documentos';
 
 // Escenas: capas claras y oscuras sobre el color de cada asignatura. 320 x 200, suelo abajo.
@@ -340,7 +348,7 @@ function pintaInicio(){
   if(document.activeElement?.type!=='date')pintaExamenes();
   if(pal.length){
     const va=s=>pal.every(p=>norm(s).includes(p)),nom=new Map(datos.asignaturas.map(a=>[a.id,a.nombre]));
-    const ds=datos.documentos.filter(d=>va([d.titulo,d.tema,NOMBRE[norm(d.tipo)],nom.get(d.asignatura)].join(' '))),as=datos.asignaturas.filter(a=>va(a.nombre));
+    const ds=datos.documentos.filter(d=>!d.resuelve&&va([d.titulo,d.tema,NOMBRE[norm(d.tipo)],nom.get(d.asignatura)].join(' '))),as=datos.asignaturas.filter(a=>va(a.nombre));
     if(ds.length)out.push(el('section',{className:'cu'},el('h2',{textContent:'Documentos'}),par(cuenta(ds.length)),el('div',{className:'docs'},...ds.map(d=>fila(d,true)))));
     if(as.length)out.push(el('section',{className:'cu'},el('h2',{textContent:'Asignaturas'}),par(''),...reja(as)));
     if(!out.length)out.push(el('div',{className:'vac'},el('h3',{textContent:'No hay resultados'}),par('Prueba con otra palabra del título, del tema o de la asignatura.')));
@@ -357,14 +365,14 @@ $('q').oninput=()=>{recuerda();pintaInicio()};
 
 async function copia(b,t){try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar correo',1800)}
 const enlace=c=>/^[\w.+-]+@[\w.-]+$/.test(c)?el('a',{href:'mailto:'+c,textContent:c}):el('span',{textContent:c});
-const PEST=[['temas','Temas'],['examen','Ejercicios'],['practicas','Prácticas'],['nota','Nota'],['companeros','Compañeros'],['info','Info']];
+const PEST=[['temas','Temas'],['examenes','Exámenes'],['examen','Ejercicios'],['practicas','Prácticas'],['nota','Nota'],['companeros','Compañeros'],['info','Info']];
 async function abreFicha(a){
   if(activa!==a){pestana='temas';orden='temario'}
   activa=a;
   if(!info.has(a.id)){let x={};try{const r=await fetch('asignaturas/'+a.id+'.json',{cache:'no-cache'});if(r.ok)x=await r.json()}catch(e){console.error(a.id,e)}info.set(a.id,x)}
   if(activa===a){const x=info.get(a.id);if(hechos[a.id]&&x.temas){hechos[a.id].total=x.temas.length;hechos[a.id].lista=hechos[a.id].lista.filter(t=>x.temas.some(y=>y.nombre===t))}pintaFicha()}}
 function pintaFicha(){
-  const a=activa,ds=docsDe(a),hay={examen:ds.some(d=>d.solucion),practicas:ds.some(d=>norm(d.tipo)==='practica'),companeros:!!datos.buzon||ds.some(d=>d.aportacion)},pest=PEST.filter(([k])=>hay[k]??true),x=info.get(a.id)||{},c=x.profesorado?.coordinacion;$('ficha').style.setProperty('--c',color(a));
+  const a=activa,ds=docsDe(a),hay={examenes:ds.some(d=>d.convocatoria),examen:ds.some(d=>d.solucion&&!d.convocatoria),practicas:ds.some(d=>norm(d.tipo)==='practica'),companeros:!!datos.buzon||ds.some(d=>d.aportacion)},pest=PEST.filter(([k])=>hay[k]??true),x=info.get(a.id)||{},c=x.profesorado?.coordinacion;$('ficha').style.setProperty('--c',color(a));
   const w=el('div',{className:'w'},el('button',{className:'vol',textContent:'Asignaturas',onclick:ir('inicio')}),el('h1',{textContent:a.nombre}),
     par([(a.curso===2?'Segundo':'Primer')+' año, '+(CUATRI[a.cuatrimestre]||'').toLowerCase(),a.ects+' ECTS',fechaDe(a)&&dias(fechaDe(a))>=0&&'examen: '+faltan(dias(fechaDe(a))).toLowerCase()].filter(Boolean).join(' · ')));
   if(c?.nombre){const b=c.correo&&el('button',{textContent:'Copiar correo'});if(b)b.onclick=()=>copia(b,c.correo);w.append(el('div',{className:'prof'},el('b',{textContent:c.nombre}),c.correo?enlace(c.correo):'',b||''))}
@@ -373,11 +381,11 @@ function pintaFicha(){
 function panel(){
   const a=activa,x=info.get(a.id)||{},todos=docsDe(a),ds=todos.filter(d=>!d.aportacion),pr=ds.filter(d=>norm(d.tipo)==='practica'),te=ds.filter(d=>norm(d.tipo)!=='practica');
   guardaLector();const p=$('panel');p.setAttribute('aria-labelledby','t-'+pestana);
-  p.replaceChildren(...({temas:()=>vTemas(a,x,te),companeros:()=>vCompaneros(a,todos.filter(d=>d.aportacion),ds),examen:()=>vExamen(ds),practicas:()=>vPracticas(pr),nota:()=>vNota(a,x),info:()=>vInfo(a,x)})[pestana]());
+  p.replaceChildren(...({temas:()=>vTemas(a,x,te),companeros:()=>vCompaneros(a,todos.filter(d=>d.aportacion),ds),examenes:()=>vExamenes(a,ds),examen:()=>vExamen(ds),practicas:()=>vPracticas(pr),nota:()=>vNota(a,x),info:()=>vInfo(a,x)})[pestana]());
   if(x.aviso&&pestana!=='info')p.prepend(el('p',{className:'aviso',textContent:x.aviso}))}
 function vTemas(a,x,ds){
   const e=x.examen?.datos?.length&&x.examen.total>0?x.examen:null,veces=t=>e?.datos.find(d=>norm(d.tema)===norm(t.nombre)),out=[];
-  const extra=ds.filter(d=>d.extra),prin=ds.filter(d=>!d.extra);
+  const extra=ds.filter(d=>d.extra),prin=ds.filter(d=>!d.extra&&!d.convocatoria);
   const ts=[...(x.temas||[])],nom=new Set(ts.map(t=>norm(t.nombre)));
   // Empieza por aquí: lo que más cae y los PDF por los que conviene empezar.
   const emp=(x.empieza||[]).map(f=>ds.find(d=>d.archivo===f)).filter(Boolean),caja=[];
@@ -400,7 +408,7 @@ function vTemas(a,x,ds){
     const c=el('input',{type:'checkbox',checked:h.lista.includes(t.nombre)});c.onchange=()=>{h.lista=h.lista.filter(n=>n!==t.nombre);if(c.checked)h.lista.push(t.nombre);h.total=ts.length;guarda('hechos',JSON.stringify(hechos));h.pon()};
     iz.append(el('label',{className:'est'},c,'Estudiado'));
     const suyos=prin.filter(d=>norm(d.tema)===norm(t.nombre));
-    out.push(el('section',{className:'tema'},iz,suyos.length?el('div',{className:'docs'},...suyos.map(d=>fila(d))):el('div',{className:'nada',textContent:extra.some(d=>norm(d.tema)===norm(t.nombre))?'Sus apuntes están en «Más material», al final':'Sin documentos todavía'})))}
+    out.push(el('section',{className:'tema'},iz,suyos.length?el('div',{className:'docs'},...suyos.map(d=>fila(d))):el('div',{className:'nada',textContent:extra.some(d=>norm(d.tema)===norm(t.nombre))?'Sus apuntes están en «Más material», al final':ds.some(d=>d.convocatoria&&norm(d.tema)===norm(t.nombre))?'Sus exámenes están en la pestaña Exámenes':'Sin documentos todavía'})))}
   if(!x.sueltosAntes)out.push(...bSueltos);
   const otros=e?e.datos.filter(d=>!nom.has(norm(d.tema))):[];
   if(otros.length)out.push(el('h3',{className:'sub',textContent:'Qué se pregunta en el examen'}),par(e.base),...otros.map(v=>{const d=el('div',{},el('h3',{textContent:v.tema})),s=el('section',{className:'tema'},d,el('div'));peso(v,s.lastChild);return s}));
@@ -434,9 +442,54 @@ function vCompaneros(a,ap,ds){
   const cu=el('select',{},el('option',{value:'',textContent:'La página en general'}),...ds.map(d=>el('option',{value:d.archivo,textContent:d.titulo}))),er=el('textarea',{maxLength:1500,rows:4});
   out.push(formulario('Avisar de un error','Di en qué página está y qué debería poner. No escribas datos personales.',[rotulo('Dónde está',cu),rotulo('Qué está mal',er)],'Enviar aviso',async()=>er.value.trim()?{tipo:'error',asignatura:a.id,titulo:cu.value,nota:er.value.trim()}:'Escribe qué está mal.'));
   return out}
+// Exámenes: simulacro con cronómetro y lista por tema. sim = {doc, fin, resto, min}; resto solo si está en pausa.
+let sim=lee('simulacro')?leeJ('simulacro'):null,saco=null,tac=null,seguro=0;
+const simHechos=leeJ('simulacros'),SINTIEMPO=120;
+const docDe=f=>datos.documentos.find(d=>d.archivo===f),enSim=d=>!!sim&&sim.doc===d.archivo;
+const guardaSim=()=>{if(sim)guarda('simulacro',JSON.stringify(sim));else try{localStorage.removeItem('simulacro')}catch{}};
+const queda=()=>sim.resto??sim.fin-Date.now();
+const horas=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),d=n=>String(n).padStart(2,'0');return Math.floor(s/3600)+':'+d(Math.floor(s/60)%60)+':'+d(s%60)};
+const enMin=n=>n<60?n+' min':Math.floor(n/60)+' h'+(n%60?' '+n%60+' min':'');
+const repinta=()=>{if(activa&&$('panel')&&pestana==='examenes'){suelta();panel()}};
+function pintaReloj(){
+  const r=$('reloj'),d=sim&&docDe(sim.doc);r.hidden=!d;document.body.classList.toggle('conReloj',!!d);clearInterval(tac);if(!d)return;
+  const h=$('rhora'),p=$('rpausa');$('rtit').textContent=innerWidth<560?'Enunciado':d.titulo;
+  const pon=()=>{const q=queda();h.textContent=q>0?horas(q):'Se acabó';r.classList.toggle('poco',q<=9e5);p.hidden=q<=0;if(q<=0)clearInterval(tac)};
+  p.textContent=sim.resto==null?'Pausa':'Seguir';$('rfin').textContent='Terminar';seguro=0;pon();if(sim.resto==null)tac=setInterval(pon,500)}
+$('rpausa').onclick=()=>{if(sim.resto==null){sim.resto=queda();delete sim.fin}else{sim.fin=Date.now()+sim.resto;delete sim.resto}guardaSim();pintaReloj()};
+$('rtit').onclick=()=>{const d=docDe(sim.doc);if(d)location.hash=idDoc(d)};
+$('rfin').onclick=()=>{if(queda()>0&&Date.now()-seguro>4000){seguro=Date.now();$('rfin').textContent='¿Seguro?';setTimeout(()=>{if(seguro&&Date.now()-seguro>3900)$('rfin').textContent='Terminar'},4000);return}
+  const d=docDe(sim.doc),a=datos.asignaturas.find(x=>x.id===d.asignatura);
+  simHechos[d.archivo]=Math.max(1,Math.round((sim.min*6e4-Math.max(0,queda()))/6e4));guarda('simulacros',JSON.stringify(simHechos));
+  saco={doc:d.archivo,fin:true};sim=null;guardaSim();pintaReloj();pestana='examenes';activa=a;
+  if(!L.hidden){cierra();L.hidden=true;guardaLector()}$('indice').inert=false;$('indice').hidden=false;$('inicio').hidden=true;$('ficha').hidden=false;history.replaceState(null,'','#'+a.id);
+  abreFicha(a).then(()=>{$('simu')?.scrollIntoView({block:'start'});scrollBy(0,-70)})};
+function verSol(d,b){const s=docDe(d.solucion);if(s)b.replaceWith(fila(s))}
+function vExamenes(a,ds){
+  const todos=ds.filter(d=>d.convocatoria),sirven=todos.filter(d=>norm(d.archivo)!==norm(d.solucion||'')&&(d.solucion||d.minutos)),out=[];
+  const saca=()=>{const otros=sirven.filter(d=>d.archivo!==saco?.doc),nuevos=otros.filter(d=>!simHechos[d.archivo]),l=nuevos.length?nuevos:otros.length?otros:sirven;saco={doc:l[Math.floor(Math.random()*l.length)].archivo};panel()};
+  const caja=el('section',{className:'emp',id:'simu'}),d=saco&&sirven.find(x=>x.archivo===saco.doc),nh=sirven.filter(x=>simHechos[x.archivo]).length;
+  const bt=(t,f,c='ver')=>el('button',{className:c,textContent:t,onclick:f}),enCurso=sim&&docDe(sim.doc);
+  if(enCurso)caja.append(el('h3',{textContent:'Simulacro en marcha'}),par(enCurso.titulo+'. El tiempo sigue aunque cierres la página, salvo que lo pongas en pausa.'),bt('Volver al enunciado',ir(idDoc(enCurso)),'pri'));
+  else if(d&&saco.fin){const b=d.solucion&&bt('Ver la solución',()=>verSol(d,b),'pri');caja.append(el('h3',{textContent:'Simulacro terminado'}),par(d.titulo+'. Has tardado '+enMin(simHechos[d.archivo])+'.'),d.nota?par(d.nota):'',b||par('De este examen no tenemos la solución.'),bt('Hacer otro',saca))}
+  else if(d){const i=el('input',{type:'number',min:10,max:300,step:5,value:d.minutos||SINTIEMPO,inputMode:'numeric'});
+    caja.append(el('h3',{textContent:d.titulo}),par(d.minutos?(a.id==='sistemas-electronicos'?'Es un solo problema, con un tiempo estimado de ':'El enunciado da ')+enMin(d.minutos)+'.':'El enunciado no dice cuánto dura. He puesto '+enMin(SINTIEMPO)+' como orientación.'),d.nota?par(d.nota):'',rotulo('Minutos',i),
+      el('div',{className:'dos'},bt('Empezar',()=>{const m=Math.min(300,Math.max(1,Math.round(+i.value)||SINTIEMPO));sim={doc:d.archivo,min:m,fin:Date.now()+m*6e4};guardaSim();pintaReloj();location.hash=idDoc(d)},'pri'),sirven.length>1?bt('Sacar otro',saca):''))}
+  else caja.append(el('h3',{textContent:'Simulacro'}),par('Te sale un examen antiguo al azar, con cronómetro. La solución no se ve hasta que terminas.'),bt('Sacar un examen al azar',saca,'pri'));
+  if(nh)caja.append(par(nh===1?'Has hecho 1 de '+sirven.length+'.':'Has hecho '+nh+' de '+sirven.length+'.'));
+  if(sirven.length)out.push(caja);
+  const x=info.get(a.id)||{},orden=[...(x.temas||[]).map(t=>t.nombre)],gr=new Map();
+  for(const d of [...todos].sort((p,q)=>String(q.convocatoria).localeCompare(String(p.convocatoria)))){const t=d.tema||'Otros';gr.has(t)?gr.get(t).push(d):gr.set(t,[d])}
+  out.push(el('h3',{className:'sub',textContent:'Todos los exámenes'}),par('Están agrupados por el tema principal, según nuestra lectura del enunciado: casi todos mezclan varios. Las soluciones están como venían en el material y no podemos asegurar que sean todas oficiales.'));
+  for(const [t,l] of [...gr].sort((p,q)=>orden.indexOf(p[0])-orden.indexOf(q[0])))out.push(el('section',{className:'par'},el('h3',{textContent:t}),...l.map(d=>{
+    const c=el('div',{className:'docs'},fila(d));if(d.nota)c.append(par(d.nota));
+    if(simHechos[d.archivo])c.append(par('Hecho en '+enMin(simHechos[d.archivo])+'.'));
+    if(d.solucion&&docDe(d.solucion)&&!enSim(d)){const b=bt('Enseñar la solución',()=>verSol(d,b));c.append(b)}
+    return c})));
+  return out}
 // Ejercicios: el enunciado primero y la solución tapada hasta que se pida.
 function vExamen(ds){
-  return [par('Haz el enunciado sin mirar. La solución queda tapada hasta que la pidas.'),...ds.filter(d=>d.solucion).map(d=>{
+  return [par('Haz el enunciado sin mirar. La solución queda tapada hasta que la pidas.'),...ds.filter(d=>d.solucion&&!d.convocatoria).map(d=>{
     const s=ds.find(x=>x.archivo===d.solucion),caja=el('div',{className:'docs'},fila(d));
     if(s){const b=el('button',{className:'ver',textContent:'Enseñar la solución'});b.onclick=()=>b.replaceWith(fila(s));caja.append(b)}
     return el('section',{className:'par'},el('h3',{textContent:d.titulo}),caja)})]}
@@ -498,7 +551,7 @@ const aviso=(t,prog)=>{const a=el('div',{id:'aviso',textContent:t});if(prog)a.ap
 function cierra(){turno++;ojo?.disconnect();ojo=null;pdf?.destroy();pdf=null;actual=null;base=[];hojas.replaceChildren();$('num').textContent=''}
 async function abre(d){
   cierra();const yo=turno;actual=d;zoom=1;
-  $('tit').textContent=d.titulo;$('baja').href=d.archivo;$('baja').download=nombreFich(d);$('sol').hidden=!d.solucion;
+  $('tit').textContent=d.titulo;$('baja').href=d.archivo;$('baja').download=nombreFich(d);$('sol').hidden=!d.solucion||enSim(d);pintaReloj();
   const barra=el('progress');aviso('Descargando el documento…',barra);
   try{
     const r=await fetch(d.archivo);
@@ -564,7 +617,7 @@ let clic=null;
 async function dentro(d,a){
   const busca=()=>document.querySelector('#panel [data-doc="'+idDoc(d)+'"]');
   if(activa!==a||!busca())await abreFicha(a);if(location.hash.slice(1)!==idDoc(d))return;
-  let b=clic?.isConnected&&clic.dataset.doc===idDoc(d)?clic:busca();if(!b){pestana=d.aportacion?'companeros':norm(d.tipo)==='practica'?'practicas':'temas';pintaFicha();b=busca()}
+  let b=clic?.isConnected&&clic.dataset.doc===idDoc(d)?clic:busca();if(!b){pestana=d.aportacion?'companeros':d.convocatoria?'examenes':norm(d.tipo)==='practica'?'practicas':'temas';pintaFicha();b=busca()}
   if(!b)return pantalla(d);
   for(let n=b;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;
   L.classList.add('dentro');L.sitio=b.parentNode;b.parentNode.append(L);L.hidden=false;$('volver').textContent='Cerrar';$('entera').textContent='Pantalla completa';$('entera').hidden=false;
@@ -588,7 +641,10 @@ let scrollFicha=0;addEventListener('scroll',()=>{if(!$('ficha').hidden&&$('lecto
     const r=await fetch('apuntes.json',{cache:'no-cache'});if(!r.ok)throw Error(r.status);
     const j=await r.json();
     datos={fechas:j.fechas,buzon:/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(j.buzon||'')||location.hostname==='localhost'?j.buzon:'',asignaturas:j.asignaturas||[],documentos:(j.documentos||[]).filter(d=>d&&d.titulo&&/^pdf\/.+\.pdf$/i.test(d.archivo||''))};
-    pintaInicio();ruta();addEventListener('hashchange',ruta);
+    // La resolución de cada examen se abre en el visor, pero no sale en las listas hasta que se pide.
+    const hay=new Set(datos.documentos.map(d=>d.archivo));
+    datos.documentos.push(...datos.documentos.filter(d=>d.convocatoria&&d.solucion&&!hay.has(d.solucion)).map(d=>({asignatura:d.asignatura,titulo:d.titulo+', resuelto',tema:d.tema,tipo:'examen',fecha:d.fecha,paginas:d.paginasSolucion,archivo:d.solucion,convocatoria:d.convocatoria,resuelve:true})));
+    pintaInicio();ruta();pintaReloj();addEventListener('hashchange',ruta);
   }catch(e){console.error(e);$('lista').replaceChildren(vacio('No se ha podido leer la lista','Falla apuntes.json. Recarga la página.'))}
 })();
 }
