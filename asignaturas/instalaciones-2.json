@@ -1,0 +1,74 @@
+{
+ "codigo": 14280,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Miguel Eduardo Montilla D'Jesus",
+   "correo": "migueleduardo.montilla@uc3m.es",
+   "despacho": "1.3.D04, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916245992"
+  },
+  "departamento": "Ingeniería Eléctrica",
+  "docentes": [],
+  "docentesFuente": ""
+ },
+ "temas": [
+  {
+   "nombre": "1. Sistemas trifásicos de distribución",
+   "detalle": ""
+  },
+  {
+   "nombre": "2. Media tensión y centros de transformación",
+   "detalle": ""
+  },
+  {
+   "nombre": "3. Compensación de reactiva",
+   "detalle": ""
+  },
+  {
+   "nombre": "4. Instalaciones de enlace e interiores",
+   "detalle": ""
+  },
+  {
+   "nombre": "5. Baja tensión y protecciones",
+   "detalle": ""
+  },
+  {
+   "nombre": "6. Canalizaciones y puesta a tierra",
+   "detalle": ""
+  },
+  {
+   "nombre": "7. Fuentes de luz y luminotecnia",
+   "detalle": ""
+  },
+  {
+   "nombre": "8. Telecomunicaciones",
+   "detalle": ""
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14280&idioma=1",
+  "partes": [
+   {
+    "nombre": "Prueba 1",
+    "peso": 20
+   },
+   {
+    "nombre": "Prueba 2",
+    "peso": 20
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 60,
+    "final": true
+   }
+  ],
+  "extraordinaria": "max",
+  "notas": [
+   "Si sacas menos de un 3 en alguna prueba, la continua cuenta como 0: pon un 0 en las dos.",
+   "Con un 5 o más de media en las dos pruebas apruebas sin examen final.",
+   "Las partes aprobadas no se guardan."
+  ]
+ }
+}

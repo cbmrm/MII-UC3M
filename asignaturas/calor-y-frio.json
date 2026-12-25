@@ -1,0 +1,89 @@
+{
+ "codigo": 14269,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Celia Sobrino Fernández",
+   "correo": "celia.sobrino@uc3m.es",
+   "despacho": "1.1.F18, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916249955"
+  },
+  "departamento": "Ingeniería Térmica y de Fluidos",
+  "docentes": [
+   "María Carmen Venegas Bernal",
+   "Javier Villa Briongos"
+  ],
+  "docentesFuente": "Lista de la UC3M del curso 2025/26"
+ },
+ "temas": [
+  {
+   "nombre": "Cargas térmicas",
+   "detalle": ""
+  },
+  {
+   "nombre": "Intercambiadores de calor",
+   "detalle": ""
+  },
+  {
+   "nombre": "Torres de refrigeración",
+   "detalle": ""
+  },
+  {
+   "nombre": "Calderas",
+   "detalle": "Calor industrial"
+  },
+  {
+   "nombre": "Frío por compresión mecánica",
+   "detalle": "Máquinas de refrigeración"
+  }
+ ],
+ "examen": {
+  "base": "Recuento de los 17 exámenes que aparecen en los PDF (2014 a 2026)",
+  "total": 17,
+  "datos": [
+   {
+    "tema": "Calderas",
+    "veces": 14,
+    "nota": "Está en los tres más recientes que tienes: enero de 2024, junio de 2025 y junio de 2026"
+   },
+   {
+    "tema": "Frío por compresión mecánica",
+    "veces": 12,
+    "nota": "En 8 de ellos, como bomba de calor o ciclo en cascada junto a una caldera"
+   },
+   {
+    "tema": "Intercambiadores de calor",
+    "veces": 6,
+    "nota": "Como pregunta principal. Además aparece como paso intermedio en problemas de caldera"
+   },
+   {
+    "tema": "Torres de refrigeración",
+    "veces": 2,
+    "nota": "Enero y junio de 2023"
+   }
+  ],
+  "avisos": [
+   "Un mismo examen puede contar en varios temas. Es frecuencia, no puntos: la mayoría de los enunciados no reparte la puntuación.",
+   "Los apuntes de Frío dicen que cargas térmicas no entra en el examen. Deberías verificarlo, porque la ficha oficial sí lo incluye en el programa."
+  ]
+ },
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14269&idioma=1",
+  "partes": [
+   {
+    "nombre": "Evaluación continua",
+    "peso": 40
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 60,
+    "final": true,
+    "minimo": 4.5
+   }
+  ],
+  "extraordinaria": "max",
+  "notas": [
+   "La ficha no dice cómo se reparte el 40 % de la evaluación continua. Pon tu media."
+  ]
+ }
+}

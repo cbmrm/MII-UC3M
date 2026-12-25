@@ -1,0 +1,62 @@
+{
+ "codigo": 14284,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Isabel García Gutiérrez",
+   "correo": "isabel.garcia@uc3m.es",
+   "despacho": "1.3.A08, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916249922"
+  },
+  "departamento": "Ingeniería Mecánica",
+  "docentes": [],
+  "docentesFuente": ""
+ },
+ "temas": [
+  {
+   "nombre": "1. Introducción a la cadena de suministro",
+   "detalle": ""
+  },
+  {
+   "nombre": "2. Previsión de la demanda",
+   "detalle": ""
+  },
+  {
+   "nombre": "3. Planificación de oferta y demanda",
+   "detalle": ""
+  },
+  {
+   "nombre": "4. Dirección estratégica de la cadena",
+   "detalle": ""
+  },
+  {
+   "nombre": "5. Diseño de redes",
+   "detalle": ""
+  },
+  {
+   "nombre": "6. Cadenas de suministro sostenibles",
+   "detalle": ""
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14284&idioma=1",
+  "partes": [
+   {
+    "nombre": "Evaluación continua",
+    "peso": 40
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 60,
+    "final": true,
+    "minimo": 4
+   }
+  ],
+  "extraordinaria": "max",
+  "notas": [
+   "La continua es un parcial y actividades en clase.",
+   "La ficha no dice cómo se reparte la evaluación continua. Pon tu media."
+  ]
+ }
+}

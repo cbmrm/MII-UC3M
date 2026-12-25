@@ -1,0 +1,62 @@
+{
+ "codigo": 14277,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "María Jesús López Boada",
+   "correo": "mariajesus.lopez@uc3m.es",
+   "despacho": "1.1.H16, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916249168"
+  },
+  "departamento": "Ingeniería Mecánica",
+  "docentes": [],
+  "docentesFuente": ""
+ },
+ "temas": [
+  {
+   "nombre": "1. Introducción, manutención y transporte intermodal",
+   "detalle": ""
+  },
+  {
+   "nombre": "2. Grúas",
+   "detalle": ""
+  },
+  {
+   "nombre": "3. Cables",
+   "detalle": ""
+  },
+  {
+   "nombre": "4. Ascensores",
+   "detalle": ""
+  },
+  {
+   "nombre": "5. Cintas transportadoras",
+   "detalle": ""
+  },
+  {
+   "nombre": "6. Carretillas industriales",
+   "detalle": ""
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14277&idioma=1",
+  "partes": [
+   {
+    "nombre": "Trabajo en grupo e informe",
+    "peso": 40
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 60,
+    "final": true,
+    "minimo": 4
+   }
+  ],
+  "extraordinaria": "otra",
+  "notas": [
+   "Las prácticas y la asistencia son obligatorias.",
+   "Extraordinaria: si has seguido la continua, 60/40. Si no, el examen vale el 100 %."
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "codigo": 14283,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Ramón Alberto Gutiérrez Moizant",
+   "correo": "ramonalberto.gutierrez@uc3m.es",
+   "despacho": "1.1.H14, edificio Agustín de Betancourt, Leganés",
+   "telefono": ""
+  },
+  "departamento": "Ingeniería Mecánica",
+  "docentes": [],
+  "docentesFuente": ""
+ },
+ "temas": [
+  {
+   "nombre": "1. Síntesis de mecanismos",
+   "detalle": ""
+  },
+  {
+   "nombre": "2. Dinámica y vibraciones",
+   "detalle": ""
+  },
+  {
+   "nombre": "3. Deformaciones y análisis de tensiones",
+   "detalle": ""
+  },
+  {
+   "nombre": "4. Análisis modal",
+   "detalle": ""
+  },
+  {
+   "nombre": "5. Elementos finitos y validación experimental",
+   "detalle": ""
+  },
+  {
+   "nombre": "6. Metrología",
+   "detalle": ""
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14283&idioma=1",
+  "partes": [
+   {
+    "nombre": "Evaluación continua",
+    "peso": 40
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 60,
+    "final": true,
+    "minimo": 4
+   }
+  ],
+  "extraordinaria": "max",
+  "notas": [
+   "La asistencia a prácticas y la entrega de informes son obligatorias.",
+   "La ficha no dice cómo se reparte la evaluación continua. Pon tu media."
+  ]
+ }
+}

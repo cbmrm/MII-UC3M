@@ -1,0 +1,23 @@
+{
+ "codigo": "",
+ "profesorado": {
+  "coordinacion": null,
+  "departamento": "",
+  "docentes": [
+   "José Luis Cantero Guisández (coordinación)",
+   "Santiago Martínez de la Casa Díaz (coordinación)"
+  ],
+  "docentesFuente": "Lista de la UC3M del curso 2025/26"
+ },
+ "temas": [],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "",
+  "url": "",
+  "partes": [],
+  "extraordinaria": null,
+  "notas": [
+   "La página del máster no enlaza la ficha de esta asignatura, así que faltan el temario, la evaluación y el contacto."
+  ]
+ }
+}

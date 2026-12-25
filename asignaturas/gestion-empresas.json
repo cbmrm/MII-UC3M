@@ -1,0 +1,85 @@
+{
+ "codigo": 14270,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Zulima Magdalena Fernández Rodríguez",
+   "correo": "zulima.fernandez@uc3m.es",
+   "despacho": "1.3.A03, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916249575"
+  },
+  "departamento": "Ingeniería Mecánica",
+  "docentes": [
+   "Ángel Jesús Cachón Torres Soto",
+   "Francisco Javier Martínez Borreguero",
+   "José Manuel Mateu de Ros Domenech"
+  ],
+  "docentesFuente": "Lista de la UC3M del curso 2025/26"
+ },
+ "temas": [
+  {
+   "nombre": "1. Creación de ventajas competitivas",
+   "detalle": ""
+  },
+  {
+   "nombre": "2. El gobierno corporativo de la empresa",
+   "detalle": ""
+  },
+  {
+   "nombre": "3. Objetivos, valores y resultados",
+   "detalle": ""
+  },
+  {
+   "nombre": "4. Análisis externo: el entorno empresarial",
+   "detalle": ""
+  },
+  {
+   "nombre": "5. Análisis interno: recursos y capacidades",
+   "detalle": ""
+  },
+  {
+   "nombre": "6. Fuentes de ventajas competitivas",
+   "detalle": ""
+  },
+  {
+   "nombre": "7. Estrategias competitivas",
+   "detalle": ""
+  },
+  {
+   "nombre": "8. Gestión de la tecnología",
+   "detalle": ""
+  },
+  {
+   "nombre": "9. Estrategias corporativas",
+   "detalle": ""
+  },
+  {
+   "nombre": "10. Formas de crecimiento empresarial",
+   "detalle": ""
+  },
+  {
+   "nombre": "11. Diseño organizativo y recursos humanos",
+   "detalle": ""
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14270&idioma=1",
+  "partes": [
+   {
+    "nombre": "Evaluación continua",
+    "peso": 40
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 60,
+    "final": true,
+    "minimo": 4
+   }
+  ],
+  "extraordinaria": "max",
+  "notas": [
+   "La ficha no dice cómo se reparte el 40 % de la evaluación continua. Pon tu media."
+  ]
+ }
+}

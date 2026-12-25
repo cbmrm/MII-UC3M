@@ -1,0 +1,43 @@
+{
+ "codigo": 14285,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Francisco Gómez Silva",
+   "correo": "francisco.gomez.silva@uc3m.es",
+   "despacho": "1.1.B12, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916249164"
+  },
+  "departamento": "Ingeniería Mecánica",
+  "docentes": [],
+  "docentesFuente": ""
+ },
+ "temas": [
+  {
+   "nombre": "1. Presentación de temas",
+   "detalle": ""
+  },
+  {
+   "nombre": "2. Búsqueda de información",
+   "detalle": ""
+  },
+  {
+   "nombre": "3. Desarrollo",
+   "detalle": ""
+  },
+  {
+   "nombre": "4. Memoria y defensa",
+   "detalle": ""
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14285&idioma=1",
+  "partes": [],
+  "extraordinaria": null,
+  "notas": [
+   "Lo evalúa un tribunal: memoria escrita y defensa oral, en español o en inglés.",
+   "Para presentarlo hay que tener aprobadas todas las demás asignaturas."
+  ]
+ }
+}

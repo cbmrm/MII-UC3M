@@ -1,0 +1,91 @@
+{
+ "codigo": 14271,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Sonia Sánchez Sáez",
+   "correo": "sonia.sanchez@uc3m.es",
+   "despacho": "7.3.H18, edificio Juan Benet, Leganés",
+   "telefono": "916248882"
+  },
+  "departamento": "Mecánica de Medios Continuos y Teoría de Estructuras",
+  "docentes": [
+   "Sara Garzón Hernández",
+   "Justo Rafael Lamo Arango",
+   "Ramón Vicente Fernández"
+  ],
+  "docentesFuente": "Lista de la UC3M del curso 2025/26"
+ },
+ "temas": [
+  {
+   "nombre": "Tema 0. Conceptos fundamentales previos",
+   "detalle": "Equilibrio, apoyos, grado de hiperestatismo y leyes de esfuerzos"
+  },
+  {
+   "nombre": "Tema 1. Procedimientos de análisis",
+   "detalle": "Desplazamientos, teoremas energéticos, superposición, simetría y cargas térmicas"
+  },
+  {
+   "nombre": "Tema 2. Estructuras articuladas",
+   "detalle": "Isostáticas e hiperestáticas, cargas térmicas y errores de ejecución"
+  },
+  {
+   "nombre": "Tema 3. Estructuras reticuladas",
+   "detalle": "Traslacionales e intraslacionales, métodos de resolución y arcos"
+  },
+  {
+   "nombre": "Tema 4. Cálculo matricial",
+   "detalle": "Hipótesis, fases del análisis matricial, cargas en barras y simetría"
+  }
+ ],
+ "examen": {
+  "base": "Recuento de los 5 exámenes que aparecen en los PDF (2017 a 2025)",
+  "total": 5,
+  "datos": [
+   {
+    "tema": "Tema 3. Estructuras reticuladas",
+    "veces": 4,
+    "nota": "Siempre es el ejercicio 2, con 10 puntos"
+   },
+   {
+    "tema": "Tema 4. Cálculo matricial",
+    "veces": 4,
+    "nota": "Siempre es el ejercicio 3"
+   },
+   {
+    "tema": "Tema 2. Estructuras articuladas",
+    "veces": 1,
+    "nota": "Ejercicio 1 de junio de 2025, con 10 puntos"
+   }
+  ],
+  "avisos": [
+   "El de junio de 2025 es el único del que tienes los tres ejercicios: articuladas, reticuladas y matricial, uno por tema.",
+   "De los demás faltan ejercicios, así que articuladas puede salir más de lo que indica este recuento.",
+   "Los enunciados vienen de Wuolah, no de la universidad."
+  ]
+ },
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14271&idioma=1",
+  "partes": [
+   {
+    "nombre": "Prácticas e informes",
+    "peso": 15
+   },
+   {
+    "nombre": "Parcial",
+    "peso": 25
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 60,
+    "final": true,
+    "minimo": 4
+   }
+  ],
+  "extraordinaria": "max",
+  "notas": [
+   "Las prácticas y sus informes son obligatorios para aprobar.",
+   "La ficha da 40 % a la evaluación continua y dice que las prácticas son el 37,5 % de ella, es decir, 15 % de la nota. El 25 % del parcial es una deducción: es lo que queda."
+  ]
+ }
+}

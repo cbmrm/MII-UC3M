@@ -1,0 +1,74 @@
+{
+ "codigo": 14272,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Ramón Ignacio Barber Castaño",
+   "correo": "ramon.barber@uc3m.es",
+   "despacho": "1.3.C06, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916248792"
+  },
+  "departamento": "Ingeniería de Sistemas y Automática",
+  "docentes": [],
+  "docentesFuente": ""
+ },
+ "temas": [
+  {
+   "nombre": "1. Sistemas de producción automatizados",
+   "detalle": ""
+  },
+  {
+   "nombre": "2. Autómatas I: modelado y lenguaje de contactos",
+   "detalle": ""
+  },
+  {
+   "nombre": "3. Autómatas II: texto estructurado y lista de instrucciones",
+   "detalle": ""
+  },
+  {
+   "nombre": "4. Autómatas III: analógicas, PID y comunicaciones",
+   "detalle": ""
+  },
+  {
+   "nombre": "5. Robótica I",
+   "detalle": ""
+  },
+  {
+   "nombre": "6. Robótica II: cinemática y cuaterniones",
+   "detalle": ""
+  },
+  {
+   "nombre": "7. Robótica III: RAPID",
+   "detalle": ""
+  },
+  {
+   "nombre": "8. Robótica IV: simulación con RobotStudio",
+   "detalle": ""
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14272&idioma=1",
+  "partes": [
+   {
+    "nombre": "Trabajo de autómatas",
+    "peso": 30
+   },
+   {
+    "nombre": "Trabajo de robótica",
+    "peso": 10
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 60,
+    "final": true,
+    "minimo": 4
+   }
+  ],
+  "extraordinaria": "otra",
+  "notas": [
+   "El examen tiene dos partes y hay que sacar al menos un 3 en cada una.",
+   "Extraordinaria: si has seguido la continua, el examen sigue pesando el 60 %. Si no, vale el 100 %."
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "codigo": 14279,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Wilfried Romain Stefan Coenen",
+   "correo": "wilfried.coenen@uc3m.es",
+   "despacho": "1.1.F08, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916249158"
+  },
+  "departamento": "Ingeniería Térmica y de Fluidos",
+  "docentes": [],
+  "docentesFuente": ""
+ },
+ "temas": [
+  {
+   "nombre": "1. Transporte de fluidos",
+   "detalle": ""
+  },
+  {
+   "nombre": "2. Protección contra incendios",
+   "detalle": ""
+  },
+  {
+   "nombre": "3. Contaminación acústica",
+   "detalle": ""
+  },
+  {
+   "nombre": "4. Climatización y ventilación",
+   "detalle": ""
+  },
+  {
+   "nombre": "5. Ahorro y eficiencia energética",
+   "detalle": ""
+  },
+  {
+   "nombre": "6. Auditorías energéticas",
+   "detalle": ""
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14279&idioma=1",
+  "partes": [
+   {
+    "nombre": "Evaluación continua",
+    "peso": 70
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 30,
+    "final": true,
+    "minimo": 4
+   }
+  ],
+  "extraordinaria": null,
+  "notas": [
+   "La continua son prácticas, trabajos y pruebas.",
+   "La ficha no dice cómo se reparte la evaluación continua. Pon tu media."
+  ]
+ }
+}

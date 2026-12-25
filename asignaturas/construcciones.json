@@ -1,0 +1,73 @@
+{
+ "codigo": 14275,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Shirley Kalamis García Castillo",
+   "correo": "shirley.garcia@uc3m.es",
+   "despacho": "1.1.B03, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916249160"
+  },
+  "departamento": "Mecánica de Medios Continuos y Teoría de Estructuras",
+  "docentes": [],
+  "docentesFuente": ""
+ },
+ "temas": [
+  {
+   "nombre": "1. Tipos de análisis de estructuras y plantas",
+   "detalle": ""
+  },
+  {
+   "nombre": "2. Diseño de estructuras de acero y hormigón",
+   "detalle": ""
+  },
+  {
+   "nombre": "3. Cimentaciones",
+   "detalle": ""
+  },
+  {
+   "nombre": "4. Normas, construcción y edificación",
+   "detalle": ""
+  },
+  {
+   "nombre": "5. Planificación, urbanismo e infraestructura",
+   "detalle": ""
+  },
+  {
+   "nombre": "6. Proyecto de estructuras e instalaciones",
+   "detalle": ""
+  },
+  {
+   "nombre": "7. Explotación de instalaciones",
+   "detalle": ""
+  },
+  {
+   "nombre": "8. Introducción a BIM",
+   "detalle": ""
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14275&idioma=1",
+  "partes": [
+   {
+    "nombre": "Evaluación continua",
+    "peso": 40,
+    "minimo": 4.5
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 60,
+    "final": true,
+    "minimo": 4.5
+   }
+  ],
+  "extraordinaria": "otra",
+  "notas": [
+   "Hay que sacar al menos un 3 en cada problema del examen final.",
+   "El trabajo práctico y la asistencia son obligatorios.",
+   "Extraordinaria: mismos pesos y mínimos. Quien no pudo seguir la continua puede ir a un examen del 100 %.",
+   "La ficha no dice cómo se reparte la evaluación continua. Pon tu media."
+  ]
+ }
+}

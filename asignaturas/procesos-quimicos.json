@@ -1,0 +1,73 @@
+{
+ "codigo": 14267,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Juan Carlos Cabanelas Valcárcel",
+   "correo": "juancarlos.cabanelas@uc3m.es",
+   "despacho": "1.1.H03, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916248386"
+  },
+  "departamento": "Ciencia e Ingeniería de Materiales e Ingeniería Química",
+  "docentes": [
+   "Rita Carbajales Hernández",
+   "Javiel Fernández Marrero",
+   "Alberto García Peñas",
+   "Kaima Linet Hernández Gil",
+   "Cástor Salgado Soneira",
+   "Zhu Peng Shen Lin",
+   "Santiago Yagüe García"
+  ],
+  "docentesFuente": "Lista de la UC3M del curso 2025/26"
+ },
+ "temas": [
+  {
+   "nombre": "1. Introducción",
+   "detalle": "Procesos, operaciones unitarias y fenómenos de transporte"
+  },
+  {
+   "nombre": "2. Balances de materia",
+   "detalle": "Una o varias fases, con y sin reacción"
+  },
+  {
+   "nombre": "3. Operaciones unitarias",
+   "detalle": "Destilación, absorción, extracción, adsorción y membranas"
+  },
+  {
+   "nombre": "4. Cinética de las reacciones",
+   "detalle": "Catálisis y cinética heterogénea"
+  },
+  {
+   "nombre": "5. Ingeniería de reacción química",
+   "detalle": "Reactores ideales, reacciones multifásicas y catalizadas"
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14267&idioma=1",
+  "partes": [
+   {
+    "nombre": "Prácticas de laboratorio",
+    "peso": 15
+   },
+   {
+    "nombre": "Pruebas de evaluación",
+    "peso": 25
+   },
+   {
+    "nombre": "Trabajo en grupo",
+    "peso": 5
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 55,
+    "final": true,
+    "minimo": 4
+   }
+  ],
+  "extraordinaria": null,
+  "notas": [
+   "Hay al menos dos pruebas durante el curso. En esa casilla pon la media."
+  ]
+ }
+}

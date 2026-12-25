@@ -1,0 +1,86 @@
+{
+ "codigo": 14276,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Antonio Acosta Iborra",
+   "correo": "antonio.acosta@uc3m.es",
+   "despacho": "1.1.F13, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916249976"
+  },
+  "departamento": "Ingeniería Térmica y de Fluidos",
+  "docentes": [],
+  "docentesFuente": ""
+ },
+ "temas": [
+  {
+   "nombre": "Motores 1. Introducción",
+   "detalle": ""
+  },
+  {
+   "nombre": "Motores 2. Renovación de la carga",
+   "detalle": ""
+  },
+  {
+   "nombre": "Motores 3. Parámetros de funcionamiento",
+   "detalle": ""
+  },
+  {
+   "nombre": "Motores 4. Semejanza de llenado",
+   "detalle": ""
+  },
+  {
+   "nombre": "Motores 5. Turboalimentación",
+   "detalle": ""
+  },
+  {
+   "nombre": "Motores 6. Combustión en ignición forzada",
+   "detalle": ""
+  },
+  {
+   "nombre": "Motores 7. Combustión en ignición espontánea",
+   "detalle": ""
+  },
+  {
+   "nombre": "Motores 8. Actuaciones y problemas",
+   "detalle": ""
+  },
+  {
+   "nombre": "Turbomáquinas 1. Introducción",
+   "detalle": ""
+  },
+  {
+   "nombre": "Turbomáquinas 2. Turbinas axiales y centrípetas",
+   "detalle": ""
+  },
+  {
+   "nombre": "Turbomáquinas 3. Compresores axiales y centrífugos",
+   "detalle": ""
+  },
+  {
+   "nombre": "Turbomáquinas 4. Aplicaciones",
+   "detalle": ""
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14276&idioma=1",
+  "partes": [
+   {
+    "nombre": "Evaluación continua",
+    "peso": 60
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 40,
+    "final": true,
+    "minimo": 2
+   }
+  ],
+  "extraordinaria": null,
+  "notas": [
+   "La continua son las prácticas, un parcial de motores y otro de turbomáquinas.",
+   "La ficha no dice cómo se reparte la evaluación continua. Pon tu media."
+  ]
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "codigo": 14281,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "María de los Reyes Rodríguez Sánchez",
+   "correo": "marialosreyes.rodriguez@uc3m.es",
+   "despacho": "1.1.D04, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916248342"
+  },
+  "departamento": "Ingeniería Térmica y de Fluidos",
+  "docentes": [],
+  "docentesFuente": ""
+ },
+ "temas": [
+  {
+   "nombre": "1. Introducción y transición energética",
+   "detalle": ""
+  },
+  {
+   "nombre": "2. Solar",
+   "detalle": ""
+  },
+  {
+   "nombre": "3. Nuclear",
+   "detalle": ""
+  },
+  {
+   "nombre": "4. Combustibles fósiles",
+   "detalle": ""
+  },
+  {
+   "nombre": "5. Biomasa",
+   "detalle": ""
+  },
+  {
+   "nombre": "6. Hidrógeno",
+   "detalle": ""
+  },
+  {
+   "nombre": "7. Eólica",
+   "detalle": ""
+  },
+  {
+   "nombre": "8. Hidráulica",
+   "detalle": ""
+  },
+  {
+   "nombre": "9. Geotérmica",
+   "detalle": ""
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14281&idioma=1",
+  "partes": [
+   {
+    "nombre": "Dos entregables (media)",
+    "peso": 20
+   },
+   {
+    "nombre": "Póster",
+    "peso": 30
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 50,
+    "final": true,
+    "minimo": 4
+   }
+  ],
+  "extraordinaria": null,
+  "notas": []
+ }
+}

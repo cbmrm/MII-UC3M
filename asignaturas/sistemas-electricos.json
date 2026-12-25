@@ -1,0 +1,58 @@
+{
+ "codigo": 14274,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Pablo Ledesma Larrea",
+   "correo": "pablo.ledesma@uc3m.es",
+   "despacho": "1.3.D03, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916245991"
+  },
+  "departamento": "Ingeniería Eléctrica",
+  "docentes": [],
+  "docentesFuente": ""
+ },
+ "temas": [
+  {
+   "nombre": "1. Control del sistema eléctrico y marco regulatorio",
+   "detalle": ""
+  },
+  {
+   "nombre": "2. Regulación de tensión",
+   "detalle": ""
+  },
+  {
+   "nombre": "3. Regulación de frecuencia y potencia",
+   "detalle": ""
+  },
+  {
+   "nombre": "4. Estabilidad transitoria",
+   "detalle": ""
+  },
+  {
+   "nombre": "5. Desafíos tecnológicos",
+   "detalle": ""
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14274&idioma=1",
+  "partes": [
+   {
+    "nombre": "Evaluación continua",
+    "peso": 40
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 60,
+    "final": true
+   }
+  ],
+  "extraordinaria": null,
+  "notas": [
+   "Con más de un 6 en la continua se aprueba sin examen final.",
+   "Las prácticas son obligatorias para aprobar.",
+   "La ficha no dice cómo se reparte la evaluación continua. Pon tu media."
+  ]
+ }
+}

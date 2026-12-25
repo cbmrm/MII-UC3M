@@ -1,0 +1,64 @@
+{
+ "codigo": 14266,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Juan Carlos Torres Zafra",
+   "correo": "juancarlos.torres.zafra@uc3m.es",
+   "despacho": "1.2.F07, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916248865"
+  },
+  "departamento": "Tecnología Electrónica",
+  "docentes": [
+   "Enrique San Millán Heredia",
+   "Juan Sebastián Betancourt Perlaza",
+   "Agustín de Gabriel Marín",
+   "Andrés Jiménez Olazábal"
+  ],
+  "docentesFuente": "Lista de la UC3M del curso 2025/26"
+ },
+ "temas": [
+  {
+   "nombre": "1. Introducción",
+   "detalle": ""
+  },
+  {
+   "nombre": "2. Sistemas basados en microprocesadores",
+   "detalle": "Microcontroladores, periféricos, entradas y salidas, temporizadores"
+  },
+  {
+   "nombre": "3. Sistemas de instrumentación industrial",
+   "detalle": "Sensores, acondicionamiento, puente de Wheatstone, LabVIEW"
+  },
+  {
+   "nombre": "4. Sistemas electrónicos analógicos",
+   "detalle": "Respuesta en frecuencia, amplificadores operacionales, filtros"
+  },
+  {
+   "nombre": "5. Sistemas electrónicos digitales",
+   "detalle": "Muestreo, cuantificación, conversores DAC y ADC"
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14266&idioma=1",
+  "partes": [
+   {
+    "nombre": "Ejercicios y laboratorio",
+    "peso": 20
+   },
+   {
+    "nombre": "Parcial",
+    "peso": 20
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 60,
+    "final": true,
+    "minimo": 4
+   }
+  ],
+  "extraordinaria": "max",
+  "notas": []
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "codigo": 14268,
+ "profesorado": {
+  "coordinacion": {
+   "nombre": "Mariano Rubio Rubio",
+   "correo": "mariano.rubio@uc3m.es",
+   "despacho": "1.1.F04, edificio Agustín de Betancourt, Leganés",
+   "telefono": "916246033"
+  },
+  "departamento": "Ingeniería Térmica y de Fluidos",
+  "docentes": [
+   "César Huete Ruiz de Lira",
+   "Mario Sánchez Sanz"
+  ],
+  "docentesFuente": "Lista de la UC3M del curso 2025/26"
+ },
+ "temas": [
+  {
+   "nombre": "1. Introducción a las máquinas hidráulicas",
+   "detalle": ""
+  },
+  {
+   "nombre": "2. Repaso de mecánica de fluidos",
+   "detalle": ""
+  },
+  {
+   "nombre": "3. Teoría ideal de máquinas hidráulicas",
+   "detalle": ""
+  },
+  {
+   "nombre": "4. Flujo real en bombas",
+   "detalle": ""
+  },
+  {
+   "nombre": "5. Turbinas hidráulicas",
+   "detalle": ""
+  },
+  {
+   "nombre": "6. Semejanza en máquinas hidráulicas",
+   "detalle": ""
+  },
+  {
+   "nombre": "7. Cavitación",
+   "detalle": ""
+  },
+  {
+   "nombre": "8. Máquinas e instalaciones hidráulicas reales",
+   "detalle": ""
+  }
+ ],
+ "examen": null,
+ "evaluacion": {
+  "fuente": "Ficha oficial UC3M, curso 2026/27",
+  "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14268&idioma=1",
+  "partes": [
+   {
+    "nombre": "Evaluación continua (parcial y trabajo)",
+    "peso": 55
+   },
+   {
+    "nombre": "Examen final",
+    "peso": 45,
+    "final": true
+   }
+  ],
+  "extraordinaria": null,
+  "notas": [
+   "Hay una nota mínima en los exámenes escritos, pero la ficha no dice cuál. Confírmala en Aula Global.",
+   "La ficha no dice cuánto pesan por separado el parcial y el trabajo en grupo. Pon tu media."
+  ]
+ }
+}

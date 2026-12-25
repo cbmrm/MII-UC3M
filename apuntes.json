@@ -1,0 +1,35 @@
+{
+"asignaturas": [
+{"id": "ingenieria-estructural", "nombre": "Ingeniería Estructural", "ects": 6, "curso": 1, "cuatrimestre": 1},
+{"id": "calor-y-frio", "nombre": "Calor y Frío Industrial", "ects": 3, "curso": 1, "cuatrimestre": 1},
+{"id": "maquinas-hidraulicas", "nombre": "Máquinas Hidráulicas", "ects": 3, "curso": 1, "cuatrimestre": 1},
+{"id": "sistemas-electronicos", "nombre": "Sistemas Electrónicos y de Instrumentación Industrial", "ects": 6, "curso": 1, "cuatrimestre": 1},
+{"id": "procesos-quimicos", "nombre": "Análisis y Diseño de Procesos Químicos", "ects": 6, "curso": 1, "cuatrimestre": 1},
+{"id": "gestion-empresas", "nombre": "Gestión de Empresas Industriales", "ects": 6, "curso": 1, "cuatrimestre": 1},
+{"id": "produccion-automatizada", "nombre": "Sistemas de Producción Automatizados", "ects": 3, "curso": 1, "cuatrimestre": 2},
+{"id": "control-procesos", "nombre": "Control de Procesos", "ects": 3, "curso": 1, "cuatrimestre": 2},
+{"id": "sistemas-electricos", "nombre": "Análisis Dinámico y Control de Sistemas Eléctricos", "ects": 6, "curso": 1, "cuatrimestre": 2},
+{"id": "construcciones", "nombre": "Estructuras y Construcciones Industriales", "ects": 3, "curso": 1, "cuatrimestre": 2},
+{"id": "motores-termicos", "nombre": "Máquinas y Motores Térmicos", "ects": 3, "curso": 1, "cuatrimestre": 2},
+{"id": "transporte", "nombre": "Ingeniería del Transporte", "ects": 3, "curso": 1, "cuatrimestre": 2},
+{"id": "sistemas-informacion", "nombre": "Dirección y Sistemas de Información", "ects": 3, "curso": 1, "cuatrimestre": 2},
+{"id": "instalaciones-1", "nombre": "Instalaciones Industriales I", "ects": 3, "curso": 1, "cuatrimestre": 2},
+{"id": "instalaciones-2", "nombre": "Instalaciones Industriales II", "ects": 3, "curso": 1, "cuatrimestre": 2},
+{"id": "fuentes-energia", "nombre": "Fuentes de Energía", "ects": 3, "curso": 2, "cuatrimestre": 1},
+{"id": "ensayo-maquinas", "nombre": "Ampliación de Diseño y Ensayo de Máquinas", "ects": 6, "curso": 2, "cuatrimestre": 1},
+{"id": "sistemas-logisticos", "nombre": "Diseño de Sistemas Productivos y Logísticos", "ects": 6, "curso": 2, "cuatrimestre": 1},
+{"id": "fabricacion-integrada", "nombre": "Sistemas Integrados de Fabricación", "ects": 3, "curso": 2, "cuatrimestre": 1},
+{"id": "tfm", "nombre": "Trabajo Fin de Máster", "ects": 12, "curso": 2, "cuatrimestre": 1}
+],
+"documentos": [
+{"asignatura": "ingenieria-estructural", "titulo": "Bloque 1: hiperestatismo, Mohr y temperatura", "tema": "Tema 1. Procedimientos de análisis", "tipo": "apuntes", "fecha": "2026-10-21", "paginas": 28, "archivo": "pdf/ingenieria-estructural/tema1-apuntes.pdf"},
+{"asignatura": "ingenieria-estructural", "titulo": "Articuladas: método y problemas", "tema": "Tema 2. Estructuras articuladas", "tipo": "apuntes", "fecha": "2026-12-25", "paginas": 152, "archivo": "pdf/ingenieria-estructural/tema2-apuntes.pdf"},
+{"asignatura": "ingenieria-estructural", "titulo": "Reticuladas: método y problemas", "tema": "Tema 3. Estructuras reticuladas", "tipo": "apuntes", "fecha": "2026-12-25", "paginas": 102, "archivo": "pdf/ingenieria-estructural/tema3-apuntes.pdf"},
+{"asignatura": "ingenieria-estructural", "titulo": "Guía de cálculo matricial", "tema": "Tema 4. Cálculo matricial", "tipo": "resumen", "fecha": "2026-12-08", "paginas": 14, "archivo": "pdf/ingenieria-estructural/tema4-resumen.pdf"},
+{"asignatura": "ingenieria-estructural", "titulo": "Problemas y exámenes de cálculo matricial", "tema": "Tema 4. Cálculo matricial", "tipo": "problemas", "fecha": "2026-12-08", "paginas": 93, "archivo": "pdf/ingenieria-estructural/tema4-problemas.pdf"},
+{"asignatura": "calor-y-frio", "titulo": "Calderas: exámenes explicados", "tema": "Calderas", "tipo": "examen", "fecha": "2026-12-25", "paginas": 106, "archivo": "pdf/calor-y-frio/calderas-problemas.pdf"},
+{"asignatura": "calor-y-frio", "titulo": "Intercambiadores: exámenes y boletín", "tema": "Intercambiadores de calor", "tipo": "problemas", "fecha": "2026-12-25", "paginas": 42, "archivo": "pdf/calor-y-frio/intercambiadores-problemas.pdf"},
+{"asignatura": "calor-y-frio", "titulo": "Frío: exámenes explicados", "tema": "Frío por compresión mecánica", "tipo": "examen", "fecha": "2026-12-25", "paginas": 33, "archivo": "pdf/calor-y-frio/frio-problemas.pdf"},
+{"asignatura": "calor-y-frio", "titulo": "Torres: exámenes y boletín", "tema": "Torres de refrigeración", "tipo": "problemas", "fecha": "2026-12-25", "paginas": 26, "archivo": "pdf/calor-y-frio/torres-problemas.pdf"}
+]
+}
