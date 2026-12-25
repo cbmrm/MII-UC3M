@@ -5,42 +5,60 @@
    "nombre": "Ingeniería Estructural",
    "ects": 6,
    "curso": 1,
-   "cuatrimestre": 1
+   "cuatrimestre": 1,
+   "examen": "2027-01-18",
+   "examenHora": "10:00 a 14:00",
+   "examenAulas": "2.3.B03, 2.3.B04, 2.3.B05, 2.3.C01 y 2.3.C02"
   },
   {
    "id": "calor-y-frio",
    "nombre": "Calor y Frío Industrial",
    "ects": 3,
    "curso": 1,
-   "cuatrimestre": 1
+   "cuatrimestre": 1,
+   "examen": "2027-01-11",
+   "examenHora": "10:00 a 14:00",
+   "examenAulas": "2.3.C01, 2.3.C02, 2.3.C03, 2.3.C04 y 2.3.D01"
   },
   {
    "id": "maquinas-hidraulicas",
    "nombre": "Máquinas Hidráulicas",
    "ects": 3,
    "curso": 1,
-   "cuatrimestre": 1
+   "cuatrimestre": 1,
+   "examen": "2027-01-25",
+   "examenHora": "10:00 a 14:00",
+   "examenAulas": "4.0.D01, 4.0.D03, 4.0.E01, 4.0.E03, 4.1.D01 y 4.1.D03"
   },
   {
    "id": "sistemas-electronicos",
    "nombre": "Sistemas Electrónicos y de Instrumentación Industrial",
    "ects": 6,
    "curso": 1,
-   "cuatrimestre": 1
+   "cuatrimestre": 1,
+   "examen": "2027-01-14",
+   "examenHora": "10:00 a 14:00",
+   "examenAulas": "2.3.C01 a 2.3.C04"
   },
   {
    "id": "procesos-quimicos",
    "nombre": "Análisis y Diseño de Procesos Químicos",
    "ects": 6,
    "curso": 1,
-   "cuatrimestre": 1
+   "cuatrimestre": 1,
+   "examen": "2027-01-21",
+   "examenHora": "10:00 a 14:00",
+   "examenAulas": "2.3.C03, 2.3.C04, 2.3.D01, 2.3.D02 y 2.3.D03"
   },
   {
    "id": "gestion-empresas",
    "nombre": "Gestión de Empresas Industriales",
    "ects": 6,
    "curso": 1,
-   "cuatrimestre": 1
+   "cuatrimestre": 1,
+   "examen": "2027-01-12",
+   "examenHora": "16:00 a 20:00",
+   "examenAulas": "2.3.C01 a 2.3.C04"
   },
   {
    "id": "produccion-automatizada",
@@ -599,6 +617,101 @@
    "fecha": "2026-12-21",
    "paginas": 64,
    "archivo": "pdf/gestion-empresas/apuntes-completos.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Práctica 2. Guía: reactores continuos",
+   "tipo": "practica",
+   "fecha": "2026-12-25",
+   "paginas": 3,
+   "archivo": "pdf/procesos-quimicos/practica2-guia.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Práctica 5. Guía: columna de rectificación",
+   "tipo": "practica",
+   "fecha": "2026-12-25",
+   "paginas": 4,
+   "archivo": "pdf/procesos-quimicos/practica5-guia.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Práctica 6. Guía: adsorción en sepiolita",
+   "tipo": "practica",
+   "fecha": "2026-12-25",
+   "paginas": 2,
+   "archivo": "pdf/procesos-quimicos/practica6-guia.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Práctica 8. Guía: extracción líquido-líquido",
+   "tipo": "practica",
+   "fecha": "2026-12-25",
+   "paginas": 3,
+   "archivo": "pdf/procesos-quimicos/practica8-guia.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Práctica 5. Informe: columna de rectificación",
+   "tipo": "practica",
+   "fecha": "2026-12-09",
+   "paginas": 7,
+   "archivo": "pdf/procesos-quimicos/practica5-informe.pdf"
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Práctica 1. Guion: introducción a Arduino UNO",
+   "tipo": "practica",
+   "fecha": "2026-09-29",
+   "paginas": 8,
+   "archivo": "pdf/sistemas-electronicos/practica1-guion.pdf"
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Práctica 1. Informe: GPIO, interrupciones y ADC",
+   "tipo": "practica",
+   "fecha": "2026-10-07",
+   "paginas": 8,
+   "archivo": "pdf/sistemas-electronicos/practica1-informe.pdf"
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Práctica 2. Guion: velocidad de un motor de CC con encoder",
+   "tipo": "practica",
+   "fecha": "2025-09-29",
+   "paginas": 9,
+   "archivo": "pdf/sistemas-electronicos/practica2-guion.pdf"
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Práctica 2. Informe: velocidad de un motor de CC con encoder",
+   "tipo": "practica",
+   "fecha": "2026-11-14",
+   "paginas": 22,
+   "archivo": "pdf/sistemas-electronicos/practica2-informe.pdf"
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Práctica 3. Guion: acondicionamiento con LM324",
+   "tipo": "practica",
+   "fecha": "2026-11-10",
+   "paginas": 5,
+   "archivo": "pdf/sistemas-electronicos/practica3-guion.pdf"
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Práctica 4. Guion: control de un motor de CC mediante PWM",
+   "tipo": "practica",
+   "fecha": "2026-11-16",
+   "paginas": 8,
+   "archivo": "pdf/sistemas-electronicos/practica4-guion.pdf"
+  },
+  {
+   "asignatura": "ingenieria-estructural",
+   "titulo": "Informe: diseño de un puente metálico con Abaqus",
+   "tipo": "practica",
+   "paginas": 11,
+   "archivo": "pdf/ingenieria-estructural/practica1-informe.pdf"
   }
  ],
  "fechas": {

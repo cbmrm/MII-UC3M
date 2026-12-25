@@ -106,7 +106,7 @@ progress.pr::-moz-progress-bar{background:var(--blue)}
 #exam>summary{color:var(--ink);min-height:56px;line-height:1.35}
 #exam .ex{display:grid;grid-template-columns:minmax(0,1fr) 170px 120px;gap:4px 16px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 #exam input{height:44px;width:100%;min-width:0;border:1px solid var(--mut);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px;appearance:none}
-#exam .ex b{font-weight:600}#exam .ex span{text-align:end;font-weight:600;color:var(--blue)}
+#exam .ex b{font-weight:600}#exam .ex small{display:block;color:var(--mut);font-size:14px}#exam .ex span{text-align:end;font-weight:600;color:var(--blue)}
 #exam p{font-size:15px;color:var(--mut);padding:6px 0 10px}
 .par{border-top:1px solid var(--line);padding:18px 0;display:grid;gap:10px}
 .par h3{font-size:19px;font-weight:700}
@@ -162,7 +162,7 @@ dd b{font-size:18px}
  .doc{grid-template-columns:38px minmax(0,1fr)}.doc i{width:38px;height:48px;font-size:12px}.doc em{display:none}
  dl{grid-template-columns:minmax(0,1fr)}dd{border:0;padding-top:0}dt{padding-bottom:2px;font-size:14px}
  .baja{width:48px}.emp{padding:16px 12px}.emp h3,.emp p{padding-inline:4px}
- #exam{padding-inline:14px}#exam .ex{grid-template-columns:minmax(0,1fr) auto}#exam .ex b{grid-column:1/-1}
+ #exam{padding-inline:14px}#exam .ex{grid-template-columns:minmax(0,1fr) auto}#exam .ex>div{grid-column:1/-1}
  #tabs .w{padding-inline:6px}
 }
 footer.w{padding-block:28px 36px;margin-top:40px;font-size:14px;line-height:1.5;color:var(--mut)}
@@ -224,6 +224,7 @@ const dias=f=>{const [a,m,d]=f.split('-').map(Number),h=new Date();return Math.r
 const faltan=n=>n<0?'Ya ha pasado':n===0?'Es hoy':n===1?'Falta 1 día':'Faltan '+n+' días';
 const corta=f=>new Date(f+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'long'});
 const fechaDe=a=>fechas[a.id]||a.examen||'';
+const lugar=a=>a.examen&&fechaDe(a)===a.examen?[a.examenHora,a.examenAulas&&'aulas '+a.examenAulas].filter(Boolean).join(' · '):'';
 const barraProg=(n,t,nombre)=>{const p=el('progress',{className:'pr',max:t,value:n});p.setAttribute('aria-label','Temas estudiados de '+nombre);return p};
 let datos={asignaturas:[],documentos:[]},anio=+lee('anio')||1,pestana='temas',orden='temario',scrollIndice=0,activa=null;
 const idDoc=d=>'doc-'+norm(d.archivo).replace(/^pdf\//,'').replace(/\.pdf$/,'').replace(/[^a-z0-9]+/g,'-');
@@ -254,10 +255,10 @@ function pintaExamenes(){
   const res=()=>{const m=as.filter(a=>fechaDe(a)&&dias(fechaDe(a))>=0).sort((x,y)=>fechaDe(x).localeCompare(fechaDe(y)))[0],n=dias(sig.desde);
     return m?m.nombre+': '+faltan(dias(fechaDe(m))).toLowerCase():n>0?'Exámenes: '+faltan(n).toLowerCase()+' para que empiecen (del '+corta(sig.desde)+' al '+corta(sig.hasta)+')':'Periodo de exámenes hasta el '+corta(sig.hasta)};
   const t=el('span',{textContent:res()}),ab=d.open;
-  d.replaceChildren(el('summary',{},t),par('La universidad no publica en abierto el día de cada examen. Mira el tuyo en Aula Global y ponlo aquí: verás cuántos días faltan.'),
-    ...as.map(a=>{const i=el('input',{type:'date',value:fechaDe(a)}),q=el('span',{textContent:fechaDe(a)?faltan(dias(fechaDe(a))):'Sin fecha'});i.setAttribute('aria-label','Fecha del examen de '+a.nombre);
+  d.replaceChildren(el('summary',{},t),par(as.some(a=>a.examen)?'Fechas, horas y aulas del grupo 4. Comprueba las tuyas en Aula Global: si alguna cambia, puedes corregir el día aquí y solo lo verás tú.':'La universidad no publica en abierto el día de cada examen. Mira el tuyo en Aula Global y ponlo aquí: verás cuántos días faltan.'),
+    ...[...as].sort((x,y)=>(fechaDe(x)||'9').localeCompare(fechaDe(y)||'9')).map(a=>{const i=el('input',{type:'date',value:fechaDe(a)}),q=el('span',{textContent:fechaDe(a)?faltan(dias(fechaDe(a))):'Sin fecha'});i.setAttribute('aria-label','Fecha del examen de '+a.nombre);
       i.onchange=()=>{if(i.value)fechas[a.id]=i.value;else delete fechas[a.id];guarda('examenes',JSON.stringify(fechas));q.textContent=fechaDe(a)?faltan(dias(fechaDe(a))):'Sin fecha';t.textContent=res();pintaInicio()};
-      return el('div',{className:'ex'},el('b',{textContent:a.nombre}),i,q)}),
+      return el('div',{className:'ex'},el('div',{},el('b',{textContent:a.nombre}),lugar(a)?el('small',{textContent:lugar(a)}):''),i,q)}),
     ...hoy.map(p=>par(p.nombre+(p.cuatrimestre?' ('+CUATRI[p.cuatrimestre].toLowerCase()+')':'')+': del '+corta(p.desde)+' al '+corta(p.hasta)+' de '+p.hasta.slice(0,4)+'.')),
     el('p',{},'Fuente: ',el('a',{href:datos.fechas.url,textContent:datos.fechas.fuente,target:'_blank',rel:'noopener'}),'. Puede cambiar.'));d.open=ab}
 function pintaInicio(){
@@ -350,6 +351,7 @@ function vInfo(a,x){
   if(c?.nombre){pon('Coordinación',pers(c));if(c.despacho)pon('Despacho',c.despacho);if(c.telefono)pon('Teléfono',c.telefono)}
   if(p.docentes?.length)pon(c?.nombre?'Resto del profesorado':'Profesorado',...p.docentes.map(pers),p.docentesFuente?par(p.docentesFuente+'. Puede haber cambiado.'):'');
   if(p.departamento)pon('Departamento',p.departamento);
+  if(fechaDe(a))pon('Examen',corta(fechaDe(a))+' de '+fechaDe(a).slice(0,4)+(lugar(a)?', de '+lugar(a):''),par(lugar(a)?'Datos del grupo 4. Comprueba los tuyos en Aula Global.':'Fecha puesta por ti.'));
   if(x.codigo)pon('Código',String(x.codigo));
   pon('Créditos',a.ects+' ECTS');
   const u=x.evaluacion?.url;if(/^https:\/\//.test(u||''))pon('Ficha oficial',el('a',{href:u,textContent:x.evaluacion.fuente||'Abrir',target:'_blank',rel:'noopener'}));
