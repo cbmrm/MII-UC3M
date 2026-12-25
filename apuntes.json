@@ -169,12 +169,28 @@
    "archivo": "pdf/calor-y-frio/hoja-rapida.pdf"
   },
   {
+   "asignatura": "calor-y-frio",
+   "titulo": "Errores típicos: qué se hace mal y cómo evitarlo",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "paginas": 3,
+   "archivo": "pdf/calor-y-frio/errores-tipicos.pdf"
+  },
+  {
    "asignatura": "gestion-empresas",
    "titulo": "Hoja rápida: ratios y modelos para el caso",
    "tipo": "resumen",
    "fecha": "2026-12-25",
    "paginas": 2,
    "archivo": "pdf/gestion-empresas/hoja-rapida.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Errores típicos: qué se hace mal y cómo evitarlo",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "paginas": 2,
+   "archivo": "pdf/gestion-empresas/errores-tipicos.pdf"
   },
   {
    "asignatura": "ingenieria-estructural",
@@ -185,12 +201,28 @@
    "archivo": "pdf/ingenieria-estructural/hoja-rapida.pdf"
   },
   {
+   "asignatura": "ingenieria-estructural",
+   "titulo": "Errores típicos: qué se hace mal y cómo evitarlo",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "paginas": 2,
+   "archivo": "pdf/ingenieria-estructural/errores-tipicos.pdf"
+  },
+  {
    "asignatura": "procesos-quimicos",
    "titulo": "Hoja rápida: fórmulas y pasos",
    "tipo": "resumen",
    "fecha": "2026-12-25",
    "paginas": 2,
    "archivo": "pdf/procesos-quimicos/hoja-rapida.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Errores típicos: qué se hace mal y cómo evitarlo",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "paginas": 2,
+   "archivo": "pdf/procesos-quimicos/errores-tipicos.pdf"
   },
   {
    "asignatura": "ingenieria-estructural",
