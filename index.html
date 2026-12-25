@@ -65,6 +65,14 @@ svg.e{display:block;width:100%;height:100%}
 .dia:first-child b{color:light-dark(#c9371a,var(--sol))}
 .dia:hover span{text-decoration:underline}
 
+.ej{margin:12px 0 0;color:var(--mut);font-size:16px;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center}
+.ej button{min-height:44px;padding:0;background:none;border:0;color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.busca .ej{display:none}
+.pbs{margin:0 0 26px}.pbs h3{font-size:22px;margin:0 0 4px;color:var(--ink,inherit)}
+.pb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.pb b{display:block;font-weight:600;font-size:18px;line-height:1.25}.pb small{display:block;font-size:15px;color:var(--mut);margin-top:3px;line-height:1.35}
+.pb>span:last-child{display:flex;flex-wrap:wrap;gap:8px}
+.pb button{min-height:44px;padding:0 14px;border:1px solid var(--mut);border-radius:10px;background:none;font-size:16px;font-weight:600;white-space:nowrap}
 .cu{padding-block:36px 6px}
 .cu h2{font-size:32px}
 .cu>p{color:var(--mut);margin:4px 0 18px}
@@ -213,7 +221,7 @@ dd b{font-size:18px}
 @media(max-width:699px){#hero .esc{height:60vw;margin-top:-8px}#hero .esc:has(.d){height:150px}}
 @media(max-width:760px){
  .tema{grid-template-columns:minmax(0,1fr)}
- .lins{grid-template-columns:minmax(0,1fr)}
+ .lins,.pb{grid-template-columns:minmax(0,1fr)}.pb{gap:10px}
  #barra{flex-wrap:wrap;gap:6px}#barra strong{flex:1 1 calc(100% - 150px)}#num{min-width:max-content}#baja{margin-left:auto}
  #entera{display:none}
  #dias{grid-auto-columns:128px;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px;scroll-snap-type:x proximity;border:0}
@@ -233,7 +241,8 @@ footer.w{padding-block:28px max(36px,env(safe-area-inset-bottom));margin-top:48p
 <main id="indice">
 <div id="inicio">
 <header id="port"><div class="w"><img id="logo" src="logo.png" alt="uc3m, Universidad Carlos III de Madrid"><h1>Apuntes del máster</h1><p class="sub1">Máster en Ingeniería Industrial</p><button id="prox" hidden></button></div><div id="esc"></div></header>
-<div class="w"><div class="herr"><input id="q" type="search" placeholder="Buscar documento o tema" aria-label="Buscar un documento, tema o asignatura" autocomplete="off"><div class="seg" id="anios" role="group" aria-label="Año"><button data-n="1">Primer año</button><button data-n="2">Segundo año</button></div></div>
+<div class="w"><div class="herr"><input id="q" type="search" placeholder="Buscar tema o tipo de problema" aria-label="Buscar un documento, un tema o un tipo de problema" autocomplete="off"><div class="seg" id="anios" role="group" aria-label="Año"><button data-n="1">Primer año</button><button data-n="2">Segundo año</button></div></div>
+<p class="ej" id="ej">Busca problemas por tipo: <button>torre húmeda</button> <button>pórtico traslacional</button> <button>McCabe-Thiele</button> <button>turbina Francis</button></p>
 <div id="dias"></div>
 <details id="exam" class="mas" hidden></details>
 <section id="sube" class="sube" hidden></section>
@@ -369,6 +378,34 @@ function pintaExamenes(){
       return el('div',{className:'ex'},el('div',{},el('b',{textContent:a.nombre}),lugar(a)?el('small',{textContent:lugar(a)}):''),i,q)}),
     ...hoy.map(p=>par(p.nombre+(p.cuatrimestre?' ('+CUATRI[p.cuatrimestre].toLowerCase()+')':'')+': del '+corta(p.desde)+' al '+corta(p.hasta)+' de '+p.hasta.slice(0,4)+'.')),
     el('p',{},'Fuente: ',el('a',{href:datos.fechas.url,textContent:datos.fechas.fuente,target:'_blank',rel:'noopener'}),'. Puede cambiar.'));d.open=ab}
+// Problemas por tipo: problemas.json (lo crea herramientas/problemas.py) se pide al ir a buscar.
+let probs=null,pideProbs=null;
+const cargaProbs=()=>pideProbs??=pide('problemas.json').then(j=>{
+  const troz=s=>norm(s).split(/[^a-z0-9]+/).filter(Boolean),nom=new Map(datos.asignaturas.map(a=>[a.id,a.nombre]));
+  probs=j.problemas.filter(p=>nom.has(p.a)).map(p=>({...p,uno:troz(p.n+' '+p.t.join(' ')),dos:troz(p.p+' '+p.t.map(t=>j.tipos[p.a]?.[t]).join(' ')),tres:troz(nom.get(p.a))}));
+  if($('q').value.trim())pintaInicio()}).catch(e=>{pideProbs=null;console.error(e)});
+const VACIAS=new Set('de del la las el los un una y o en con por para a al que'.split(' '));
+function buscaProbs(txt){
+  const pal=norm(txt).split(/[^a-z0-9]+/).filter(p=>p&&!VACIAS.has(p)).map(p=>p.length>4?p.replace(/(es|s)$/,''):p);
+  if(!probs||!pal.length||pal.join('').length<3)return[];
+  const esta=(l,p)=>l.some(x=>/^\d+$/.test(p)?x===p:x.startsWith(p)),g=new Map();
+  probs.forEach(p=>{let v=0,propia=false;
+    for(const w of pal){if(esta(p.uno,w)){v+=2;propia=true}else if(esta(p.dos,w)){v+=1;propia=true}else if(!esta(p.tres,w))return}
+    // Primero los que llevan la frase seguida («torre húmeda») y, a igualdad, los problemas antes que la teoría.
+    if(propia&&pal.length>1&&p.uno.some((_,i)=>pal.every((w,j)=>p.uno.filter(x=>!VACIAS.has(x))[i+j]?.startsWith(w))))v+=3;
+    if(p.f[0][0]!=='M')v+=.5;
+    if(propia){if(!g.has(p.a))g.set(p.a,[]);g.get(p.a).push([v,p])}});
+  return [...g].map(([a,l])=>[a,l.sort((x,y)=>y[0]-x[0])]).sort((x,y)=>y[1][0][0]-x[1][0][0]||y[1].length-x[1].length)}
+function filaProb(p){
+  const que={E:'Enunciado',R:'Resuelto',M:'Ver'};
+  return el('div',{className:'pb'},el('span',{},el('b',{textContent:p.n}),p.t.length||p.p?el('small',{textContent:p.t.join(' · ')||p.p}):''),
+    el('span',{},...p.f.map(([k,f,n])=>{const d=docDe(f);if(!d)return '';const b=el('button',{textContent:que[k]+', pág. '+n,onclick:ir(idDoc(d)+'~'+n)});b.setAttribute('aria-label',que[k]+' de '+p.n+', página '+n);return b})))}
+function pintaProbs(g){
+  const n=g.reduce((s,x)=>s+x[1].length,0);
+  return el('section',{className:'cu'},el('h2',{textContent:'Problemas y apartados'}),par((n===1?'1 resultado':n+' resultados')+'. La clasificación por tipos es nuestra, no del profesorado: puede faltar o sobrar alguno.'),
+    ...g.map(([a,l])=>{const c=el('div',{className:'pbs'},el('h3',{textContent:datos.asignaturas.find(x=>x.id===a).nombre}),...l.slice(0,6).map(x=>filaProb(x[1])));
+      if(l.length>6){const m=el('details',{className:'mas'},el('summary',{textContent:'Ver '+(l.length-6)+' más'}));m.ontoggle=()=>{if(m.open&&m.children.length===1)m.append(...l.slice(6).map(x=>filaProb(x[1])))};c.append(m)}
+      return c}))}
 function pintaInicio(){
   const pal=norm($('q').value).split(/\s+/).filter(Boolean),out=[];$('inicio').classList.toggle('busca',!!pal.length);
   for(const b of $('anios').children)b.setAttribute('aria-pressed',!pal.length&&+b.dataset.n===anio);
@@ -376,9 +413,10 @@ function pintaInicio(){
   if(pal.length){
     const va=s=>pal.every(p=>norm(s).includes(p)),nom=new Map(datos.asignaturas.map(a=>[a.id,a.nombre]));
     const ds=datos.documentos.filter(d=>!d.resuelve&&va([d.titulo,d.tema,NOMBRE[norm(d.tipo)],nom.get(d.asignatura)].join(' '))),as=datos.asignaturas.filter(a=>va(a.nombre));
+    cargaProbs();const g=buscaProbs($('q').value);if(g.length)out.push(pintaProbs(g));
     if(ds.length)out.push(el('section',{className:'cu'},el('h2',{textContent:'Documentos'}),par(cuenta(ds.length)),el('div',{className:'docs'},...ds.map(d=>fila(d,true)))));
     if(as.length)out.push(el('section',{className:'cu'},el('h2',{textContent:'Asignaturas'}),par(''),...reja(as)));
-    if(!out.length)out.push(el('div',{className:'vac'},el('h3',{textContent:'No hay resultados'}),par('Prueba con otra palabra del título, del tema o de la asignatura.')));
+    if(!out.length)out.push(!probs&&pideProbs?par('Buscando…'):el('div',{className:'vac'},el('h3',{textContent:'No hay resultados'}),par('Prueba con otra palabra: el tema, la asignatura o el tipo de problema, por ejemplo «bomba centrífuga».')));
   }else for(const c of [1,2]){
     const as=datos.asignaturas.filter(a=>(a.curso||1)===anio&&(a.cuatrimestre||1)===c);
     out.push(el('section',{className:'cu'},el('h2',{textContent:CUATRI[c]}),
@@ -388,7 +426,8 @@ function pintaInicio(){
 $('anios').onclick=e=>{const n=+e.target.dataset?.n;if(!n)return;anio=n;guarda('anio',n);$('q').value='';recuerda();pintaInicio()};
 const recuerda=()=>{try{sessionStorage.setItem('q',$('q').value)}catch{}};
 try{$('q').value=sessionStorage.getItem('q')||''}catch{}
-$('q').oninput=()=>{recuerda();pintaInicio()};
+$('q').oninput=()=>{recuerda();pintaInicio()};$('q').onfocus=()=>{if(datos.asignaturas.length)cargaProbs()};
+$('ej').onclick=e=>{if(e.target.tagName!=='BUTTON')return;$('q').value=e.target.textContent;recuerda();pintaInicio();scrollTo(0,0)};
 
 async function copia(b,t){try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar correo',1800)}
 // Subir apuntes: acceso desde el inicio y desde la cabecera de cada asignatura.
@@ -599,7 +638,8 @@ class CMapas{async fetch({name}){tablas??=fetch('lib/cmaps.json').then(r=>r.json
 let lectorPdf=null;
 const cargaLector=()=>lectorPdf??=new Promise((s,n)=>{const e=el('script',{src:'lib/pdf.min.js',onload:s,onerror:()=>{lectorPdf=null;e.remove();n(Error('No se ha cargado el lector. Vuelve a intentarlo.'))}});document.head.append(e)});
 // Lector de PDF: solo dibuja las páginas cercanas a la pantalla, para no llenar la memoria del móvil.
-let turno=0,pdf=null,actual=null,zoom=1,ojo=null,base=[];
+// destino: página pedida en la dirección (#documento~página), al venir de la búsqueda por tipo de problema.
+let destino=0,turno=0,pdf=null,actual=null,zoom=1,ojo=null,base=[];
 const hojas=$('hojas');
 const aviso=(t,prog)=>{const a=el('div',{id:'aviso',textContent:t});if(prog)a.append(prog);hojas.replaceChildren(a)};
 function cierra(){turno++;ojo?.disconnect();ojo=null;pdf?.destroy();pdf=null;actual=null;base=[];hojas.replaceChildren();$('num').textContent=''}
@@ -627,7 +667,7 @@ async function abre(d){
     medidas();
     ojo=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?dibuja(e.target):borra(e.target)},{root:hojas,rootMargin:'120% 0px'});
     for(const h of hojas.children)ojo.observe(h);
-    const g=+lee('pag:'+d.archivo);if(g>1&&hojas.children[g-1])hojas.scrollTop=hojas.children[g-1].offsetTop-hojas.offsetTop-10;
+    const g=destino||+lee('pag:'+d.archivo);if(g>1&&hojas.children[g-1])hojas.scrollTop=hojas.children[g-1].offsetTop-hojas.offsetTop-10;
     marca();hojas.focus({preventScroll:true});
   }catch(e){if(yo===turno){console.error(e);$('num').textContent='';aviso('No se ha podido abrir. '+(e.message||''))}}
 }
@@ -657,7 +697,7 @@ function rehaz(z){if(!pdf)return;const f=hojas.scrollTop/hojas.scrollHeight,cx=(
 $('mas').onclick=()=>rehaz(Math.min(zoom*1.3,4));
 $('menos').onclick=()=>rehaz(Math.max(zoom/1.3,.5));
 let ult=innerWidth,tr;addEventListener('resize',()=>{if(innerWidth===ult)return;ult=innerWidth;clearTimeout(tr);tr=setTimeout(()=>rehaz(zoom),150)});
-const sal=()=>{location.hash=activa?.id||'inicio'};
+const sal=()=>{location.hash=destino?'inicio':activa?.id||'inicio'};
 $('volver').onclick=sal;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lector').hidden)sal()});
 $('sol').onclick=()=>{const s=datos.documentos.find(x=>x.archivo===actual?.solucion);if(s)location.hash=idDoc(s)};
@@ -681,11 +721,12 @@ async function dentro(d,a){
 function pantalla(d){guardaLector();L.hidden=false;$('volver').textContent='Volver';$('entera').hidden=true;$('indice').hidden=true;abre(d)}
 
 function ruta(){
-  const h=location.hash.slice(1),d=datos.documentos.find(x=>idDoc(x)===h),a=datos.asignaturas.find(x=>x.id===(d?d.asignatura:h));
+  const[h,pg]=location.hash.slice(1).split('~');destino=Math.max(0,parseInt(pg)||0);
+  const d=datos.documentos.find(x=>idDoc(x)===h),a=datos.asignaturas.find(x=>x.id===(d?d.asignatura:h));
   if(!$('inicio').hidden)scrollIndice=scrollY;
   $('indice').inert=false;
   if(d){$('inicio').hidden=true;$('ficha').hidden=!a;
-    if(a&&ancha.matches){$('indice').hidden=false;dentro(d,a)}else{activa=a||null;pantalla(d)}return}
+    if(a&&ancha.matches&&!destino){$('indice').hidden=false;dentro(d,a)}else{activa=a||null;pantalla(d)}return}
   const en=L.classList.contains('dentro'),deLector=!L.hidden;cierra();L.hidden=true;guardaLector();$('indice').hidden=false;
   $('inicio').hidden=!!a;$('ficha').hidden=!a;
   if(a){const misma=activa===a&&deLector&&$('panel');if(misma&&en)return;const y=scrollFicha;abreFicha(a).then(()=>{scrollTo(0,misma?y:0);if(aSubir)alFormulario()})}
