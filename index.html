@@ -5,8 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000e78"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Apuntes">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="iconos/180.png"><link rel="icon" href="iconos/192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
 <style>
+/* Letras propias: si vinieran de otra web y esta no respondiera, la página se quedaría en blanco. */
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(lib/fuentes/barlow-400-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(lib/fuentes/barlow-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(lib/fuentes/barlow-500-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(lib/fuentes/barlow-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(lib/fuentes/barlow-600-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(lib/fuentes/barlow-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-weight:700;font-display:swap;src:url(lib/fuentes/barlow-700-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-weight:700;font-display:swap;src:url(lib/fuentes/barlow-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(lib/fuentes/barlow-semi-condensed-600-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(lib/fuentes/barlow-semi-condensed-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(lib/fuentes/barlow-semi-condensed-700-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(lib/fuentes/barlow-semi-condensed-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a0c18);--ink:light-dark(#0e1230,#f0f2fc);--mut:light-dark(#555a76,#aab0cc);--line:light-dark(#dfe1ec,#262b47);--soft:light-dark(#f3f4fa,#151930);--blue:light-dark(#000e78,#a9b4ff);--btn:light-dark(#000e78,#3a49c9);--desk:light-dark(#dcdee8,#05060d);--sol:#ff7a59}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -235,12 +247,21 @@ footer.w{padding-block:28px max(36px,env(safe-area-inset-bottom));margin-top:48p
 <div id="hojas" tabindex="0" aria-label="Páginas del documento"></div>
 </div>
 <div id="reloj" role="group" aria-label="Simulacro" hidden><b id="rhora"></b><button id="rtit"></button><button id="rpausa"></button><button id="rfin"></button></div>
-<script src="lib/pdf.min.js"></script>
 <script>
 {
 // Esta página solo es el diseño. Asignaturas y documentos: apuntes.json. Detalle de cada una: asignaturas/<id>.json.
 const $=i=>document.getElementById(i);
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+// Pide un JSON sin quedarse esperando: corta a los 4 s y repite; si tampoco, usa la última copia guardada en este navegador.
+async function pide(url){
+  const k='copia:'+url;let fallo;
+  for(const ms of [4000,8000]){
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+    try{const r=await fetch(url,{cache:'no-cache',signal:c.signal});if(!r.ok)throw Error(r.status);const x=await r.text(),j=JSON.parse(x);try{localStorage.setItem(k,x)}catch{}return j}
+    catch(e){fallo=e;let g=null;try{g=JSON.parse(localStorage.getItem(k))}catch{}if(g)return g}
+    finally{clearTimeout(t)}
+  }
+  throw fallo}
 const par=t=>el('p',{textContent:t});
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const TIPOS=['resumen','apuntes','problemas','examen','practica'],NOMBRE={resumen:'Resumen',apuntes:'Apuntes',problemas:'Problemas',examen:'Exámenes',practica:'Práctica'};
@@ -383,7 +404,7 @@ const PEST=[['temas','Temas'],['examenes','Exámenes'],['examen','Ejercicios'],[
 async function abreFicha(a){
   if(activa!==a){pestana='temas';orden='temario'}
   activa=a;
-  if(!info.has(a.id)){let x={};try{const r=await fetch('asignaturas/'+a.id+'.json',{cache:'no-cache'});if(r.ok)x=await r.json()}catch(e){console.error(a.id,e)}info.set(a.id,x)}
+  if(!info.has(a.id)){let x={};try{x=await pide('asignaturas/'+a.id+'.json')}catch(e){console.error(a.id,e)}info.set(a.id,x)}
   if(activa===a){const x=info.get(a.id);if(hechos[a.id]&&x.temas){hechos[a.id].total=x.temas.length;hechos[a.id].lista=hechos[a.id].lista.filter(t=>x.temas.some(y=>y.nombre===t))}pintaFicha()}}
 function pintaFicha(){
   const a=activa,ds=docsDe(a),hay={examenes:ds.some(d=>d.convocatoria),examen:ds.some(d=>d.solucion&&!d.convocatoria),practicas:ds.some(d=>norm(d.tipo)==='practica'),companeros:!!datos.buzon||ds.some(d=>d.aportacion)},pest=PEST.filter(([k])=>hay[k]??true),x=info.get(a.id)||{},c=x.profesorado?.coordinacion;$('ficha').style.setProperty('--c',color(a));
@@ -559,6 +580,9 @@ const guardaNotas=()=>guarda('notas',JSON.stringify(notas));
 // Tablas de caracteres que piden algunos PDF; se cargan solo si hacen falta.
 let tablas=null;
 class CMapas{async fetch({name}){tablas??=fetch('lib/cmaps.json').then(r=>r.json());const b=(await tablas)[name];if(!b)throw Error('Falta la tabla '+name);return{cMapData:Uint8Array.from(atob(b),c=>c.charCodeAt(0)),compressionType:1}}}
+// El programa que lee los PDF pesa: se carga al abrir el primero, no al entrar en la página.
+let lectorPdf=null;
+const cargaLector=()=>lectorPdf??=new Promise((s,n)=>{const e=el('script',{src:'lib/pdf.min.js',onload:s,onerror:()=>{lectorPdf=null;e.remove();n(Error('No se ha cargado el lector. Vuelve a intentarlo.'))}});document.head.append(e)});
 // Lector de PDF: solo dibuja las páginas cercanas a la pantalla, para no llenar la memoria del móvil.
 let turno=0,pdf=null,actual=null,zoom=1,ojo=null,base=[];
 const hojas=$('hojas');
@@ -569,6 +593,7 @@ async function abre(d){
   $('tit').textContent=d.titulo;$('baja').href=d.archivo;$('baja').download=nombreFich(d);$('sol').hidden=!d.solucion||enSim(d);pintaReloj();
   const barra=el('progress');aviso('Descargando el documento…',barra);
   try{
+    const listo=cargaLector();listo.catch(()=>{});
     const r=await fetch(d.archivo);
     if(!r.ok)throw Error('No encuentro el archivo '+d.archivo+'.');
     const trozos=[],lector=r.body.getReader(),total=+r.headers.get('content-length');let n=0;
@@ -576,6 +601,7 @@ async function abre(d){
       if(total>=n){barra.max=total;barra.value=n}
       $('num').textContent=(n/1048576).toFixed(1).replace('.',',')+' MB'}
     const b=new Blob(trozos,{type:'application/pdf'});
+    await listo;if(yo!==turno)return;
     pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
     const p=await pdfjsLib.getDocument({data:await b.arrayBuffer(),isEvalSupported:false,cMapUrl:'lib/',CMapReaderFactory:CMapas}).promise;
     if(yo!==turno){p.destroy();return}
@@ -653,8 +679,7 @@ function ruta(){
 let scrollFicha=0;addEventListener('scroll',()=>{if(!$('ficha').hidden&&$('lector').hidden&&!$('indice').hidden)scrollFicha=scrollY},{passive:true});
 (async()=>{
   try{
-    const r=await fetch('apuntes.json',{cache:'no-cache'});if(!r.ok)throw Error(r.status);
-    const j=await r.json();
+    const j=await pide('apuntes.json');
     datos={fechas:j.fechas,buzon:/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(j.buzon||'')||location.hostname==='localhost'?j.buzon:'',asignaturas:j.asignaturas||[],documentos:(j.documentos||[]).filter(d=>d&&d.titulo&&/^pdf\/.+\.pdf$/i.test(d.archivo||''))};
     // La resolución de cada examen se abre en el visor, pero no sale en las listas hasta que se pide.
     const hay=new Set(datos.documentos.map(d=>d.archivo));
