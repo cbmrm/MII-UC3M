@@ -9,59 +9,117 @@
   },
   "departamento": "Ingeniería Mecánica",
   "docentes": [
-   "Ángel Jesús Cachón Torres Soto",
-   "Francisco Javier Martínez Borreguero",
-   "José Manuel Mateu de Ros Domenech"
+   {
+    "nombre": "Ángel Jesús Cachón Torres Soto",
+    "correo": "angeljesus.cachon@uc3m.es"
+   },
+   {
+    "nombre": "Francisco Javier Martínez Borreguero",
+    "correo": "franciscojavier.martinez.borreguero@uc3m.es"
+   },
+   {
+    "nombre": "José Manuel Mateu de Ros Domenech",
+    "correo": "josemanuel.mateuderos@uc3m.es"
+   }
   ],
-  "docentesFuente": "Lista de la UC3M del curso 2025/26"
+  "docentesFuente": "Nombres: lista de la UC3M del curso 2025/26 y presentaciones de clase. Correos: directorio de la UC3M, consultado el 25/12/2026"
  },
  "temas": [
   {
    "nombre": "1. Creación de ventajas competitivas",
-   "detalle": ""
+   "detalle": "Valor creado, ventaja competitiva, niveles de estrategia, modelo de negocio (Canvas) y plataformas"
   },
   {
    "nombre": "2. El gobierno corporativo de la empresa",
-   "detalle": ""
+   "detalle": "Formas jurídicas, relación y costes de agencia, mecanismos de control, buen gobierno y responsabilidad social"
   },
   {
    "nombre": "3. Objetivos, valores y resultados",
-   "detalle": ""
+   "detalle": "Beneficio contable y económico, valor de la empresa, ratios (ROA, ROE, ROCE, liquidez, endeudamiento) y cuadro de mando"
   },
   {
    "nombre": "4. Análisis externo: el entorno empresarial",
-   "detalle": ""
+   "detalle": "Entorno genérico (PEST), cinco fuerzas de Porter, dinámica del sector y grupos estratégicos"
   },
   {
    "nombre": "5. Análisis interno: recursos y capacidades",
-   "detalle": ""
+   "detalle": "Recursos y capacidades, criterios de ventaja sostenible y cadena de valor"
   },
   {
    "nombre": "6. Fuentes de ventajas competitivas",
-   "detalle": ""
+   "detalle": "Palancas de valor: eficiencia y análisis de costes, calidad, respuesta al cliente, innovación y sostenibilidad"
   },
   {
    "nombre": "7. Estrategias competitivas",
-   "detalle": ""
+   "detalle": "Liderazgo en costes, diferenciación, estrategias híbridas y sectores fragmentados"
   },
   {
    "nombre": "8. Gestión de la tecnología",
-   "detalle": ""
+   "detalle": "Proceso de innovación, protección, rentabilidad, cómo y cuándo entrar, y organizar para innovar"
   },
   {
    "nombre": "9. Estrategias corporativas",
-   "detalle": ""
+   "detalle": "Tipos de estrategia corporativa, integración vertical, diversificación e internacionalización"
   },
   {
    "nombre": "10. Formas de crecimiento empresarial",
-   "detalle": ""
+   "detalle": "Acuerdos de cooperación, fusiones y adquisiciones, y crecimiento orgánico"
   },
   {
    "nombre": "11. Diseño organizativo y recursos humanos",
-   "detalle": ""
+   "detalle": "Estructura organizativa y sus tipos, gestión de recursos humanos, motivación y liderazgo"
   }
  ],
- "examen": null,
+ "examen": {
+  "base": "Recuento de los 4 exámenes de 2022 a 2026",
+  "total": 4,
+  "datos": [
+   {
+    "tema": "3. Objetivos, valores y resultados",
+    "veces": 4,
+    "nota": "Enero de 2022: cuestión 5, cierre contable (3,5 puntos). Junio de 2022: cuestión 5, cierre contable (3 puntos). Noviembre de 2022: cuestión 1, bonos, fondo de maniobra y liquidez (2 puntos). Enero de 2026: 4 verdadero/falso de ratios (2 puntos) y pregunta 6 del caso (1 punto)"
+   },
+   {
+    "tema": "9. Estrategias corporativas",
+    "veces": 1,
+    "nota": "Enero de 2026: preguntas 1 y 2 del caso, estrategia corporativa e internacionalización (1 punto cada una)"
+   },
+   {
+    "tema": "1. Creación de ventajas competitivas",
+    "veces": 1,
+    "nota": "Enero de 2026: pregunta 3 del caso, modelo de negocio (1,25 puntos)"
+   },
+   {
+    "tema": "11. Diseño organizativo y recursos humanos",
+    "veces": 1,
+    "nota": "Enero de 2026: pregunta 4 del caso, estructura y organigrama (1,25 puntos)"
+   },
+   {
+    "tema": "6. Fuentes de ventajas competitivas",
+    "veces": 1,
+    "nota": "Enero de 2026: pregunta 5 del caso, palancas de valor (1,25 puntos, compartidos con estrategias competitivas)"
+   },
+   {
+    "tema": "7. Estrategias competitivas",
+    "veces": 1,
+    "nota": "Enero de 2026: pregunta 5 del caso, estrategia de mercado (1,25 puntos, compartidos con palancas de valor)"
+   },
+   {
+    "tema": "10. Formas de crecimiento empresarial",
+    "veces": 1,
+    "nota": "Enero de 2026: pregunta 7 del caso, formas de entrar en un mercado (1,25 puntos)"
+   }
+  ],
+  "avisos": [
+   "Los exámenes contados son los del 17 de enero de 2022, junio de 2022, 23 de noviembre de 2022 y 12 de enero de 2026.",
+   "El de enero de 2026 es una reconstrucción de memoria de un alumno, que estima una certeza aproximada del 90 %.",
+   "De los tres de 2022 solo hay fotos de algunas páginas, así que pueden faltar temas. El recuento es un mínimo.",
+   "Los exámenes de 2022 tenían mucho peso de contabilidad y el de 2026 se basa en un caso de estrategia. El formato ha cambiado.",
+   "La asignación de cada pregunta a un tema es una deducción. Las más dudosas son la 5 de 2026 (estrategia de mercado) y la 6 (rentabilidad de la inteligencia artificial), que también podría ser del tema 8.",
+   "Hay más preguntas en las fotos (costes de la empresa RUSA, ratios sueltos, caso Tesla y verdadero/falso de contabilidad y marketing) sin contar, porque no se ve de qué examen son.",
+   "Que un tema no aparezca no significa que no entre."
+  ]
+ },
  "evaluacion": {
   "fuente": "Ficha oficial UC3M, curso 2026/27",
   "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14270&idioma=1",
@@ -81,5 +139,11 @@
   "notas": [
    "La ficha no dice cómo se reparte el 40 % de la evaluación continua. Pon tu media."
   ]
- }
+ },
+ "empieza": [
+  "pdf/gestion-empresas/tema3-apuntes.pdf"
+ ],
+ "sueltos": "Guion con todos los temas",
+ "sueltosAntes": true,
+ "tituloTemas": "Temas desarrollados"
 }

@@ -4,10 +4,18 @@
   "coordinacion": null,
   "departamento": "",
   "docentes": [
-   "José Luis Cantero Guisández (coordinación)",
-   "Santiago Martínez de la Casa Díaz (coordinación)"
+   {
+    "nombre": "José Luis Cantero Guisández",
+    "correo": "joseluis.cantero@uc3m.es",
+    "papel": "Coordinación"
+   },
+   {
+    "nombre": "Santiago Martínez de la Casa Díaz",
+    "correo": "santiago.martinezlacasa@uc3m.es",
+    "papel": "Coordinación"
+   }
   ],
-  "docentesFuente": "Lista de la UC3M del curso 2025/26"
+  "docentesFuente": "Nombres: lista de la UC3M del curso 2025/26 y presentaciones de clase. Correos: directorio de la UC3M, consultado el 25/12/2026"
  },
  "temas": [],
  "examen": null,

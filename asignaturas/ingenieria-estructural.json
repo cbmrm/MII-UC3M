@@ -5,62 +5,79 @@
    "nombre": "Sonia Sánchez Sáez",
    "correo": "sonia.sanchez@uc3m.es",
    "despacho": "7.3.H18, edificio Juan Benet, Leganés",
-   "telefono": "916248882"
+   "telefono": "916248882",
+   "papel": "Grupo 1 (2025/26)"
   },
   "departamento": "Mecánica de Medios Continuos y Teoría de Estructuras",
   "docentes": [
-   "Sara Garzón Hernández",
-   "Justo Rafael Lamo Arango",
-   "Ramón Vicente Fernández"
+   {
+    "nombre": "Sara Garzón Hernández",
+    "correo": "sara.garzon@uc3m.es",
+    "papel": "Grupo 2 (2025/26)"
+   },
+   {
+    "nombre": "Justo Rafael Lamo Arango",
+    "correo": "justorafael.lamo@uc3m.es",
+    "papel": "Grupo 3 (2025/26)"
+   },
+   {
+    "nombre": "Ramón Vicente Fernández",
+    "correo": "ramon.vicente@uc3m.es",
+    "papel": "Grupo 4 (2025/26)"
+   }
   ],
-  "docentesFuente": "Lista de la UC3M del curso 2025/26"
+  "docentesFuente": "Nombres: lista de la UC3M del curso 2025/26 y presentaciones de clase. Correos: directorio de la UC3M, consultado el 25/12/2026"
  },
  "temas": [
   {
    "nombre": "Tema 0. Conceptos fundamentales previos",
-   "detalle": "Equilibrio, apoyos, grado de hiperestatismo y leyes de esfuerzos"
+   "detalle": "Equilibrio, tipos de apoyo, grado de hiperestatismo y leyes de esfuerzos"
   },
   {
    "nombre": "Tema 1. Procedimientos de análisis",
-   "detalle": "Desplazamientos, teoremas energéticos, superposición, simetría y cargas térmicas"
+   "detalle": "Cálculo de movimientos (Navier-Bresse y Mohr), superposición, simetría, cargas térmicas y teoremas energéticos"
   },
   {
    "nombre": "Tema 2. Estructuras articuladas",
-   "detalle": "Isostáticas e hiperestáticas, cargas térmicas y errores de ejecución"
+   "detalle": "Esfuerzos y movimientos en isostáticas, hiperestáticas, cargas térmicas y errores de ejecución"
   },
   {
    "nombre": "Tema 3. Estructuras reticuladas",
-   "detalle": "Traslacionales e intraslacionales, métodos de resolución y arcos"
+   "detalle": "Intraslacionales y traslacionales, compatibilidad, simetría y antimetría, descomposición en barras y arcos"
   },
   {
    "nombre": "Tema 4. Cálculo matricial",
-   "detalle": "Hipótesis, fases del análisis matricial, cargas en barras y simetría"
+   "detalle": "Hipótesis, matriz de rigidez, ensamblaje, cargas en las barras, simetría y antimetría"
   }
  ],
  "examen": {
-  "base": "Recuento de los 5 exámenes que aparecen en los PDF (2017 a 2025)",
+  "base": "Recuento de los 5 exámenes finales de 2017 a 2025 que hay en el material",
   "total": 5,
   "datos": [
    {
+    "tema": "Tema 2. Estructuras articuladas",
+    "veces": 4,
+    "nota": "Siempre es el ejercicio 1, con 10 puntos: enero y junio de 2022, enero de 2023 y junio de 2025"
+   },
+   {
     "tema": "Tema 3. Estructuras reticuladas",
     "veces": 4,
-    "nota": "Siempre es el ejercicio 2, con 10 puntos"
+    "nota": "Siempre es el ejercicio 2, con 10 puntos: enero y junio de 2022, enero de 2023 y junio de 2025. En enero de 2022, 3 de los 10 puntos son de un arco"
    },
    {
     "tema": "Tema 4. Cálculo matricial",
     "veces": 4,
-    "nota": "Siempre es el ejercicio 3"
-   },
-   {
-    "tema": "Tema 2. Estructuras articuladas",
-    "veces": 1,
-    "nota": "Ejercicio 1 de junio de 2025, con 10 puntos"
+    "nota": "Siempre es el ejercicio 3: enero y junio de 2022 y junio de 2025, con 10 puntos, y junio de 2017, sin puntuación en el enunciado"
    }
   ],
   "avisos": [
-   "El de junio de 2025 es el único del que tienes los tres ejercicios: articuladas, reticuladas y matricial, uno por tema.",
-   "De los demás faltan ejercicios, así que articuladas puede salir más de lo que indica este recuento.",
-   "Los enunciados vienen de Wuolah, no de la universidad."
+   "Solo están completos los de enero de 2022, junio de 2022 y junio de 2025: un ejercicio de articuladas, uno de reticuladas y uno de matricial en cada uno.",
+   "Del 19 de enero de 2023 faltan páginas: solo están los ejercicios 1 y 2. Del 23 de junio de 2017 solo está el problema 3. Los temas pueden salir más veces de lo que indica el recuento.",
+   "No hay exámenes de 2018 a 2021 ni de 2024.",
+   "Los temas 0 y 1 no tienen ejercicio propio en estos finales. El grado de hiperestatismo se pregunta como apartado en junio de 2022 (0,5 puntos), enero de 2023 (1 punto) y junio de 2025 (1,5 puntos, junto con la explicación del procedimiento).",
+   "El parcial del 21 de octubre de 2026 (turno de tarde) no entra en el recuento: es un pórtico del tema 1, con 10 puntos.",
+   "Asignar cada ejercicio a un tema es una deducción a partir del enunciado.",
+   "Los enunciados vienen de copias de Wuolah, no de la universidad."
   ]
  },
  "evaluacion": {
@@ -87,5 +104,10 @@
    "Las prácticas y sus informes son obligatorios para aprobar.",
    "La ficha da 40 % a la evaluación continua y dice que las prácticas son el 37,5 % de ella, es decir, 15 % de la nota. El 25 % del parcial es una deducción: es lo que queda."
   ]
- }
+ },
+ "empieza": [
+  "pdf/ingenieria-estructural/tema2-apuntes.pdf",
+  "pdf/ingenieria-estructural/tema3-apuntes.pdf",
+  "pdf/ingenieria-estructural/tema4-resumen.pdf"
+ ]
 }

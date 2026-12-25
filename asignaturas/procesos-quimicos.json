@@ -5,43 +5,113 @@
    "nombre": "Juan Carlos Cabanelas Valcárcel",
    "correo": "juancarlos.cabanelas@uc3m.es",
    "despacho": "1.1.H03, edificio Agustín de Betancourt, Leganés",
-   "telefono": "916248386"
+   "telefono": "916248386",
+   "papel": "Grupo 1"
   },
   "departamento": "Ciencia e Ingeniería de Materiales e Ingeniería Química",
   "docentes": [
-   "Rita Carbajales Hernández",
-   "Javiel Fernández Marrero",
-   "Alberto García Peñas",
-   "Kaima Linet Hernández Gil",
-   "Cástor Salgado Soneira",
-   "Zhu Peng Shen Lin",
-   "Santiago Yagüe García"
+   {
+    "nombre": "Mario González Arjona",
+    "correo": "mario.gonzalez.arjona@uc3m.es",
+    "papel": "Grupo 4"
+   },
+   {
+    "nombre": "Alberto García Peñas",
+    "correo": "alberto.garcia.penas@uc3m.es",
+    "papel": "Grupo 2"
+   },
+   {
+    "nombre": "Santiago Yagüe García",
+    "correo": "santiago.yague@uc3m.es",
+    "papel": "Grupo 3"
+   },
+   {
+    "nombre": "Rita Carbajales Hernández",
+    "correo": "rita.carbajales@uc3m.es"
+   },
+   {
+    "nombre": "Javiel Fernández Marrero",
+    "correo": "javiel.fernandez@uc3m.es"
+   },
+   {
+    "nombre": "Kaima Linet Hernández Gil",
+    "correo": "kaimalinet.hernandez@uc3m.es"
+   },
+   {
+    "nombre": "Cástor Salgado Soneira",
+    "correo": null
+   },
+   {
+    "nombre": "Zhu Peng Shen Lin",
+    "correo": "zhupeng.shen@uc3m.es"
+   }
   ],
-  "docentesFuente": "Lista de la UC3M del curso 2025/26"
+  "docentesFuente": "Nombres: lista de la UC3M del curso 2025/26 y presentaciones de clase. Correos: directorio de la UC3M, consultado el 25/12/2026"
  },
  "temas": [
   {
-   "nombre": "1. Introducción",
-   "detalle": "Procesos, operaciones unitarias y fenómenos de transporte"
+   "nombre": "Tema 0. Conceptos generales de química",
+   "detalle": "Repaso de química: estequiometría, concentraciones, equilibrio y energía. No se evalúa"
   },
   {
-   "nombre": "2. Balances de materia",
-   "detalle": "Una o varias fases, con y sin reacción"
+   "nombre": "Tema 1. Introducción a la Ingeniería Química",
+   "detalle": "Procesos, operaciones unitarias, análisis dimensional y diagramas de bloques"
   },
   {
-   "nombre": "3. Operaciones unitarias",
-   "detalle": "Destilación, absorción, extracción, adsorción y membranas"
+   "nombre": "Tema 2. Balances de materia",
+   "detalle": "Una o varias fases, con y sin reacción, recirculación, purga y derivación"
   },
   {
-   "nombre": "4. Cinética de las reacciones",
-   "detalle": "Catálisis y cinética heterogénea"
+   "nombre": "Tema 3. Operaciones básicas",
+   "detalle": "Destilación, humedad y secado, absorción, extracción, cristalización, adsorción e intercambio iónico"
   },
   {
-   "nombre": "5. Ingeniería de reacción química",
-   "detalle": "Reactores ideales, reacciones multifásicas y catalizadas"
+   "nombre": "Tema 4. Cinética química",
+   "detalle": "Ley de velocidad, orden de reacción, Arrhenius, catálisis y cinética heterogénea"
+  },
+  {
+   "nombre": "Tema 5. Ingeniería de reacción",
+   "detalle": "Reactores discontinuos, de mezcla perfecta y de flujo pistón, asociaciones y selección del reactor"
   }
  ],
- "examen": null,
+ "examen": {
+  "base": "Recuento de los 10 exámenes finales disponibles (8 ordinarios y 2 extraordinarios), de los cursos 2013/14 a 2024/25",
+  "total": 10,
+  "datos": [
+   {
+    "tema": "Tema 1. Introducción a la Ingeniería Química",
+    "veces": 10,
+    "nota": "En 8 de los 10 hay un ejercicio de análisis dimensional, de 0,5 a 1 punto. En 2013/14 es un diagrama de bloques (ejercicio 1, 1,5 puntos) y en 2022/23, dos cuestiones del ejercicio 2 (0,25 cada una)"
+   },
+   {
+    "tema": "Tema 2. Balances de materia",
+    "veces": 8,
+    "nota": "Suele estar en los ejercicios 1 a 3 y vale de 1 a 3 puntos. En 2023/24 fue el ejercicio 2 (combustión, 2 puntos) y en 2024/25, el ejercicio 2 (reactor con recirculación y purga, 2,5 puntos)"
+   },
+   {
+    "tema": "Tema 3. Operaciones básicas",
+    "veces": 10,
+    "nota": "En 4 de los 10 hay un problema de rectificación con cálculo de etapas o platos, de 2 a 3 puntos: ejercicio 3 en 2018/19 y 2020/21 (extraordinarios) y en 2023/24, y ejercicio 7 en 2024/25. En el resto salen secado, absorción, extracción o adsorción"
+   },
+   {
+    "tema": "Tema 4. Cinética química",
+    "veces": 8,
+    "nota": "Orden y constante cinética con una tabla de datos, energía de activación y catálisis. Cada ejercicio vale de 0,5 a 3 puntos, a veces junto con el diseño del reactor. En 2024/25 fue el ejercicio 6 (0,6 puntos)"
+   },
+   {
+    "tema": "Tema 5. Ingeniería de reacción",
+    "veces": 10,
+    "nota": "Diseño de reactores y elección de reactor, temperatura y concentración para una red de reacciones. En 2023/24 fueron los ejercicios 4 y 5 (3,5 puntos) y en 2024/25, los ejercicios 4 y 5 (2,9 puntos)"
+   }
+  ],
+  "avisos": [
+   "El reparto por temas es una deducción: los exámenes no indican a qué tema corresponde cada ejercicio, y algunos mezclan varios.",
+   "Un tema cuenta si tiene al menos un ejercicio, apartado o cuestión de desarrollo. Las preguntas de test y de verdadero o falso no cuentan.",
+   "No están todos los exámenes: faltan, entre otros, los de 2014/15, 2015/16, 2017/18 y 2021/22, y casi todos los extraordinarios.",
+   "Ocho de los diez enunciados son copias de Wuolah. Los de 2023/24 y 2024/25 son los originales.",
+   "El tema 0 no se evalúa, aunque el ordinario de 2020/21 incluyó un ejercicio de molaridad (1 punto)."
+  ]
+ },
  "evaluacion": {
   "fuente": "Ficha oficial UC3M, curso 2026/27",
   "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14267&idioma=1",
@@ -51,8 +121,12 @@
     "peso": 15
    },
    {
-    "nombre": "Pruebas de evaluación",
-    "peso": 25
+    "nombre": "Parcial 1 (temas 1 a 3)",
+    "peso": 12.5
+   },
+   {
+    "nombre": "Parcial 2 (temas 4 y 5)",
+    "peso": 12.5
    },
    {
     "nombre": "Trabajo en grupo",
@@ -67,7 +141,13 @@
   ],
   "extraordinaria": null,
   "notas": [
-   "Hay al menos dos pruebas durante el curso. En esa casilla pon la media."
+   "El reparto del 25 % en dos parciales sale de la presentación del grupo 4, curso 2026/27. Los pesos totales coinciden con la ficha oficial.",
+   "La práctica de simulación es optativa y puede subir hasta 2 puntos la media del laboratorio, sin pasar de 10."
   ]
- }
+ },
+ "empieza": [
+  "pdf/procesos-quimicos/tema2-resumen.pdf",
+  "pdf/procesos-quimicos/tema3-resumen.pdf",
+  "pdf/procesos-quimicos/tema5-formulario.pdf"
+ ]
 }

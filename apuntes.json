@@ -1,35 +1,633 @@
 {
-"asignaturas": [
-{"id": "ingenieria-estructural", "nombre": "Ingeniería Estructural", "ects": 6, "curso": 1, "cuatrimestre": 1},
-{"id": "calor-y-frio", "nombre": "Calor y Frío Industrial", "ects": 3, "curso": 1, "cuatrimestre": 1},
-{"id": "maquinas-hidraulicas", "nombre": "Máquinas Hidráulicas", "ects": 3, "curso": 1, "cuatrimestre": 1},
-{"id": "sistemas-electronicos", "nombre": "Sistemas Electrónicos y de Instrumentación Industrial", "ects": 6, "curso": 1, "cuatrimestre": 1},
-{"id": "procesos-quimicos", "nombre": "Análisis y Diseño de Procesos Químicos", "ects": 6, "curso": 1, "cuatrimestre": 1},
-{"id": "gestion-empresas", "nombre": "Gestión de Empresas Industriales", "ects": 6, "curso": 1, "cuatrimestre": 1},
-{"id": "produccion-automatizada", "nombre": "Sistemas de Producción Automatizados", "ects": 3, "curso": 1, "cuatrimestre": 2},
-{"id": "control-procesos", "nombre": "Control de Procesos", "ects": 3, "curso": 1, "cuatrimestre": 2},
-{"id": "sistemas-electricos", "nombre": "Análisis Dinámico y Control de Sistemas Eléctricos", "ects": 6, "curso": 1, "cuatrimestre": 2},
-{"id": "construcciones", "nombre": "Estructuras y Construcciones Industriales", "ects": 3, "curso": 1, "cuatrimestre": 2},
-{"id": "motores-termicos", "nombre": "Máquinas y Motores Térmicos", "ects": 3, "curso": 1, "cuatrimestre": 2},
-{"id": "transporte", "nombre": "Ingeniería del Transporte", "ects": 3, "curso": 1, "cuatrimestre": 2},
-{"id": "sistemas-informacion", "nombre": "Dirección y Sistemas de Información", "ects": 3, "curso": 1, "cuatrimestre": 2},
-{"id": "instalaciones-1", "nombre": "Instalaciones Industriales I", "ects": 3, "curso": 1, "cuatrimestre": 2},
-{"id": "instalaciones-2", "nombre": "Instalaciones Industriales II", "ects": 3, "curso": 1, "cuatrimestre": 2},
-{"id": "fuentes-energia", "nombre": "Fuentes de Energía", "ects": 3, "curso": 2, "cuatrimestre": 1},
-{"id": "ensayo-maquinas", "nombre": "Ampliación de Diseño y Ensayo de Máquinas", "ects": 6, "curso": 2, "cuatrimestre": 1},
-{"id": "sistemas-logisticos", "nombre": "Diseño de Sistemas Productivos y Logísticos", "ects": 6, "curso": 2, "cuatrimestre": 1},
-{"id": "fabricacion-integrada", "nombre": "Sistemas Integrados de Fabricación", "ects": 3, "curso": 2, "cuatrimestre": 1},
-{"id": "tfm", "nombre": "Trabajo Fin de Máster", "ects": 12, "curso": 2, "cuatrimestre": 1}
-],
-"documentos": [
-{"asignatura": "ingenieria-estructural", "titulo": "Bloque 1: hiperestatismo, Mohr y temperatura", "tema": "Tema 1. Procedimientos de análisis", "tipo": "apuntes", "fecha": "2026-10-21", "paginas": 28, "archivo": "pdf/ingenieria-estructural/tema1-apuntes.pdf"},
-{"asignatura": "ingenieria-estructural", "titulo": "Articuladas: método y problemas", "tema": "Tema 2. Estructuras articuladas", "tipo": "apuntes", "fecha": "2026-12-25", "paginas": 152, "archivo": "pdf/ingenieria-estructural/tema2-apuntes.pdf"},
-{"asignatura": "ingenieria-estructural", "titulo": "Reticuladas: método y problemas", "tema": "Tema 3. Estructuras reticuladas", "tipo": "apuntes", "fecha": "2026-12-25", "paginas": 102, "archivo": "pdf/ingenieria-estructural/tema3-apuntes.pdf"},
-{"asignatura": "ingenieria-estructural", "titulo": "Guía de cálculo matricial", "tema": "Tema 4. Cálculo matricial", "tipo": "resumen", "fecha": "2026-12-08", "paginas": 14, "archivo": "pdf/ingenieria-estructural/tema4-resumen.pdf"},
-{"asignatura": "ingenieria-estructural", "titulo": "Problemas y exámenes de cálculo matricial", "tema": "Tema 4. Cálculo matricial", "tipo": "problemas", "fecha": "2026-12-08", "paginas": 93, "archivo": "pdf/ingenieria-estructural/tema4-problemas.pdf"},
-{"asignatura": "calor-y-frio", "titulo": "Calderas: exámenes explicados", "tema": "Calderas", "tipo": "examen", "fecha": "2026-12-25", "paginas": 106, "archivo": "pdf/calor-y-frio/calderas-problemas.pdf"},
-{"asignatura": "calor-y-frio", "titulo": "Intercambiadores: exámenes y boletín", "tema": "Intercambiadores de calor", "tipo": "problemas", "fecha": "2026-12-25", "paginas": 42, "archivo": "pdf/calor-y-frio/intercambiadores-problemas.pdf"},
-{"asignatura": "calor-y-frio", "titulo": "Frío: exámenes explicados", "tema": "Frío por compresión mecánica", "tipo": "examen", "fecha": "2026-12-25", "paginas": 33, "archivo": "pdf/calor-y-frio/frio-problemas.pdf"},
-{"asignatura": "calor-y-frio", "titulo": "Torres: exámenes y boletín", "tema": "Torres de refrigeración", "tipo": "problemas", "fecha": "2026-12-25", "paginas": 26, "archivo": "pdf/calor-y-frio/torres-problemas.pdf"}
-]
+ "asignaturas": [
+  {
+   "id": "ingenieria-estructural",
+   "nombre": "Ingeniería Estructural",
+   "ects": 6,
+   "curso": 1,
+   "cuatrimestre": 1
+  },
+  {
+   "id": "calor-y-frio",
+   "nombre": "Calor y Frío Industrial",
+   "ects": 3,
+   "curso": 1,
+   "cuatrimestre": 1
+  },
+  {
+   "id": "maquinas-hidraulicas",
+   "nombre": "Máquinas Hidráulicas",
+   "ects": 3,
+   "curso": 1,
+   "cuatrimestre": 1
+  },
+  {
+   "id": "sistemas-electronicos",
+   "nombre": "Sistemas Electrónicos y de Instrumentación Industrial",
+   "ects": 6,
+   "curso": 1,
+   "cuatrimestre": 1
+  },
+  {
+   "id": "procesos-quimicos",
+   "nombre": "Análisis y Diseño de Procesos Químicos",
+   "ects": 6,
+   "curso": 1,
+   "cuatrimestre": 1
+  },
+  {
+   "id": "gestion-empresas",
+   "nombre": "Gestión de Empresas Industriales",
+   "ects": 6,
+   "curso": 1,
+   "cuatrimestre": 1
+  },
+  {
+   "id": "produccion-automatizada",
+   "nombre": "Sistemas de Producción Automatizados",
+   "ects": 3,
+   "curso": 1,
+   "cuatrimestre": 2
+  },
+  {
+   "id": "control-procesos",
+   "nombre": "Control de Procesos",
+   "ects": 3,
+   "curso": 1,
+   "cuatrimestre": 2
+  },
+  {
+   "id": "sistemas-electricos",
+   "nombre": "Análisis Dinámico y Control de Sistemas Eléctricos",
+   "ects": 6,
+   "curso": 1,
+   "cuatrimestre": 2
+  },
+  {
+   "id": "construcciones",
+   "nombre": "Estructuras y Construcciones Industriales",
+   "ects": 3,
+   "curso": 1,
+   "cuatrimestre": 2
+  },
+  {
+   "id": "motores-termicos",
+   "nombre": "Máquinas y Motores Térmicos",
+   "ects": 3,
+   "curso": 1,
+   "cuatrimestre": 2
+  },
+  {
+   "id": "transporte",
+   "nombre": "Ingeniería del Transporte",
+   "ects": 3,
+   "curso": 1,
+   "cuatrimestre": 2
+  },
+  {
+   "id": "sistemas-informacion",
+   "nombre": "Dirección y Sistemas de Información",
+   "ects": 3,
+   "curso": 1,
+   "cuatrimestre": 2
+  },
+  {
+   "id": "instalaciones-1",
+   "nombre": "Instalaciones Industriales I",
+   "ects": 3,
+   "curso": 1,
+   "cuatrimestre": 2
+  },
+  {
+   "id": "instalaciones-2",
+   "nombre": "Instalaciones Industriales II",
+   "ects": 3,
+   "curso": 1,
+   "cuatrimestre": 2
+  },
+  {
+   "id": "fuentes-energia",
+   "nombre": "Fuentes de Energía",
+   "ects": 3,
+   "curso": 2,
+   "cuatrimestre": 1
+  },
+  {
+   "id": "ensayo-maquinas",
+   "nombre": "Ampliación de Diseño y Ensayo de Máquinas",
+   "ects": 6,
+   "curso": 2,
+   "cuatrimestre": 1
+  },
+  {
+   "id": "sistemas-logisticos",
+   "nombre": "Diseño de Sistemas Productivos y Logísticos",
+   "ects": 6,
+   "curso": 2,
+   "cuatrimestre": 1
+  },
+  {
+   "id": "fabricacion-integrada",
+   "nombre": "Sistemas Integrados de Fabricación",
+   "ects": 3,
+   "curso": 2,
+   "cuatrimestre": 1
+  },
+  {
+   "id": "tfm",
+   "nombre": "Trabajo Fin de Máster",
+   "ects": 12,
+   "curso": 2,
+   "cuatrimestre": 1
+  }
+ ],
+ "documentos": [
+  {
+   "asignatura": "ingenieria-estructural",
+   "titulo": "Bloque 1: hiperestatismo, Mohr y temperatura",
+   "tema": "Tema 1. Procedimientos de análisis",
+   "tipo": "apuntes",
+   "fecha": "2026-10-21",
+   "paginas": 28,
+   "archivo": "pdf/ingenieria-estructural/tema1-apuntes.pdf"
+  },
+  {
+   "asignatura": "ingenieria-estructural",
+   "titulo": "Articuladas: método y problemas",
+   "tema": "Tema 2. Estructuras articuladas",
+   "tipo": "apuntes",
+   "fecha": "2026-12-25",
+   "paginas": 152,
+   "archivo": "pdf/ingenieria-estructural/tema2-apuntes.pdf"
+  },
+  {
+   "asignatura": "ingenieria-estructural",
+   "titulo": "Reticuladas: método y problemas",
+   "tema": "Tema 3. Estructuras reticuladas",
+   "tipo": "apuntes",
+   "fecha": "2026-12-25",
+   "paginas": 102,
+   "archivo": "pdf/ingenieria-estructural/tema3-apuntes.pdf"
+  },
+  {
+   "asignatura": "ingenieria-estructural",
+   "titulo": "Guía de cálculo matricial",
+   "tema": "Tema 4. Cálculo matricial",
+   "tipo": "resumen",
+   "fecha": "2026-12-08",
+   "paginas": 14,
+   "archivo": "pdf/ingenieria-estructural/tema4-resumen.pdf"
+  },
+  {
+   "asignatura": "ingenieria-estructural",
+   "titulo": "Problemas y exámenes de cálculo matricial",
+   "tema": "Tema 4. Cálculo matricial",
+   "tipo": "problemas",
+   "fecha": "2026-12-08",
+   "paginas": 93,
+   "archivo": "pdf/ingenieria-estructural/tema4-problemas.pdf"
+  },
+  {
+   "asignatura": "calor-y-frio",
+   "titulo": "Calderas: exámenes explicados",
+   "tema": "Calderas",
+   "tipo": "examen",
+   "fecha": "2026-12-25",
+   "paginas": 106,
+   "archivo": "pdf/calor-y-frio/calderas-problemas.pdf"
+  },
+  {
+   "asignatura": "calor-y-frio",
+   "titulo": "Intercambiadores: exámenes y boletín",
+   "tema": "Intercambiadores y torres de refrigeración",
+   "tipo": "problemas",
+   "fecha": "2026-12-25",
+   "paginas": 42,
+   "archivo": "pdf/calor-y-frio/intercambiadores-problemas.pdf"
+  },
+  {
+   "asignatura": "calor-y-frio",
+   "titulo": "Frío: exámenes explicados",
+   "tema": "Refrigeración por compresión mecánica",
+   "tipo": "examen",
+   "fecha": "2026-12-25",
+   "paginas": 33,
+   "archivo": "pdf/calor-y-frio/frio-problemas.pdf"
+  },
+  {
+   "asignatura": "calor-y-frio",
+   "titulo": "Torres: exámenes y boletín",
+   "tema": "Intercambiadores y torres de refrigeración",
+   "tipo": "problemas",
+   "fecha": "2026-12-25",
+   "paginas": 26,
+   "archivo": "pdf/calor-y-frio/torres-problemas.pdf"
+  },
+  {
+   "asignatura": "calor-y-frio",
+   "titulo": "Intercambiadores para practicar",
+   "tema": "Intercambiadores y torres de refrigeración",
+   "tipo": "problemas",
+   "fecha": "2026-12-05",
+   "paginas": 12,
+   "archivo": "pdf/calor-y-frio/intercambiadores-enunciados-sin-resolver.pdf",
+   "solucion": "pdf/calor-y-frio/intercambiadores-problemas.pdf"
+  },
+  {
+   "asignatura": "calor-y-frio",
+   "titulo": "Torres para practicar",
+   "tema": "Intercambiadores y torres de refrigeración",
+   "tipo": "problemas",
+   "fecha": "2026-12-05",
+   "paginas": 10,
+   "archivo": "pdf/calor-y-frio/torres-enunciados-sin-resolver.pdf",
+   "solucion": "pdf/calor-y-frio/torres-problemas.pdf"
+  },
+  {
+   "asignatura": "calor-y-frio",
+   "titulo": "Refrigeración para practicar",
+   "tema": "Refrigeración por compresión mecánica",
+   "tipo": "problemas",
+   "fecha": "2026-12-05",
+   "paginas": 10,
+   "archivo": "pdf/calor-y-frio/frio-enunciados-sin-resolver.pdf",
+   "solucion": "pdf/calor-y-frio/frio-problemas.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Guía de fórmulas y enunciados (temas 3 a 5)",
+   "tipo": "resumen",
+   "fecha": "2026-11-05",
+   "paginas": 6,
+   "archivo": "pdf/maquinas-hidraulicas/guia-formulas-enunciados.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "24 problemas resueltos (temas 3 a 5)",
+   "tipo": "problemas",
+   "fecha": "2026-11-06",
+   "paginas": 67,
+   "archivo": "pdf/maquinas-hidraulicas/problemas-resueltos.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Dos exámenes de práctica resueltos (no oficiales)",
+   "tipo": "problemas",
+   "fecha": "2026-11-11",
+   "paginas": 9,
+   "archivo": "pdf/maquinas-hidraulicas/examenes-practica-resueltos.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Colección de problemas de rodete (2022-2024)",
+   "tipo": "problemas",
+   "fecha": "2026-10-30",
+   "paginas": 17,
+   "archivo": "pdf/maquinas-hidraulicas/coleccion-problemas-rodete.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Tema 1: apuntes",
+   "tema": "1. Introducción a las máquinas hidráulicas",
+   "tipo": "apuntes",
+   "fecha": "2024-09-06",
+   "paginas": 5,
+   "archivo": "pdf/maquinas-hidraulicas/tema1-apuntes.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Tema 2: apuntes anotados",
+   "tema": "2. Repaso de mecánica de fluidos",
+   "tipo": "apuntes",
+   "fecha": "2026-09-18",
+   "paginas": 13,
+   "archivo": "pdf/maquinas-hidraulicas/tema2-apuntes.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Tema 3: apuntes",
+   "tema": "3. Teoría ideal de máquinas hidráulicas",
+   "tipo": "apuntes",
+   "fecha": "2024-10-07",
+   "paginas": 23,
+   "archivo": "pdf/maquinas-hidraulicas/tema3-apuntes.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Tema 4: apuntes",
+   "tema": "4. Flujo real en bombas",
+   "tipo": "apuntes",
+   "fecha": "2026-10-28",
+   "paginas": 28,
+   "archivo": "pdf/maquinas-hidraulicas/tema4-apuntes.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Tema 5: apuntes",
+   "tema": "5. Turbinas hidráulicas",
+   "tipo": "apuntes",
+   "fecha": "2024-10-24",
+   "paginas": 16,
+   "archivo": "pdf/maquinas-hidraulicas/tema5-apuntes.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Guía: análisis dimensional y diagramas",
+   "tema": "Tema 1. Introducción a la Ingeniería Química",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "paginas": 1,
+   "archivo": "pdf/procesos-quimicos/tema1-resumen.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Tema 1: boletín y exámenes resueltos",
+   "tema": "Tema 1. Introducción a la Ingeniería Química",
+   "tipo": "problemas",
+   "fecha": "2026-10-27",
+   "paginas": 10,
+   "archivo": "pdf/procesos-quimicos/tema1-problemas.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Guía: método y balances de materia",
+   "tema": "Tema 2. Balances de materia",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "paginas": 3,
+   "archivo": "pdf/procesos-quimicos/tema2-resumen.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Tema 2: boletín y exámenes resueltos",
+   "tema": "Tema 2. Balances de materia",
+   "tipo": "problemas",
+   "fecha": "2026-10-27",
+   "paginas": 25,
+   "archivo": "pdf/procesos-quimicos/tema2-problemas.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Guía: destilación y otras operaciones",
+   "tema": "Tema 3. Operaciones básicas",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "paginas": 3,
+   "archivo": "pdf/procesos-quimicos/tema3-resumen.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Tema 3: boletín y exámenes resueltos",
+   "tema": "Tema 3. Operaciones básicas",
+   "tipo": "problemas",
+   "fecha": "2026-10-27",
+   "paginas": 34,
+   "archivo": "pdf/procesos-quimicos/tema3-problemas.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Guía: cinética, Arrhenius y orden",
+   "tema": "Tema 4. Cinética química",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "paginas": 1,
+   "archivo": "pdf/procesos-quimicos/tema4-resumen.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Tema 4: boletín y exámenes, resueltos en parte",
+   "tema": "Tema 4. Cinética química",
+   "tipo": "problemas",
+   "fecha": "2026-12-14",
+   "paginas": 30,
+   "archivo": "pdf/procesos-quimicos/tema4-problemas.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Guía: ecuaciones de los reactores",
+   "tema": "Tema 5. Ingeniería de reacción",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "paginas": 2,
+   "archivo": "pdf/procesos-quimicos/tema5-resumen.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Tema 5: boletín y exámenes, resueltos en parte",
+   "tema": "Tema 5. Ingeniería de reacción",
+   "tipo": "problemas",
+   "fecha": "2026-12-14",
+   "paginas": 39,
+   "archivo": "pdf/procesos-quimicos/tema5-problemas.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Formulario de los temas 4 y 5",
+   "tema": "Tema 5. Ingeniería de reacción",
+   "tipo": "resumen",
+   "fecha": "2026-12-14",
+   "paginas": 5,
+   "archivo": "pdf/procesos-quimicos/tema5-formulario.pdf"
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Parcial 23/24 resuelto: cafetera",
+   "tema": "Sistemas basados en microprocesadores",
+   "tipo": "examen",
+   "fecha": "2026-10-16",
+   "paginas": 8,
+   "archivo": "pdf/sistemas-electronicos/parcial-cafetera-solucion.pdf"
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Parcial 24/25 resuelto: cinta transportadora",
+   "tema": "Sistemas basados en microprocesadores",
+   "tipo": "examen",
+   "fecha": "2024-10-23",
+   "paginas": 6,
+   "archivo": "pdf/sistemas-electronicos/parcial-cinta-transportadora-solucion.pdf"
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Parcial 25/26 resuelto: tren de aterrizaje",
+   "tema": "Sistemas basados en microprocesadores",
+   "tipo": "examen",
+   "fecha": "2025-10-19",
+   "paginas": 8,
+   "archivo": "pdf/sistemas-electronicos/parcial-tren-aterrizaje-solucion.pdf"
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Ordinario 25/26: problema resuelto",
+   "tema": "Sistemas Electrónicos Analógicos",
+   "tipo": "examen",
+   "fecha": "2026-01-20",
+   "paginas": 5,
+   "archivo": "pdf/sistemas-electronicos/final-ordinario-solucion.pdf"
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Extraordinario 25/26: problema (enunciado)",
+   "tema": "Sistemas Electrónicos Analógicos",
+   "tipo": "examen",
+   "fecha": "2026-12-09",
+   "paginas": 5,
+   "archivo": "pdf/sistemas-electronicos/final-extraordinario-enunciado.pdf"
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Resumen de registros de interrupción por puerto",
+   "tema": "Sistemas basados en microprocesadores",
+   "tipo": "resumen",
+   "fecha": "2025-10-02",
+   "paginas": 6,
+   "archivo": "pdf/sistemas-electronicos/bloque1-interrupciones-registros-resumen.pdf"
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Ordinario 25/26: problema (enunciado)",
+   "tema": "Sistemas Electrónicos Analógicos",
+   "tipo": "examen",
+   "fecha": "2026-01-13",
+   "paginas": 5,
+   "archivo": "pdf/sistemas-electronicos/final-ordinario-enunciado.pdf",
+   "solucion": "pdf/sistemas-electronicos/final-ordinario-solucion.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Tema 1: Ventajas competitivas",
+   "tema": "1. Creación de ventajas competitivas",
+   "tipo": "apuntes",
+   "fecha": "2026-12-21",
+   "paginas": 7,
+   "archivo": "pdf/gestion-empresas/tema1-apuntes.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Tema 2: Gobierno corporativo",
+   "tema": "2. El gobierno corporativo de la empresa",
+   "tipo": "apuntes",
+   "fecha": "2026-12-21",
+   "paginas": 6,
+   "archivo": "pdf/gestion-empresas/tema2-apuntes.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Tema 3: Objetivos, valor y resultados",
+   "tema": "3. Objetivos, valores y resultados",
+   "tipo": "apuntes",
+   "fecha": "2026-12-21",
+   "paginas": 6,
+   "archivo": "pdf/gestion-empresas/tema3-apuntes.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Tema 4: Análisis externo",
+   "tema": "4. Análisis externo: el entorno empresarial",
+   "tipo": "apuntes",
+   "fecha": "2026-12-21",
+   "paginas": 5,
+   "archivo": "pdf/gestion-empresas/tema4-apuntes.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Tema 5: Análisis interno",
+   "tema": "5. Análisis interno: recursos y capacidades",
+   "tipo": "apuntes",
+   "fecha": "2026-12-21",
+   "paginas": 5,
+   "archivo": "pdf/gestion-empresas/tema5-apuntes.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Tema 6: Palancas de creación de valor",
+   "tema": "6. Fuentes de ventajas competitivas",
+   "tipo": "apuntes",
+   "fecha": "2026-12-21",
+   "paginas": 6,
+   "archivo": "pdf/gestion-empresas/tema6-apuntes.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Tema 7: Estrategias competitivas",
+   "tema": "7. Estrategias competitivas",
+   "tipo": "apuntes",
+   "fecha": "2026-12-21",
+   "paginas": 5,
+   "archivo": "pdf/gestion-empresas/tema7-apuntes.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Tema 8: Competir con tecnología",
+   "tema": "8. Gestión de la tecnología",
+   "tipo": "apuntes",
+   "fecha": "2026-12-21",
+   "paginas": 5,
+   "archivo": "pdf/gestion-empresas/tema8-apuntes.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Tema 9: Estrategias corporativas",
+   "tema": "9. Estrategias corporativas",
+   "tipo": "apuntes",
+   "fecha": "2026-12-21",
+   "paginas": 6,
+   "archivo": "pdf/gestion-empresas/tema9-apuntes.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Tema 10: Formas de crecimiento",
+   "tema": "10. Formas de crecimiento empresarial",
+   "tipo": "apuntes",
+   "fecha": "2026-12-21",
+   "paginas": 5,
+   "archivo": "pdf/gestion-empresas/tema10-apuntes.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Tema 11: Organización y RR. HH., con guía de casos",
+   "tema": "11. Diseño organizativo y recursos humanos",
+   "tipo": "apuntes",
+   "fecha": "2026-12-21",
+   "paginas": 8,
+   "archivo": "pdf/gestion-empresas/tema11-apuntes.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Guion completo: los 11 temas",
+   "tipo": "apuntes",
+   "fecha": "2026-12-21",
+   "paginas": 64,
+   "archivo": "pdf/gestion-empresas/apuntes-completos.pdf"
+  }
+ ],
+ "fechas": {
+  "fuente": "Calendario oficial de la UC3M, actualizado el 5/12/2026",
+  "url": "https://www.uc3m.es/secretaria-virtual/media/secretaria-virtual/doc/archivo/doc_calendario-2026-2027_eps/uc3m_calendario-academico-postgrado-eps-26-27.pdf",
+  "periodos": [
+   {
+    "nombre": "Convocatoria ordinaria, primer bloque",
+    "cuatrimestre": 1,
+    "desde": "2026-12-16",
+    "hasta": "2026-12-22"
+   },
+   {
+    "nombre": "Convocatoria ordinaria, segundo bloque",
+    "cuatrimestre": 1,
+    "desde": "2027-01-11",
+    "hasta": "2027-01-25"
+   },
+   {
+    "nombre": "Convocatoria ordinaria",
+    "cuatrimestre": 2,
+    "desde": "2027-05-13",
+    "hasta": "2027-05-28"
+   },
+   {
+    "nombre": "Convocatoria extraordinaria",
+    "desde": "2027-06-14",
+    "hasta": "2027-06-29"
+   }
+  ]
+ }
 }

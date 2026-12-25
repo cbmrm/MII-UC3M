@@ -5,46 +5,124 @@
    "nombre": "Juan Carlos Torres Zafra",
    "correo": "juancarlos.torres.zafra@uc3m.es",
    "despacho": "1.2.F07, edificio Agustín de Betancourt, Leganés",
-   "telefono": "916248865"
+   "telefono": "916248865",
+   "papel": "Grupo 1"
   },
   "departamento": "Tecnología Electrónica",
   "docentes": [
-   "Enrique San Millán Heredia",
-   "Juan Sebastián Betancourt Perlaza",
-   "Agustín de Gabriel Marín",
-   "Andrés Jiménez Olazábal"
+   {
+    "nombre": "Juan Sebastián Betancourt Perlaza",
+    "correo": "juansebastian.betancourt@uc3m.es",
+    "papel": "Grupo 2"
+   },
+   {
+    "nombre": "Andrés Jiménez Olazábal",
+    "correo": "andres.jimenez@uc3m.es",
+    "papel": "Grupos 3 y 4"
+   },
+   {
+    "nombre": "Jorge Pleite Guerra",
+    "correo": "jorge.pleite@uc3m.es",
+    "papel": "Coordinación de prácticas"
+   },
+   {
+    "nombre": "Enrique San Millán Heredia",
+    "correo": "enrique.sanmillan@uc3m.es"
+   },
+   {
+    "nombre": "Agustín de Gabriel Marín",
+    "correo": "agustin.gabriel@uc3m.es"
+   }
   ],
-  "docentesFuente": "Lista de la UC3M del curso 2025/26"
+  "docentesFuente": "Nombres: lista de la UC3M del curso 2025/26 y presentaciones de clase. Correos: directorio de la UC3M, consultado el 25/12/2026"
  },
  "temas": [
   {
-   "nombre": "1. Introducción",
-   "detalle": ""
+   "nombre": "Sistemas basados en microprocesadores",
+   "detalle": "Sistemas digitales, arquitectura de microcontroladores, periféricos de E/S, GPIO, interrupciones y temporizadores (Arduino)"
   },
   {
-   "nombre": "2. Sistemas basados en microprocesadores",
-   "detalle": "Microcontroladores, periféricos, entradas y salidas, temporizadores"
+   "nombre": "Sistemas de Instrumentación Industrial",
+   "detalle": "Introducción, señales, circuitos y sistemas en tiempo y frecuencia, y sensores y sus características"
   },
   {
-   "nombre": "3. Sistemas de instrumentación industrial",
-   "detalle": "Sensores, acondicionamiento, puente de Wheatstone, LabVIEW"
+   "nombre": "Sistemas Electrónicos Analógicos",
+   "detalle": "Acondicionamiento: circuito potenciométrico, puente de Wheatstone, amplificadores, filtros y modulación"
   },
   {
-   "nombre": "4. Sistemas electrónicos analógicos",
-   "detalle": "Respuesta en frecuencia, amplificadores operacionales, filtros"
-  },
-  {
-   "nombre": "5. Sistemas electrónicos digitales",
-   "detalle": "Muestreo, cuantificación, conversores DAC y ADC"
+   "nombre": "Sistemas Electrónicos Digitales",
+   "detalle": "Señales de tiempo discreto, muestreo, cuantificación y codificación, conversión A/D y D/A, adquisición de datos e introducción al procesamiento digital"
   }
  ],
- "examen": null,
+ "examen": {
+  "base": "Recuento de los 5 exámenes de 2023 a 2026: 3 parciales (23/24, 24/25 y 25/26) y los problemas del ordinario y del extraordinario 25/26",
+  "total": 5,
+  "datos": [
+   {
+    "tema": "Configuración de GPIO por registros",
+    "veces": 3,
+    "nota": "Solo parciales. 23/24: cuestión 2 (sin puntuación indicada). 24/25: cuestiones 2 (2 puntos) y 4 (0,5 puntos). 25/26: apartados 1 (0,5 puntos) y 2 (2 puntos)"
+   },
+   {
+    "tema": "Interrupciones externas y PCINT",
+    "veces": 3,
+    "nota": "Solo parciales. 23/24: cuestión 1 (sin puntuación indicada). 24/25: cuestiones 1 (2 puntos) y 6 (0,5 puntos). 25/26: apartado 3 (2 puntos)"
+   },
+   {
+    "tema": "Temporizadores",
+    "veces": 3,
+    "nota": "Solo parciales. 23/24: cuestión 3 (sin puntuación indicada). 24/25: cuestión 3 (2 puntos). 25/26: apartados 4 (0,5 puntos) y 5 (2 puntos)"
+   },
+   {
+    "tema": "ADC del microcontrolador: lectura y resolución",
+    "veces": 3,
+    "nota": "Solo parciales. 23/24: cuestiones 4 y 5 (sin puntuación indicada). 24/25: cuestión 5 (1 punto). 25/26: apartado 6 (1 punto)"
+   },
+   {
+    "tema": "Diagrama de flujo del programa",
+    "veces": 3,
+    "nota": "Solo parciales. 23/24: cuestión 6 (sin puntuación indicada). 24/25: cuestión 7 (2 puntos). 25/26: apartado 7 (2 puntos)"
+   },
+   {
+    "tema": "Filtros con amplificadores operacionales",
+    "veces": 2,
+    "nota": "Ordinario: apartados a, d, e y f. Extraordinario: apartados a, d, e y g. Sin puntuación indicada"
+   },
+   {
+    "tema": "Espectro en frecuencia de la señal",
+    "veces": 2,
+    "nota": "Ordinario: apartados b y g. Extraordinario: apartados b y f. Sin puntuación indicada"
+   },
+   {
+    "tema": "Sensibilidad, offset y error de linealidad de un sensor",
+    "veces": 2,
+    "nota": "Apartado c en el ordinario y en el extraordinario. Sin puntuación indicada"
+   },
+   {
+    "tema": "Rango de salida y saturación",
+    "veces": 2,
+    "nota": "Apartados h e i en el ordinario y en el extraordinario. Sin puntuación indicada"
+   },
+   {
+    "tema": "Resolución del sistema de instrumentación",
+    "veces": 2,
+    "nota": "Apartado j en el ordinario y en el extraordinario. Sin puntuación indicada"
+   }
+  ],
+  "avisos": [
+   "La división en estos temas de examen es una clasificación propia, no del profesorado.",
+   "Los parciales solo cubren el bloque de microprocesadores; por eso esos temas salen como máximo en 3 de los 5 exámenes.",
+   "Del ordinario y del extraordinario solo se han contado los problemas disponibles: no consta si el examen tenía más partes.",
+   "El enunciado del extraordinario 25/26 lleva en la cabecera «14 Enero 2026. Examen Ordinario»; se clasifica como extraordinario por el nombre del archivo original.",
+   "Parcial 24/25: la cuestión 4 vale 0,5 puntos en el enunciado y 1 punto en la solución. Se usa 0,5, que es lo que hace que el examen sume 10."
+  ]
+ },
  "evaluacion": {
   "fuente": "Ficha oficial UC3M, curso 2026/27",
   "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14266&idioma=1",
   "partes": [
    {
-    "nombre": "Ejercicios y laboratorio",
+    "nombre": "Prácticas",
     "peso": 20
    },
    {
@@ -59,6 +137,12 @@
    }
   ],
   "extraordinaria": "max",
-  "notas": []
- }
+  "notas": [
+   "El parcial elimina materia para el final y las prácticas no son obligatorias, según la presentación del curso 2026/27."
+  ]
+ },
+ "empieza": [
+  "pdf/sistemas-electronicos/parcial-tren-aterrizaje-solucion.pdf",
+  "pdf/sistemas-electronicos/final-ordinario-solucion.pdf"
+ ]
 }

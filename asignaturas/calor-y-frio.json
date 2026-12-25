@@ -9,61 +9,65 @@
   },
   "departamento": "Ingeniería Térmica y de Fluidos",
   "docentes": [
-   "María Carmen Venegas Bernal",
-   "Javier Villa Briongos"
+   {
+    "nombre": "María Carmen Venegas Bernal",
+    "correo": "mcarmen.venegas@uc3m.es"
+   },
+   {
+    "nombre": "Javier Villa Briongos",
+    "correo": "javier.villa@uc3m.es"
+   }
   ],
-  "docentesFuente": "Lista de la UC3M del curso 2025/26"
+  "docentesFuente": "Nombres: lista de la UC3M del curso 2025/26 y presentaciones de clase. Correos: directorio de la UC3M, consultado el 25/12/2026"
  },
  "temas": [
   {
    "nombre": "Cargas térmicas",
-   "detalle": ""
+   "detalle": "Condiciones de diseño, cargas exteriores e interiores, ventilación y Código Técnico de la Edificación"
   },
   {
-   "nombre": "Intercambiadores de calor",
-   "detalle": ""
-  },
-  {
-   "nombre": "Torres de refrigeración",
-   "detalle": ""
+   "nombre": "Intercambiadores y torres de refrigeración",
+   "detalle": "Métodos LMTD y ε-NTU, ensuciamiento, selección y coste; torres húmedas e híbridas y agua de reposición"
   },
   {
    "nombre": "Calderas",
-   "detalle": "Calor industrial"
+   "detalle": "Tipos de caldera, combustión y emisiones, balance de energía, rendimiento y purgas"
   },
   {
-   "nombre": "Frío por compresión mecánica",
-   "detalle": "Máquinas de refrigeración"
+   "nombre": "Refrigeración por compresión mecánica",
+   "detalle": "Ciclo simple, doble compresión y cascada en el diagrama p-h, COP, consumo y coste"
   }
  ],
  "examen": {
-  "base": "Recuento de los 17 exámenes que aparecen en los PDF (2014 a 2026)",
+  "base": "Recuento de los 17 exámenes de 2014 a 2026",
   "total": 17,
   "datos": [
    {
+    "tema": "Intercambiadores y torres de refrigeración",
+    "veces": 17,
+    "nota": "Aparece en los 17, casi siempre como un apartado dentro de un problema encadenado. La torre de refrigeración sale en 2 (enero y junio 2023). La mayoría no indica puntos por apartado."
+   },
+   {
     "tema": "Calderas",
     "veces": 14,
-    "nota": "Está en los tres más recientes que tienes: enero de 2024, junio de 2025 y junio de 2026"
+    "nota": "Suele ser el arranque del problema. Puntos indicados: junio 2019, problema 2 (4 puntos); junio 2025, caldera híbrida (5 puntos). La mayoría no indica puntos."
    },
    {
-    "tema": "Frío por compresión mecánica",
+    "tema": "Refrigeración por compresión mecánica",
     "veces": 12,
-    "nota": "En 8 de ellos, como bomba de calor o ciclo en cascada junto a una caldera"
+    "nota": "Ciclo de compresión mecánica o bomba de calor, a menudo comparada con la caldera. Junio 2025, apartado 1 (5 puntos). La mayoría no indica puntos."
    },
    {
-    "tema": "Intercambiadores de calor",
-    "veces": 6,
-    "nota": "Como pregunta principal. Además aparece como paso intermedio en problemas de caldera"
-   },
-   {
-    "tema": "Torres de refrigeración",
-    "veces": 2,
-    "nota": "Enero y junio de 2023"
+    "tema": "Cargas térmicas",
+    "veces": 4,
+    "nota": "Enero y 30 de junio de 2014, junio 2018 (parte 1) y junio 2019 (apartado 1.1). No indican puntos."
    }
   ],
   "avisos": [
-   "Un mismo examen puede contar en varios temas. Es frecuencia, no puntos: la mayoría de los enunciados no reparte la puntuación.",
-   "Los apuntes de Frío dicen que cargas térmicas no entra en el examen. Deberías verificarlo, porque la ficha oficial sí lo incluye en el programa."
+   "El recuento por temas es una clasificación propia hecha leyendo los enunciados; no figura en los exámenes.",
+   "Las partes 1 y 2 de un mismo día cuentan como un solo examen. No están todas las convocatorias de esos años.",
+   "El examen del 24 de junio de 2014 venía en un archivo rotulado como 2021-2022; se usa la fecha impresa en el examen.",
+   "No hay diapositivas de teoría de refrigeración por compresión mecánica en el material."
   ]
  },
  "evaluacion": {
@@ -85,5 +89,10 @@
   "notas": [
    "La ficha no dice cómo se reparte el 40 % de la evaluación continua. Pon tu media."
   ]
- }
+ },
+ "empieza": [
+  "pdf/calor-y-frio/intercambiadores-problemas.pdf",
+  "pdf/calor-y-frio/calderas-problemas.pdf",
+  "pdf/calor-y-frio/frio-problemas.pdf"
+ ]
 }

@@ -5,68 +5,130 @@
    "nombre": "Mariano Rubio Rubio",
    "correo": "mariano.rubio@uc3m.es",
    "despacho": "1.1.F04, edificio Agustín de Betancourt, Leganés",
-   "telefono": "916246033"
+   "telefono": "916246033",
+   "papel": "Teoría del grupo 4"
   },
   "departamento": "Ingeniería Térmica y de Fluidos",
   "docentes": [
-   "César Huete Ruiz de Lira",
-   "Mario Sánchez Sanz"
+   {
+    "nombre": "César Huete Ruiz de Lira",
+    "correo": "cesar.huete@uc3m.es"
+   },
+   {
+    "nombre": "Mario Sánchez Sanz",
+    "correo": "mario.sanchez.sanz@uc3m.es"
+   }
   ],
-  "docentesFuente": "Lista de la UC3M del curso 2025/26"
+  "docentesFuente": "Nombres: lista de la UC3M del curso 2025/26 y presentaciones de clase. Correos: directorio de la UC3M, consultado el 25/12/2026"
  },
  "temas": [
   {
    "nombre": "1. Introducción a las máquinas hidráulicas",
-   "detalle": ""
+   "detalle": "Definición y clasificación de las máquinas, elementos constructivos y altura de una turbomáquina."
   },
   {
    "nombre": "2. Repaso de mecánica de fluidos",
-   "detalle": ""
+   "detalle": "Continuidad, cantidad de movimiento, Bernoulli, energía y pérdidas de carga en tuberías."
   },
   {
    "nombre": "3. Teoría ideal de máquinas hidráulicas",
-   "detalle": ""
+   "detalle": "Triángulo de velocidades, fuerza sobre álabes, ecuación de Euler, grado de reacción y efecto del ángulo del álabe."
   },
   {
    "nombre": "4. Flujo real en bombas",
-   "detalle": ""
+   "detalle": "Corrección bidimensional (Stodola y Pfleiderer), efectos disipativos, curvas de funcionamiento y rendimientos."
   },
   {
    "nombre": "5. Turbinas hidráulicas",
-   "detalle": ""
+   "detalle": "Turbinas centrípetas y axiales (hélice, Kaplan y bulbo), ensayos, curvas y rendimientos."
   },
   {
    "nombre": "6. Semejanza en máquinas hidráulicas",
-   "detalle": ""
+   "detalle": "Teorema Pi, curvas características, diámetro y velocidad específica y diagrama de Cordier."
   },
   {
    "nombre": "7. Cavitación",
-   "detalle": ""
+   "detalle": "Cavitación en bombas y turbinas, semejanza y parámetro de Thoma."
   },
   {
    "nombre": "8. Máquinas e instalaciones hidráulicas reales",
-   "detalle": ""
+   "detalle": "Punto de funcionamiento, acoplamiento en serie y paralelo, regulación de caudal y selección de bombas."
   }
  ],
- "examen": null,
+ "examen": {
+  "base": "Recuento de los 13 enunciados de examen de 2011 a 2025 (no están todos los años)",
+  "total": 13,
+  "datos": [
+   {
+    "tema": "3. Teoría ideal de máquinas hidráulicas",
+    "veces": 13,
+    "nota": "Sale en todos: triángulos de velocidades, altura de Euler o ángulos del álabe. El grado de reacción es el apartado d de 2017 (1 p.), el 6 de nov. 2023 v1 (1 p.), el 5 de nov. 2024 A (1,5 p.), el 4 de nov. 2025 A (1 p.) y el 3 de nov. 2025 B (1 p.)."
+   },
+   {
+    "tema": "4. Flujo real en bombas",
+    "veces": 9,
+    "nota": "2011, 2017, 2018, nov. 2022 v1 y v2, ene. 2023, nov. 2023 v1 y nov. 2025 A y B. Curvas, potencias y rendimientos: apartados 5 y 8 a 11 de nov. 2023 v1 (5 p.). En nov. 2025 A, apartados 7 y 8, como bomba (1,75 p.)."
+   },
+   {
+    "tema": "5. Turbinas hidráulicas",
+    "veces": 7,
+    "nota": "Jun. 2021, ene. 2023, jun. 2023, nov. 2023 v2, nov. 2024 A y nov. 2025 A y B. Es todo el examen de nov. 2024 A (10 p.), los apartados 1 a 6 de nov. 2025 A (8,25 p.) y el 7 y el 8 de nov. 2025 B (1,75 p.)."
+   },
+   {
+    "tema": "6. Semejanza en máquinas hidráulicas",
+    "veces": 2,
+    "nota": "Solo como velocidad o diámetro específicos dados en el enunciado: 2011 (apartado e) y jun. 2021 (apartado a). Puntos no indicados."
+   },
+   {
+    "tema": "8. Máquinas e instalaciones hidráulicas reales",
+    "veces": 2,
+    "nota": "Punto de funcionamiento de bomba e instalación: 2011 (apartados b y c, sin puntos indicados) y 2018 (apartado a, 1,5 p., y apartado b, sin puntos indicados)."
+   },
+   {
+    "tema": "2. Repaso de mecánica de fluidos",
+    "veces": 1,
+    "nota": "Pérdidas de carga en la tubería: 2011 (apartado b). Puntos no indicados."
+   }
+  ],
+  "avisos": [
+   "El reparto de los enunciados por temas es una deducción a partir de lo que pide cada apartado; no viene en los exámenes. Un mismo apartado puede contar en varios temas, así que los puntos no se pueden sumar.",
+   "Los 13 enunciados corresponden a 10 convocatorias: 2011, 2017, 2018, jun. 2021, nov. 2022 (v1 y v2), ene. 2023, jun. 2023, nov. 2023 (v1 y v2), nov. 2024 (A) y nov. 2025 (A y B). Cada versión o modelo cuenta como un enunciado.",
+   "La muestra está sesgada hacia los temas 3 a 5: casi todo son parciales o problemas de rodete. Que un tema salga poco o no salga, como cavitación, no indica que no entre en el examen final.",
+   "De jun. 2021, ene. 2023 y jun. 2023 solo consta el problema de rodete; no se sabe si el examen tenía más ejercicios.",
+   "Los puntos solo constan completos en nov. 2023 v1, nov. 2024 A y nov. 2025 A y B, y en parte en 2017 y 2018.",
+   "Los dos enunciados de nov. 2025 se han contado a partir de una transcripción, no del examen original."
+  ]
+ },
  "evaluacion": {
   "fuente": "Ficha oficial UC3M, curso 2026/27",
   "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14268&idioma=1",
   "partes": [
    {
-    "nombre": "Evaluación continua (parcial y trabajo)",
-    "peso": 55
+    "nombre": "Trabajo en grupo",
+    "peso": 10
    },
    {
-    "nombre": "Examen final",
+    "nombre": "Parcial (temas 1 a 5)",
+    "peso": 45
+   },
+   {
+    "nombre": "Examen final (resto de temas y laboratorio)",
     "peso": 45,
     "final": true
    }
   ],
-  "extraordinaria": null,
+  "extraordinaria": "otra",
   "notas": [
-   "Hay una nota mínima en los exámenes escritos, pero la ficha no dice cuál. Confírmala en Aula Global.",
-   "La ficha no dice cuánto pesan por separado el parcial y el trabajo en grupo. Pon tu media."
+   "Hay una nota mínima en el parcial y en el final, pero la ficha no dice cuál. Confírmala en Aula Global.",
+   "Reparto sacado de un resumen de la ficha oficial y de la del profesor. Deberías verificarlo.",
+   "Si repites en el final los temas del parcial, cuenta la mejor de las dos notas: ponla en la casilla del parcial.",
+   "El laboratorio se evalúa dentro del final, vale 0,675 puntos y exige haber asistido.",
+   "En la extraordinaria cuenta la mejor nota entre esta fórmula y la mitad de cada parte del examen."
   ]
- }
+ },
+ "empieza": [
+  "pdf/maquinas-hidraulicas/guia-formulas-enunciados.pdf",
+  "pdf/maquinas-hidraulicas/problemas-resueltos.pdf"
+ ],
+ "sueltos": "Problemas de varios temas (3 a 5)"
 }
