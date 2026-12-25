@@ -712,6 +712,86 @@
    "tipo": "practica",
    "paginas": 11,
    "archivo": "pdf/ingenieria-estructural/practica1-informe.pdf"
+  },
+  {
+   "asignatura": "ingenieria-estructural",
+   "titulo": "Articuladas: enunciados para practicar",
+   "tema": "Tema 2. Estructuras articuladas",
+   "tipo": "problemas",
+   "fecha": "2026-12-25",
+   "paginas": 19,
+   "archivo": "pdf/ingenieria-estructural/tema2-enunciados.pdf",
+   "solucion": "pdf/ingenieria-estructural/tema2-apuntes.pdf"
+  },
+  {
+   "asignatura": "ingenieria-estructural",
+   "titulo": "Reticuladas: enunciados para practicar",
+   "tema": "Tema 3. Estructuras reticuladas",
+   "tipo": "problemas",
+   "fecha": "2026-12-25",
+   "paginas": 22,
+   "archivo": "pdf/ingenieria-estructural/tema3-enunciados.pdf",
+   "solucion": "pdf/ingenieria-estructural/tema3-apuntes.pdf"
+  },
+  {
+   "asignatura": "ingenieria-estructural",
+   "titulo": "Cálculo matricial: enunciados para practicar",
+   "tema": "Tema 4. Cálculo matricial",
+   "tipo": "problemas",
+   "fecha": "2026-12-25",
+   "paginas": 18,
+   "archivo": "pdf/ingenieria-estructural/tema4-enunciados.pdf",
+   "solucion": "pdf/ingenieria-estructural/tema4-problemas.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Tema 1: enunciados para practicar",
+   "tema": "Tema 1. Introducción a la Ingeniería Química",
+   "tipo": "problemas",
+   "fecha": "2026-12-25",
+   "paginas": 5,
+   "archivo": "pdf/procesos-quimicos/tema1-enunciados.pdf",
+   "solucion": "pdf/procesos-quimicos/tema1-problemas.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Tema 2: enunciados para practicar",
+   "tema": "Tema 2. Balances de materia",
+   "tipo": "problemas",
+   "fecha": "2026-12-25",
+   "paginas": 7,
+   "archivo": "pdf/procesos-quimicos/tema2-enunciados.pdf",
+   "solucion": "pdf/procesos-quimicos/tema2-problemas.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Tema 3: enunciados para practicar",
+   "tema": "Tema 3. Operaciones básicas",
+   "tipo": "problemas",
+   "fecha": "2026-12-25",
+   "paginas": 9,
+   "archivo": "pdf/procesos-quimicos/tema3-enunciados.pdf",
+   "solucion": "pdf/procesos-quimicos/tema3-problemas.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Tema 4: enunciados para practicar",
+   "tema": "Tema 4. Cinética química",
+   "tipo": "problemas",
+   "fecha": "2026-12-25",
+   "paginas": 14,
+   "archivo": "pdf/procesos-quimicos/tema4-enunciados.pdf",
+   "solucion": "pdf/procesos-quimicos/tema4-problemas.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Tema 5: enunciados para practicar",
+   "tema": "Tema 5. Ingeniería de reacción",
+   "tipo": "problemas",
+   "fecha": "2026-12-25",
+   "paginas": 18,
+   "archivo": "pdf/procesos-quimicos/tema5-enunciados.pdf",
+   "solucion": "pdf/procesos-quimicos/tema5-problemas.pdf"
   }
  ],
  "fechas": {
@@ -742,5 +822,6 @@
     "hasta": "2027-06-29"
    }
   ]
- }
+ },
+ "buzon": ""
 }
