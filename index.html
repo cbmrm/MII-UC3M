@@ -320,7 +320,7 @@ const portada=d=>{const c=el('span',{className:'pt',textContent:'PDF'}),i=el('im
 function fila(d,conAsig){
   const t=norm(d.tipo),a=datos.asignaturas.find(x=>x.id===d.asignatura);
   const b=el('button',{className:'doc',onclick:ir(idDoc(d))},portada(d),
-    el('span',{},el('b',{textContent:d.titulo}),el('small',{textContent:[conAsig&&a?.nombre,NOMBRE[t]||d.tipo,d.paginas&&d.paginas+(d.paginas===1?' página':' páginas'),fecha(d.fecha)].filter(Boolean).join(' · ')})),el('em',{textContent:'Ver'}));
+    el('span',{},el('b',{textContent:d.titulo}),el('small',{textContent:[conAsig&&a?.nombre,NOMBRE[t]||d.tipo,d.paginas&&d.paginas+(d.paginas===1?' página':' páginas'),fecha(d.fecha)].filter(Boolean).join(' · ')}),d.nota&&!d.convocatoria?el('small',{textContent:d.nota}):''),el('em',{textContent:'Ver'}));
   if(a)b.style.setProperty('--c',color(a));b.dataset.doc=idDoc(d);b.addEventListener('click',()=>{clic=b});
   const g=el('a',{className:'baja',href:d.archivo,download:nombreFich(d),title:'Descargar'});g.innerHTML=FLECHA;g.setAttribute('aria-label','Descargar '+d.titulo);
   return el('div',{className:'fila'},b,g)}

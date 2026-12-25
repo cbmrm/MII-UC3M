@@ -130,5 +130,6 @@
   "pdf/maquinas-hidraulicas/guia-formulas-enunciados.pdf",
   "pdf/maquinas-hidraulicas/problemas-resueltos.pdf"
  ],
- "sueltos": "Problemas de varios temas (3 a 5)"
+ "sueltos": "Problemas de varios temas (3 a 5)",
+ "aviso": "Todavía no están todos los temas. Faltan los apuntes de los temas 6, 7 y 8 y lo del laboratorio."
 }
