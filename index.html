@@ -643,22 +643,15 @@ let destino=0,turno=0,pdf=null,actual=null,zoom=1,ojo=null,base=[];
 const hojas=$('hojas');
 const aviso=(t,prog)=>{const a=el('div',{id:'aviso',textContent:t});if(prog)a.append(prog);hojas.replaceChildren(a)};
 function cierra(){turno++;ojo?.disconnect();ojo=null;pdf?.destroy();pdf=null;actual=null;base=[];hojas.replaceChildren();$('num').textContent=''}
-async function abre(d){
+async function abre(d,pag){
   cierra();const yo=turno;actual=d;zoom=1;
   $('tit').textContent=d.titulo;$('baja').href=d.archivo;$('baja').download=nombreFich(d);$('sol').hidden=!d.solucion||enSim(d);pintaReloj();
-  const barra=el('progress');aviso('Descargando el documento…',barra);
+  aviso('Abriendo el documento…',el('progress'));
   try{
-    const listo=cargaLector();listo.catch(()=>{});
-    const r=await fetch(d.archivo);
-    if(!r.ok)throw Error('No encuentro el archivo '+d.archivo+'.');
-    const trozos=[],lector=r.body.getReader(),total=+r.headers.get('content-length');let n=0;
-    for(;;){const{done,value}=await lector.read();if(yo!==turno){lector.cancel();return}if(done)break;trozos.push(value);n+=value.length;
-      if(total>=n){barra.max=total;barra.value=n}
-      $('num').textContent=(n/1048576).toFixed(1).replace('.',',')+' MB'}
-    const b=new Blob(trozos,{type:'application/pdf'});
-    await listo;if(yo!==turno)return;
+    await cargaLector();if(yo!==turno)return;
     pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
-    const p=await pdfjsLib.getDocument({data:await b.arrayBuffer(),isEvalSupported:false,cMapUrl:'lib/',CMapReaderFactory:CMapas}).promise;
+    // Baja solo los trozos de las páginas que se miran, no el PDF entero. Si el servidor no sabe partirlo, pdf.js lo baja completo.
+    const p=await pdfjsLib.getDocument({url:d.archivo,rangeChunkSize:131072,disableAutoFetch:true,disableStream:true,isEvalSupported:false,cMapUrl:'lib/',CMapReaderFactory:CMapas}).promise;
     if(yo!==turno){p.destroy();return}
     pdf=p;
     const v=(await p.getPage(1)).getViewport({scale:1});if(yo!==turno)return;
@@ -667,9 +660,9 @@ async function abre(d){
     medidas();
     ojo=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?dibuja(e.target):borra(e.target)},{root:hojas,rootMargin:'120% 0px'});
     for(const h of hojas.children)ojo.observe(h);
-    const g=destino||+lee('pag:'+d.archivo);if(g>1&&hojas.children[g-1])hojas.scrollTop=hojas.children[g-1].offsetTop-hojas.offsetTop-10;
+    const g=pag||destino||+lee('pag:'+d.archivo);if(g>1&&hojas.children[g-1])hojas.scrollTop=hojas.children[g-1].offsetTop-hojas.offsetTop-10;
     marca();hojas.focus({preventScroll:true});
-  }catch(e){if(yo===turno){console.error(e);$('num').textContent='';aviso('No se ha podido abrir. '+(e.message||''))}}
+  }catch(e){if(yo===turno){console.error(e);$('num').textContent='';aviso('No se ha podido abrir. '+(e?.name==='MissingPDFException'?'No encuentro el archivo '+d.archivo+'.':e.message||''))}}
 }
 const ancho=()=>Math.min(hojas.clientWidth-20,900)*zoom;
 function medidas(){const w=ancho();[...hojas.children].forEach((h,i)=>{if(!base[i])return;h.style.width=w+'px';h.style.height=w*base[i][1]/base[i][0]+'px'})}
@@ -686,7 +679,7 @@ async function dibuja(h){
     const vp=pg.getViewport({scale:k}),c=el('canvas',{width:Math.round(vp.width),height:Math.round(vp.height)});
     h.replaceChildren(c);h.tarea=pg.render({canvasContext:c.getContext('2d'),viewport:vp});
     await h.tarea.promise;if(h.token===t)h.dataset.ok=1;pg.cleanup();
-  }catch(e){if(e?.name!=='RenderingCancelledException'&&yo===turno)console.error(e)}
+  }catch(e){if(e?.name!=='RenderingCancelledException'&&yo===turno&&h.token===t){console.error(e);h.replaceChildren(el('button',{textContent:'No se ha cargado esta página. Repetir',onclick:()=>abre(actual,+h.dataset.n)}))}}
 }
 function pagina(){const y=hojas.scrollTop+hojas.clientHeight/3+hojas.offsetTop;let n=1;for(const h of hojas.children){if(h.offsetTop>y)break;n=+h.dataset.n||1}return n}
 function marca(){if(!pdf)return;const n=pagina();$('num').textContent=n+' / '+pdf.numPages;guarda('pag:'+actual.archivo,n)}
