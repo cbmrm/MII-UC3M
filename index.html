@@ -218,6 +218,7 @@ dd b{font-size:18px}
 #hojas div{background:#fff;margin:0 auto 10px;position:relative}
 #hojas canvas{width:100%;height:100%;display:block}
 #hojas #aviso{background:none;margin:auto;padding:24px;text-align:center;max-width:44ch}
+#hojas #aviso.previa{position:relative;padding:0;max-width:none;margin:0 auto 10px;color:#0e1230;font-weight:600}.previa img{display:block;width:100%;opacity:.22;margin-bottom:-100%}.previa progress{position:relative}
 #aviso progress{width:220px;accent-color:var(--btn);display:block;margin:14px auto 0}
 @media(max-width:699px){#hero .esc{height:60vw;margin-top:-8px}#hero .esc:has(.d){height:150px}}
 @media(max-width:760px){
@@ -635,9 +636,10 @@ const guardaNotas=()=>guarda('notas',JSON.stringify(notas));
 // Tablas de caracteres que piden algunos PDF; se cargan solo si hacen falta.
 let tablas=null;
 class CMapas{async fetch({name}){tablas??=fetch('lib/cmaps.json').then(r=>r.json());const b=(await tablas)[name];if(!b)throw Error('Falta la tabla '+name);return{cMapData:Uint8Array.from(atob(b),c=>c.charCodeAt(0)),compressionType:1}}}
-// El programa que lee los PDF pesa: se carga al abrir el primero, no al entrar en la página.
-let lectorPdf=null;
-const cargaLector=()=>lectorPdf??=new Promise((s,n)=>{const e=el('script',{src:'lib/pdf.min.js',onload:s,onerror:()=>{lectorPdf=null;e.remove();n(Error('No se ha cargado el lector. Vuelve a intentarlo.'))}});document.head.append(e)});
+// El programa que lee los PDF pesa: se prepara cuando la página ya se ve, y se reutiliza de un documento a otro.
+let lectorPdf=null,motor=null;
+const calienta=()=>{if(!navigator.connection?.saveData)cargaLector().catch(()=>{})};
+const cargaLector=()=>lectorPdf??=new Promise((s,n)=>{const e=el('script',{src:'lib/pdf.min.js',onload:()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';motor=new pdfjsLib.PDFWorker();s()},onerror:()=>{lectorPdf=null;e.remove();n(Error('No se ha cargado el lector. Vuelve a intentarlo.'))}});document.head.append(e)});
 // Lector de PDF: solo dibuja las páginas cercanas a la pantalla, para no llenar la memoria del móvil.
 // destino: página pedida en la dirección (#documento~página), al venir de la búsqueda por tipo de problema.
 let destino=0,turno=0,pdf=null,actual=null,zoom=1,ojo=null,base=[];
@@ -648,11 +650,12 @@ async function abre(d,pag){
   cierra();const yo=turno;actual=d;zoom=1;
   $('tit').textContent=d.titulo;$('baja').href=d.archivo;$('baja').download=nombreFich(d);$('sol').hidden=!d.solucion||enSim(d);pintaReloj();
   aviso('Abriendo el documento…',el('progress'));
+  // Mientras llega, la portada en pequeño que ya se ha visto en la lista.
+  if((pag||destino||+lee('pag:'+d.archivo)||1)<2){const i=el('img',{alt:''});i.onload=()=>{if(yo===turno&&!pdf&&$('aviso')){$('aviso').className='previa';$('aviso').style.width=ancho()+'px';$('aviso').prepend(i)}};i.src='portadas/'+d.archivo.slice(4,-4)+'.jpg'}
   try{
     await cargaLector();if(yo!==turno)return;
-    pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
     // Baja solo los trozos de las páginas que se miran, no el PDF entero. Si el servidor no sabe partirlo, pdf.js lo baja completo.
-    const p=await pdfjsLib.getDocument({url:d.archivo,rangeChunkSize:131072,disableAutoFetch:true,disableStream:true,isEvalSupported:false,cMapUrl:'lib/',CMapReaderFactory:CMapas}).promise;
+    const p=await pdfjsLib.getDocument({url:d.archivo,worker:motor,rangeChunkSize:65536,disableAutoFetch:true,disableStream:true,isEvalSupported:false,cMapUrl:'lib/',CMapReaderFactory:CMapas}).promise;
     if(yo!==turno){p.destroy();return}
     pdf=p;
     const v=(await p.getPage(1)).getViewport({scale:1});if(yo!==turno)return;
@@ -735,6 +738,7 @@ let scrollFicha=0;addEventListener('scroll',()=>{if(!$('ficha').hidden&&$('lecto
     const hay=new Set(datos.documentos.map(d=>d.archivo));
     datos.documentos.push(...datos.documentos.filter(d=>d.convocatoria&&d.solucion&&!hay.has(d.solucion)).map(d=>({asignatura:d.asignatura,titulo:d.titulo+', resuelto',tema:d.tema,tipo:'examen',fecha:d.fecha,paginas:d.paginasSolucion,archivo:d.solucion,convocatoria:d.convocatoria,resuelve:true})));
     pintaSube();pintaInicio();ruta();pintaReloj();addEventListener('hashchange',ruta);
+    const tras=()=>setTimeout(calienta,300);document.readyState==='complete'?tras():addEventListener('load',tras);
   }catch(e){console.error(e);$('lista').replaceChildren(vacio('No se ha podido leer la lista','Falla apuntes.json. Recarga la página.'))}
 })();
 }
