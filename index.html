@@ -182,7 +182,8 @@ p+.par{margin-top:20px}
 .sube{background:var(--soft);border-radius:20px;padding:22px 24px;margin-top:28px;display:grid;gap:14px 28px;align-items:end}.sube[hidden],.busca .sube{display:none}
 .sube h2{font-size:25px}.sube h2+p{color:var(--mut);margin-top:6px}.sube form{display:grid;gap:12px}
 @media(min-width:900px){.sube{grid-template-columns:1fr 1.25fr}.sube form{grid-template-columns:1fr auto;align-items:end}.sube .msj{grid-column:1/-1}}
-#hero .subir{background:#fff;color:#14142b;font-weight:600;border-radius:12px;padding:0 20px;min-height:48px;margin-top:16px;display:inline-flex;align-items:center;gap:10px}
+#hero .subir{background:#fff;color:#14142b;font-weight:600;border-radius:12px;padding:0 20px;min-height:48px;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;flex:none}
+#hero .falta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px}#hero .falta p{color:#fff;margin:0;font-size:17px;line-height:1.35;flex:0 1 330px;text-wrap:balance}
 .subir svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pri{background:var(--btn);color:#fff;font-weight:600;padding:0 24px;min-height:50px;justify-self:start}.pri:disabled{opacity:.6}
 .env>.msj{color:var(--ink);font-weight:500}.msj:empty,.peso:empty{display:none}.peso{color:var(--mut);margin-top:-8px}.msj span{display:block}.msj progress{width:100%;height:10px;margin-top:12px;accent-color:var(--btn)}
@@ -437,7 +438,7 @@ function pintaSube(){
   if(!datos.buzon)return;
   const s=el('select',{},el('option',{value:'',textContent:'Elige una'}),...[1,2].map(n=>el('optgroup',{label:n===1?'Primer año':'Segundo año'},...datos.asignaturas.filter(a=>(a.curso||1)===n).map(a=>el('option',{value:a.id,textContent:a.nombre}))))),m=el('p',{className:'msj'}),f=el('form',{noValidate:true},rotulo('Asignatura',s),el('button',{className:'pri',textContent:'Subir apuntes'}),m);
   m.setAttribute('role','status');f.onsubmit=e=>{e.preventDefault();if(!s.value){m.textContent='Elige primero la asignatura.';s.focus();return}m.textContent='';aSubir=true;location.hash=s.value};
-  $('sube').replaceChildren(el('div',{},el('h2',{textContent:'¿Tienes apuntes que ayuden?'}),par('Súbelos en PDF, sin cuenta. Se revisan antes de publicarlos.')),f);$('sube').hidden=false}
+  $('sube').replaceChildren(el('div',{},el('h2',{textContent:'¿Ves que falta algo o tienes apuntes que pueden ayudar?'}),par('Súbelos en PDF, sin cuenta. Se revisan antes de publicarlos.')),f);$('sube').hidden=false}
 const enlace=c=>/^[\w.+-]+@[\w.-]+$/.test(c)?el('a',{href:'mailto:'+c,textContent:c}):el('span',{textContent:c});
 const PEST=[['temas','Temas'],['examenes','Exámenes'],['examen','Ejercicios'],['practicas','Prácticas'],['nota','Nota'],['companeros','Compañeros'],['info','Info']];
 async function abreFicha(a){
@@ -450,7 +451,7 @@ function pintaFicha(){
   const w=el('div',{className:'w'},el('button',{className:'vol',textContent:'Asignaturas',onclick:ir('inicio')}),el('h1',{textContent:a.nombre}),
     par([(a.curso===2?'Segundo':'Primer')+' año, '+(CUATRI[a.cuatrimestre]||'').toLowerCase(),a.ects+' ECTS',fechaDe(a)&&dias(fechaDe(a))>=0&&'examen: '+faltan(dias(fechaDe(a))).toLowerCase()].filter(Boolean).join(' · ')));
   if(c?.nombre){const b=c.correo&&el('button',{textContent:'Copiar correo'});if(b)b.onclick=()=>copia(b,c.correo);w.append(el('div',{className:'prof'},el('b',{textContent:c.nombre}),c.correo?enlace(c.correo):'',b||''))}
-  if(datos.buzon){const b=el('button',{className:'subir',onclick:alFormulario});b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></svg>Subir apuntes';w.append(b)}
+  if(datos.buzon){const b=el('button',{className:'subir',onclick:alFormulario});b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></svg>Subir apuntes';w.append(el('div',{className:'falta'},b,par('¿Ves que falta algo o tienes apuntes que pueden ayudar? Súbelos.')))}
   const tabs=el('div',{className:'w',role:'tablist'},...pest.map(([k,t])=>{const b=el('button',{textContent:t,role:'tab',id:'t-'+k,onclick:()=>{suelta();pestana=k;for(const o of tabs.children)o.setAttribute('aria-selected',o===b);panel()}});b.setAttribute('aria-selected',k===pestana);return b}));
   guardaLector();const esc=el('div',{className:'esc'});if(Object.hasOwn(ESCENAS,a.id))esc.innerHTML=escena(a.id);else dibujo(esc,a.id);$('ficha').replaceChildren(el('div',{id:'hero'},w,esc),el('div',{id:'tabs'},tabs),el('div',{className:'w',id:'panel',role:'tabpanel'}));panel()}
 function panel(){
