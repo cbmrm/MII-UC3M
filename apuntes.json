@@ -161,6 +161,22 @@
  ],
  "documentos": [
   {
+   "asignatura": "calor-y-frio",
+   "titulo": "Hoja rápida: fórmulas y pasos",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "paginas": 2,
+   "archivo": "pdf/calor-y-frio/hoja-rapida.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Hoja rápida: ratios y modelos para el caso",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "paginas": 2,
+   "archivo": "pdf/gestion-empresas/hoja-rapida.pdf"
+  },
+  {
    "asignatura": "ingenieria-estructural",
    "titulo": "Bloque 1: hiperestatismo, Mohr y temperatura",
    "tema": "Tema 1. Procedimientos de análisis",
