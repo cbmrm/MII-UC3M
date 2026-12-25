@@ -1,6 +1,8 @@
 /**
  * Buzón de la web de apuntes. Guarda en una carpeta PRIVADA de tu Google Drive
  * lo que envían los compañeros. Solo escribe: no enseña ni borra nada.
+ * Con el permiso drive.file (ver appsscript.json) solo alcanza los archivos que
+ * ha creado este mismo script, no el resto de tu Drive.
  */
 const CARPETA = 'Aportaciones web MII';
 const MAX_MB = 15;
@@ -30,7 +32,7 @@ const ASIGNATURAS = [
 
 /** Pulsa Ejecutar una vez con esta función para dar permiso y crear la carpeta. */
 function preparar() {
-  Logger.log('Listo. Carpeta creada: ' + carpeta_().getName());
+  Logger.log('Listo. Carpeta creada: ' + carpeta_());
 }
 
 function doGet() {
@@ -68,8 +70,7 @@ function doPost(e) {
 
     const hora = Utilities.formatDate(new Date(), 'Europe/Madrid', 'HHmmss');
     blob.setName([hoy + ' ' + hora, tipo, d.asignatura, titulo || 'aviso'].join(' - ') + (tipo === 'ERROR' ? '.txt' : '.pdf'));
-    const f = carpeta_().createFile(blob);
-    if (tipo === 'DOCUMENTO' && nota) f.setDescription(nota);
+    Drive.Files.create({ name: blob.getName(), parents: [carpeta_()], description: tipo === 'DOCUMENTO' ? nota : '' }, blob);
     return responde_({ ok: true });
   } catch (x) {
     console.error(x);
@@ -81,10 +82,10 @@ function doPost(e) {
 
 function carpeta_() {
   const p = PropertiesService.getScriptProperties(), id = p.getProperty('carpeta');
-  if (id) return DriveApp.getFolderById(id);
-  const c = DriveApp.createFolder(CARPETA);
-  p.setProperty('carpeta', c.getId());
-  return c;
+  if (id) return id;
+  const c = Drive.Files.create({ name: CARPETA, mimeType: 'application/vnd.google-apps.folder' });
+  p.setProperty('carpeta', c.id);
+  return c.id;
 }
 function limpia_(t, n) { return String(t || '').replace(/[\\/:*?"<>|\x00-\x1f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
 function falla_(m) { return responde_({ ok: false, error: m }); }
