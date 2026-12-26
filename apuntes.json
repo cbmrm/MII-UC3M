@@ -353,6 +353,14 @@
   },
   {
    "asignatura": "maquinas-hidraulicas",
+   "titulo": "Finales, parte 2: seis exámenes resueltos (temas 6 a 8)",
+   "tipo": "problemas",
+   "fecha": "2026-12-26",
+   "paginas": 19,
+   "archivo": "pdf/maquinas-hidraulicas/finales-parte2-resueltos.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
    "titulo": "Dos exámenes de práctica resueltos (no oficiales)",
    "tipo": "problemas",
    "fecha": "2026-11-11",
@@ -411,6 +419,41 @@
    "fecha": "2024-10-24",
    "paginas": 16,
    "archivo": "pdf/maquinas-hidraulicas/tema5-apuntes.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Tema 6: semejanza, fórmulas y problemas resueltos",
+   "tema": "6. Semejanza en máquinas hidráulicas",
+   "tipo": "apuntes",
+   "fecha": "2026-12-26",
+   "paginas": 8,
+   "archivo": "pdf/maquinas-hidraulicas/tema6-apuntes.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Tema 7: cavitación, fórmulas y problemas resueltos",
+   "tema": "7. Cavitación",
+   "tipo": "apuntes",
+   "fecha": "2026-12-26",
+   "paginas": 10,
+   "archivo": "pdf/maquinas-hidraulicas/tema7-apuntes.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Tema 8: instalaciones, fórmulas y problemas resueltos",
+   "tema": "8. Máquinas e instalaciones hidráulicas reales",
+   "tipo": "apuntes",
+   "fecha": "2026-12-26",
+   "paginas": 9,
+   "archivo": "pdf/maquinas-hidraulicas/tema8-apuntes.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Práctica. Guía: bomba centrífuga",
+   "tipo": "practica",
+   "fecha": "2026-12-26",
+   "paginas": 3,
+   "archivo": "pdf/maquinas-hidraulicas/practica1-guia.pdf"
   },
   {
    "asignatura": "procesos-quimicos",

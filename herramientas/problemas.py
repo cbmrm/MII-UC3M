@@ -73,7 +73,13 @@ Grado de reacción: sigma
 Pérdidas y rendimientos: hidráulico volumétrico mecánico potencia fricción choque
 Curva característica H(Q): altura caudal variable parábola
 Punto de funcionamiento en instalación: tubería curva de la instalación depósitos
-Curvas de turbinas y velocidad específica: colina apertura''',
+Curvas de turbinas y velocidad específica: colina apertura
+Semejanza y diseño a escala: modelo adimensional diámetro Cordier Ds velocidad específica
+Cambio de velocidad de giro: rpm variador regulación semejanza rendimiento máximo
+Cavitación: NPSH aspiración Thoma altura disponible necesaria presión de vapor
+Bombas en serie o en paralelo: acoplamiento asociación dos bombas
+Llenado o vaciado de depósito: tiempo energía nivel tanque
+Instalación con ramales: bifurcación by-pass bypass nudo''',
  'procesos-quimicos': '''
 Cambio de unidades: conversión sistema imperial gas ideal
 Análisis dimensional: Rayleigh números adimensionales unidades homogeneidad
@@ -227,7 +233,7 @@ pon(cal, 'Boletín 6: torre híbrida', [HI, TH, AP], 'reposición', f'E {C}torre
 
 # ---------- Máquinas Hidráulicas ----------
 maq, MR, MCO = 'maquinas-hidraulicas', 'maquinas-hidraulicas/problemas-resueltos', 'maquinas-hidraulicas/coleccion-problemas-rodete'
-BCE, BAX, BMI, TFR, TAX, TRE, TCE, EU, GR, PE, HQ, PF, CV = [l.split(':')[0] if not l.startswith('Curva car') else 'Curva característica H(Q)' for l in TIPOS[maq].strip().split('\n')]
+BCE, BAX, BMI, TFR, TAX, TRE, TCE, EU, GR, PE, HQ, PF, CV, SE, NG, CA, SP, LL, RA = [l.split(':')[0] if not l.startswith('Curva car') else 'Curva característica H(Q)' for l in TIPOS[maq].strip().split('\n')]
 pon(maq, 'Guía de fórmulas y enunciados', [EU, GR, PE, HQ], '', 'M maquinas-hidraulicas/guia-formulas-enunciados 1')
 for n, t, tp, w, c in [
   (1, 'Ejemplo 3.9.1: bomba centrífuga', [BCE, EU], '', 0), (2, 'Ejemplo 3.9.2: turbina axial', [TAX, EU], '', 0), (3, 'Ejemplo 3.9.3: turbina Francis', [TFR, EU], '', 0),
@@ -242,6 +248,18 @@ for n, t, tp, w, c in [
     pon(maq, t, tp, w, f'R {MR} ={n}. ' + (f' ; R {MCO} =P{c}:' if c else ''))
 for n, t, tp in [(1, 'turbina Francis', [TFR, EU]), (2, 'bomba mixta', [BMI, EU])]:
     pon(maq, f'Examen de práctica {n}: {t}', tp, 'no oficial', f'E maquinas-hidraulicas/examen-practica-{n}-enunciado 1 ; R maquinas-hidraulicas/examen-practica-{n}-resuelto 1')
+for t, n, tit, tp, w in [
+  (6, 1, 'Semejanza 6.1: doble caudal y doble velocidad', [SE, NG], ''), (6, 2, 'Semejanza 6.2: modelo a escala con aire (UNED)', [SE], ''), (6, 3, 'Semejanza 6.3: ¿trabaja en rendimiento máximo? (UNED)', [SE, PE, BCE], ''),
+  (6, 4, 'Semejanza 6.4: diseño de una bomba a partir de un modelo', [SE, HQ, BMI], ''), (6, 5, 'Semejanza 6.5: bomba multietapa', [SE, SP, BCE], 'rodetes'), (6, 6, 'Semejanza 6.6: velocidad para rendimiento máximo', [NG, PF], ''),
+  (7, 1, 'Cavitación 7.1: bomba con agua a 60 °C', [CA, SE], 'Cordier'), (7, 2, 'Cavitación 7.2: turbina sobre el desagüe', [CA], 'altura límite'), (7, 3, 'Cavitación 7.3: caudal máximo y válvula (UNED)', [CA, PF, NG], ''), (7, 4, 'Cavitación 7.4: depósito que se vacía', [CA, LL], 'pozo'),
+  (8, 1, 'Instalaciones 8.1: llenar un depósito, tiempo y energía', [LL, PF, NG], ''), (8, 2, 'Instalaciones 8.2: bomba con válvula de by-pass', [RA, PF, CA, NG], ''), (8, 3, 'Instalaciones 8.3: dos bombas en paralelo (UNED)', [SP, NG], ''), (8, 4, 'Instalaciones 8.4: tres bombas en serie (UNED)', [SP, NG], '')]:
+    pon(maq, tit, tp, w, f'R maquinas-hidraulicas/tema{t}-apuntes ={t}.{n}. ')
+for n, tit, tp, w in [
+  (1, 'Final de enero de 2025, parte 2: central de bombeo', [PF, SP, NG, CA, LL, SE], 'embalse turbina'), (2, 'Final de enero de 2024, parte 2: circuito de refrigeración', [PF, NG, SP, LL, CA], 'circuito cerrado'),
+  (3, 'Final de enero de 2023, parte 2: filtrado de salmuera', [PF, NG, SP, RA], 'sales filtro'), (4, 'Final de junio de 2022, parte 2: agua de un lago a un pueblo', [PF, NG, RA], 'gravedad'),
+  (5, 'Final de enero de 2022, parte 2: flyboard', [PF, NG, SP, CA], 'moto de agua'), (6, 'Final de enero de 2020 (adaptado), parte 2: dos tanques', [PF, LL, NG, CA, RA], 'vaciado simultáneo')]:
+    pon(maq, tit, tp, w, f'R maquinas-hidraulicas/finales-parte2-resueltos ={n}. ')
+pon(maq, 'Práctica de laboratorio: curvas de una bomba centrífuga', [SE, HQ, PE, BCE], 'ensayo', 'M maquinas-hidraulicas/practica1-guia 1')
 
 # ---------- Procesos Químicos ----------
 pro, Q = 'procesos-quimicos', 'procesos-quimicos/tema'
