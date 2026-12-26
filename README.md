@@ -8,7 +8,7 @@ Apuntes ordenados por año, cuatrimestre y asignatura. Página hecha por un alum
 
 Campos opcionales de un documento: `solucion` (ruta del PDF resuelto, lo pone en la pestaña Ejercicios) y `extra: true` (lo manda a «Más material»). En `asignaturas/<id>.json`, `empieza` es la lista de PDF de «Empieza por aquí». En `apuntes.json`, `examen: "AAAA-MM-DD"` en una asignatura pone la fecha del examen para todos; `examenHora` y `examenAulas` son opcionales.
 
-Aportaciones: un documento con `aportacion: true` sale solo en la pestaña Compañeros de su asignatura. `buzon` (en `apuntes.json`) es la dirección del script que recibe los envíos; vacía, los formularios no se ven. El código del script está en `buzon/codigo.gs`. En `asignaturas/<id>.json`, `aviso` es una nota destacada arriba de la ficha.
+Aportaciones: un documento con `aportacion: true` sale solo en la pestaña Compañeros de su asignatura. Los enlaces aprobados van en `enlaces` (en `apuntes.json`), con `asignatura`, `titulo`, `url` y `nota` opcional, y salen en esa misma pestaña. Al buzón llegan como un aviso de texto cuyo título empieza por «ENLACE». `buzon` (en `apuntes.json`) es la dirección del script que recibe los envíos; vacía, los formularios no se ven. El código del script está en `buzon/codigo.gs`. En `asignaturas/<id>.json`, `aviso` es una nota destacada arriba de la ficha.
 
 Tras añadir o cambiar un PDF, ejecuta `python3 herramientas/portadas.py` para crear la miniatura de su primera página en `portadas/`. Si el PDF trae problemas o cambia de páginas, añade sus líneas en `herramientas/problemas.py` y ejecútalo: crea `problemas.json`, el índice de la búsqueda por tipo de problema. Un enlace a una página concreta se escribe `#documento~página`.
 

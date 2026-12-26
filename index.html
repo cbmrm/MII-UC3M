@@ -190,7 +190,7 @@ p+.par{margin-top:20px}.par>.docs>.ver{justify-self:start}
 #hero .falta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px}#hero .falta p{color:var(--ink);margin:0;font-size:17px;line-height:1.35;flex:0 1 330px;text-wrap:balance}
 .subir svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pri{background:var(--btn);color:#fff;font-weight:600;padding:0 24px;min-height:50px;justify-self:start}.pri:disabled{opacity:.6}
-.env>.msj{color:var(--ink);font-weight:500}.msj:empty,.env .peso:empty{display:none}.env .peso{color:var(--mut);margin-top:-8px}.msj span{display:block}.elige{min-height:52px;padding:0 20px;border:1.5px dashed var(--btn);border-radius:12px;color:var(--btn);font-weight:600;background:var(--card)}.elige:disabled{opacity:.5}.cola{list-style:none;margin:0;padding:0;display:grid;gap:12px}.cola:empty{display:none}.cola li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.cola small{grid-column:1/-1;color:var(--mut)}.cola .mal small{color:#a3262a;font-weight:600}.cola .ok small{color:#1d6b43;font-weight:600}.cola .qui{min-height:48px;padding:0 12px;text-decoration:underline;text-underline-offset:3px}.msj progress{width:100%;height:10px;margin-top:12px;accent-color:var(--btn)}
+.env>.msj{color:var(--ink);font-weight:500}.msj:empty,.env .peso:empty{display:none}.env .peso{color:var(--mut);margin-top:-8px}.msj span{display:block}.elige{min-height:52px;padding:0 20px;border:1.5px dashed var(--btn);border-radius:12px;color:var(--btn);font-weight:600;background:var(--card)}.elige:disabled{opacity:.5}.enlp{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px}.enlp a{font-weight:600;overflow-wrap:anywhere;min-height:44px;display:flex;align-items:center}.enlp small{color:var(--mut)}.enl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end}.enl small{grid-column:1/-1;color:var(--mut)}.enl .ver{min-height:50px}.cola small{overflow-wrap:anywhere}.cola{list-style:none;margin:0;padding:0;display:grid;gap:12px}.cola:empty{display:none}.cola li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.cola small{grid-column:1/-1;color:var(--mut)}.cola .mal small{color:#a3262a;font-weight:600}.cola .ok small{color:#1d6b43;font-weight:600}.cola .qui{min-height:48px;padding:0 12px;text-decoration:underline;text-underline-offset:3px}.msj progress{width:100%;height:10px;margin-top:12px;accent-color:var(--btn)}
 .miel{position:absolute;left:-9999px;width:1px;height:1px}
 .nada{color:var(--mut);font-size:16px;align-self:center}
 .notas{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);display:grid;gap:7px;font-size:16px;max-width:74ch}
@@ -455,7 +455,7 @@ async function abreFicha(a){
   if(!info.has(a.id)){let x={};try{x=await pide('asignaturas/'+a.id+'.json')}catch(e){console.error(a.id,e)}info.set(a.id,x)}
   if(activa===a){const x=info.get(a.id);if(hechos[a.id]&&x.temas){hechos[a.id].total=x.temas.length;hechos[a.id].lista=hechos[a.id].lista.filter(t=>x.temas.some(y=>y.nombre===t))}pintaFicha()}}
 function pintaFicha(){
-  const a=activa,ds=docsDe(a),hay={examenes:ds.some(d=>d.convocatoria),examen:ds.some(d=>d.solucion&&!d.convocatoria),practicas:ds.some(d=>norm(d.tipo)==='practica'),companeros:!!datos.buzon||ds.some(d=>d.aportacion)},pest=PEST.filter(([k])=>hay[k]??true),x=info.get(a.id)||{},c=x.profesorado?.coordinacion;$('ficha').style.setProperty('--c',AZUL);$('ficha').style.setProperty('--k',color(a));
+  const a=activa,ds=docsDe(a),hay={examenes:ds.some(d=>d.convocatoria),examen:ds.some(d=>d.solucion&&!d.convocatoria),practicas:ds.some(d=>norm(d.tipo)==='practica'),companeros:!!datos.buzon||ds.some(d=>d.aportacion)||(datos.enlaces||[]).some(e=>e.asignatura===a.id)},pest=PEST.filter(([k])=>hay[k]??true),x=info.get(a.id)||{},c=x.profesorado?.coordinacion;$('ficha').style.setProperty('--c',AZUL);$('ficha').style.setProperty('--k',color(a));
   const w=el('div',{className:'w'},el('button',{className:'vol',textContent:'Asignaturas',onclick:ir('inicio')}),el('h1',{textContent:a.nombre}),
     par([(a.curso===2?'Segundo':'Primer')+' año, '+(CUATRI[a.cuatrimestre]||'').toLowerCase(),a.ects+' ECTS',fechaDe(a)&&dias(fechaDe(a))>=0&&'examen: '+faltan(dias(fechaDe(a))).toLowerCase()].filter(Boolean).join(' · ')));
   if(c?.nombre){const b=c.correo&&el('button',{textContent:'Copiar correo'});if(b)b.onclick=()=>copia(b,c.correo);w.append(el('div',{className:'prof'},el('b',{textContent:c.nombre}),c.correo?enlace(c.correo):'',b||''))}
@@ -503,7 +503,7 @@ function vTemas(a,x,ds){
   if(e?.avisos?.length)out.push(el('details',{className:'mas'},el('summary',{textContent:'De dónde sale el recuento de exámenes'}),el('div',{className:'notas'},...e.avisos.map(par))));
   return out}
 // Compañeros: lo aportado y ya revisado, y el envío al buzón privado (un script de Google; ver buzon/).
-const MAXMB=15,MAXDOCS=20;
+const MAXMB=15,MAXDOCS=20,MAXURL=680;
 async function envia(o){const r=await fetch(datos.buzon,{method:'POST',body:JSON.stringify(o)}),j=await r.json();if(!j.ok)throw Error(j.error||'')}
 // El navegador no deja saber cuánto lleva subido a Google sin una petición previa que Google rechaza. Al elegir
 // el archivo se mide la conexión con dos envíos que el buzón descarta (campo trampa), y el avance se estima.
@@ -527,15 +527,21 @@ function formulario(titulo,intro,campos,boton,prepara){
     catch(x){console.warn(x);m.textContent='No se ha podido enviar. '+(x.message&&!/fetch|load|JSON/i.test(x.message)?x.message:'Prueba otra vez en un rato.')}finally{para?.();b.disabled=false}};
   return f}
 const rotulo=(t,c)=>el('label',{className:'cam'},t,c);
+const filaEnlace=e=>{let h='';try{h=new URL(e.url).hostname.replace(/^www\./,'')}catch{}
+  return el('p',{className:'enlp'},el('a',{href:e.url,textContent:e.titulo,target:'_blank',rel:'noopener noreferrer'}),el('small',{textContent:'Enlace a '+h+(e.nota?'. '+e.nota:'')}))};
 function vCompaneros(a,ap,ds){
-  const out=[el('h3',{className:'sub',textContent:'Aportaciones de compañeros'}),ap.length?el('div',{className:'docs'},...ap.map(d=>fila(d))):par('Todavía no hay ninguna. La primera puede ser la tuya.')];
+  const en=(datos.enlaces||[]).filter(e=>e.asignatura===a.id&&/^https?:\/\//.test(e.url));
+  const out=[el('h3',{className:'sub',textContent:'Aportaciones de compañeros'}),ap.length+en.length?el('div',{className:'docs'},...ap.map(d=>fila(d)),...en.map(filaEnlace)):par('Todavía no hay ninguna. La primera puede ser la tuya.')];
   if(!datos.buzon)return out;
   const pdf=el('input',{type:'file',accept:'application/pdf,.pdf',multiple:true,hidden:true}),elige=el('button',{type:'button',className:'elige',textContent:'Elegir archivos PDF',onclick:()=>pdf.click()}),no=el('textarea',{maxLength:800,rows:3}),lista=el('ul',{className:'cola'}),peso=el('small',{className:'peso'});
   let cola=[],enviando=false;peso.setAttribute('role','status');
+  const url=el('input',{type:'text',inputMode:'url',maxLength:4000,autocomplete:'off',autocapitalize:'off',spellcheck:false,placeholder:'https://'}),mas=el('button',{type:'button',className:'ver',textContent:'Añadir enlace',onclick:()=>{const t=meteEnlaces();fd.querySelector('.msj').textContent=t||'';if(!t)lista.lastChild?.querySelector('input').focus()}});
+  url.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();mas.click()}};
+  const son=v=>{const n=v.filter(x=>x.url).length,d=v.length-n;return [d?d+(d>1?' documentos':' documento'):'',n?n+(n>1?' enlaces':' enlace'):''].filter(Boolean).join(' y ')};
   const mb=n=>(n/1048576).toLocaleString('es',{maximumFractionDigits:1})+' MB';
-  const cuenta=()=>{elige.textContent=cola.length?'Añadir más PDF':'Elegir archivos PDF';const v=cola.filter(x=>!x.malo),n=v.reduce((t,x)=>t+x.f.size,0);
-    fd.querySelector('.pri').textContent=v.length>1?'Enviar '+v.length+' documentos':'Enviar documento';
-    peso.textContent=v.length?(v.length>1?v.length+' documentos, '+mb(n)+' en total.':'Pesa '+mb(n)+'.')+(ritmo?' Con tu conexión tardará '+tarda(v.reduce((t,x)=>t+previsto(x.f.size),0))+'.':''):''};
+  const cuenta=()=>{elige.textContent=cola.length?'Añadir más PDF':'Elegir archivos PDF';const v=cola.filter(x=>!x.malo),ar=v.filter(x=>x.f),n=ar.reduce((t,x)=>t+x.f.size,0);
+    fd.querySelector('.pri').textContent=v.length?'Enviar '+son(v):'Enviar';
+    peso.textContent=ar.length?(ar.length>1?ar.length+' documentos, '+mb(n)+' en total.':'Pesa '+mb(n)+'.')+(ritmo?' Con tu conexión tardará '+tarda(ar.reduce((t,x)=>t+previsto(x.f.size),0))+'.':''):''};
   const quita=x=>{cola=cola.filter(y=>y!==x);x.li.remove();cuenta()};
   const estado=(x,t,c='')=>{x.st.textContent=t;x.li.className=c};
   const mete=async f=>{
@@ -543,32 +549,49 @@ function vCompaneros(a,ap,ds){
     x.bo=el('button',{type:'button',className:'qui',textContent:'Quitar',onclick:()=>{quita(x);elige.focus()}});x.bo.setAttribute('aria-label','Quitar '+f.name);
     x.li=el('li',{},rotulo('Título',x.ti),x.bo,x.st);cola.push(x);lista.append(x.li);estado(x,x.malo||mb(f.size),x.malo?'mal':'');
     if(!x.malo&&await f.slice(0,5).text().catch(()=>'')!=='%PDF-'){x.malo='No es un PDF. No se enviará.';estado(x,x.malo,'mal')}};
-  pdf.onchange=async()=>{const nuevos=[...pdf.files].filter(f=>!cola.some(x=>x.f.name===f.name&&x.f.size===f.size)),caben=nuevos.slice(0,Math.max(0,MAXDOCS-cola.length));pdf.value='';lista.querySelectorAll('.ok').forEach(l=>l.remove());
-    fd.querySelector('.msj').textContent=caben.length<nuevos.length?'Caben '+MAXDOCS+' documentos por envío. Los demás puedes mandarlos después.':'';
-    await Promise.all(caben.map(mete));cuenta();if(cola.some(x=>!x.malo)){await mide();if(!enviando)cuenta()}};
+  // Devuelve el motivo si no se ha añadido alguno. Se pueden pegar varios enlaces separados por espacios.
+  const meteEnlaces=()=>{
+    const trozos=url.value.split(/\s+/).filter(Boolean);if(!trozos.length)return 'Pega antes el enlace.';
+    lista.querySelectorAll('.ok').forEach(l=>l.remove());const malos=[];let error='';
+    for(const t of trozos){let u;try{u=new URL(/^https?:\/\//i.test(t)?t:'https://'+t)}catch{}
+      if(!u||!/^https?:$/.test(u.protocol)||!u.hostname.includes('.')||u.username){malos.push(t);error='Eso no parece un enlace. Cópialo entero, empieza por https://';continue}
+      if(u.href.length>MAXURL){malos.push(t);error='Ese enlace es demasiado largo.';continue}
+      if(cola.some(x=>x.url===u.href))continue;
+      if(cola.length>=MAXDOCS){malos.push(t);error='Caben '+MAXDOCS+' por envío. Los demás puedes mandarlos después.';continue}
+      const x={url:u.href,ti:el('input',{maxLength:100,autocomplete:'off',placeholder:'Por ejemplo: vídeo del tema 3'}),st:el('small')};
+      x.bo=el('button',{type:'button',className:'qui',textContent:'Quitar',onclick:()=>{quita(x);url.focus()}});x.bo.setAttribute('aria-label','Quitar el enlace a '+u.hostname);
+      x.li=el('li',{},rotulo('Título del enlace',x.ti),x.bo,x.st);cola.push(x);lista.append(x.li);estado(x,u.href)}
+    url.value=malos.join(' ');cuenta();return error};
+  pdf.onchange=async()=>{const nuevos=[...pdf.files].filter(f=>!cola.some(x=>x.f?.name===f.name&&x.f.size===f.size)),caben=nuevos.slice(0,Math.max(0,MAXDOCS-cola.length));pdf.value='';lista.querySelectorAll('.ok').forEach(l=>l.remove());
+    fd.querySelector('.msj').textContent=caben.length<nuevos.length?'Caben '+MAXDOCS+' por envío. Los demás puedes mandarlos después.':'';
+    await Promise.all(caben.map(mete));cuenta();if(cola.some(x=>x.f&&!x.malo)){await mide();if(!enviando)cuenta()}};
   const lee64=f=>new Promise((s,n)=>{const l=new FileReader();l.onload=()=>s(l.result.slice(l.result.indexOf(',')+1));l.onerror=()=>n(Error('No se puede leer el archivo.'));l.readAsDataURL(f)});
   // El buzón admite un documento por envío: van uno detrás de otro y los que fallan se quedan en la lista.
   const manda=async(m,web)=>{
-    const van=cola.filter(x=>!x.malo),bloquea=b=>{enviando=b;elige.disabled=no.disabled=b;for(const x of cola)x.ti.disabled=x.bo.disabled=b};let bien=0,fallo='',tope=false;
+    const van=cola.filter(x=>!x.malo),bloquea=b=>{enviando=b;elige.disabled=no.disabled=url.disabled=mas.disabled=b;for(const x of cola)x.ti.disabled=x.bo.disabled=b};let bien=0,fallo='',tope=false;
     bloquea(true);
     try{for(const[i,x]of van.entries()){
       let para;estado(x,'Enviando…');
-      try{const d=await lee64(x.f);para=avance(m,x.f.size,van.length>1?'Documento '+(i+1)+' de '+van.length+'. ':'');if(!i)m.scrollIntoView({block:'nearest'});
-        await envia({tipo:'documento',asignatura:a.id,titulo:x.ti.value.trim(),nota:no.value.trim(),pdf:d,web});bien++;x.hecho=true;estado(x,'Enviado','ok')}
+      try{const de=van.length>1?(i+1)+' de '+van.length+'. ':'',ti=x.ti.value.trim(),nota=no.value.trim();
+        // Un enlace viaja como aviso de texto: así vale el script del buzón tal como está. La revisión lo reconoce por «ENLACE».
+        if(x.url){m.textContent=de+'Enviando el enlace…';await envia({tipo:'error',asignatura:a.id,titulo:'ENLACE '+ti,nota:'Enlace: '+x.url+(nota?'\n\n'+nota:''),web})}
+        else{const d=await lee64(x.f);para=avance(m,x.f.size,de);if(!i)m.scrollIntoView({block:'nearest'});await envia({tipo:'documento',asignatura:a.id,titulo:ti,nota,pdf:d,web})}
+        bien++;x.hecho=true;estado(x,'Enviado','ok')}
       catch(e){console.warn(e);fallo=e.message&&!/fetch|load|JSON/i.test(e.message)?e.message:'Fallo de conexión.';estado(x,'No se ha enviado. '+fallo,'mal');tope=/demasiados envíos/.test(fallo)}
       finally{para?.()}
       if(tope){van.slice(i+1).forEach(y=>estado(y,'Sin enviar','mal'));break}}
     }finally{bloquea(false)}
-    const mal=van.length-bien;cola.filter(x=>x.hecho).forEach(x=>{cola=cola.filter(y=>y!==x);x.bo.remove();x.ti.disabled=true;if(!mal)x.li.remove()});
+    const mal=van.length-bien,hechos=van.filter(x=>x.hecho);cola.filter(x=>x.hecho).forEach(x=>{cola=cola.filter(y=>y!==x);x.bo.remove();x.ti.disabled=true;if(!mal)x.li.remove()});
     if(!mal){no.value='';if(!cola.length)lista.replaceChildren()}cuenta();
-    const g=bien===1?'Enviado 1 documento':'Enviados '+bien+' documentos';
+    const g=(bien===1?'Enviado ':'Enviados ')+son(hechos);
     if(!mal)return bien===1?'Enviado. Gracias. Se revisará antes de publicarlo.':g+'. Gracias. Se revisarán antes de publicarlos.';
     return (bien?g+'. ':'')+(mal===1?'Falta 1 por enviar. ':'Faltan '+mal+' por enviar. ')+(tope?fallo:'Pulsa otra vez para reintentar solo lo que falta.')};
-  const fd=formulario('Subir apuntes','Puedes elegir varios PDF a la vez, de hasta '+MAXMB+' MB cada uno. No hace falta cuenta. Se revisan antes de publicarlos, y puede que alguno no se publique.',
-    [pdf,elige,lista,peso,rotulo('Qué son o de dónde salen (opcional)',no)],'Enviar documento',async()=>{
-      const v=cola.filter(x=>!x.malo);if(!v.length)return cola.length?'Ninguno de esos archivos se puede enviar.':'Elige al menos un archivo PDF.';
-      const s=v.find(x=>!x.ti.value.trim());if(s){s.ti.focus();return 'Ponle un título a cada documento.'}
-      return manda});fd.id='subir';out.push(fd);
+  const fd=formulario('Subir apuntes','Puedes mandar varios PDF a la vez, de hasta '+MAXMB+' MB cada uno, y también enlaces. No hace falta cuenta. Se revisan antes de publicarlos, y puede que alguno no se publique.',
+    [pdf,elige,el('div',{className:'enl'},rotulo('O pega un enlace',url),mas,el('small',{textContent:'Si es de Drive o OneDrive, compártelo para que lo abra cualquiera que tenga el enlace.'})),lista,peso,rotulo('Qué son o de dónde salen (opcional)',no)],'Enviar',async()=>{
+      if(url.value.trim()){const t=meteEnlaces();if(t)return t}
+      const v=cola.filter(x=>!x.malo);if(!v.length)return cola.length?'Ninguno de esos archivos se puede enviar.':'Elige un PDF o pega un enlace.';
+      const s=v.find(x=>!x.ti.value.trim());if(s){s.ti.focus();return 'Ponle un título a cada uno.'}
+      return manda});fd.id='subir';fd.addEventListener('input',()=>{if(!enviando)fd.querySelector('.msj').textContent=''});out.push(fd);
   const cu=el('select',{},el('option',{value:'',textContent:'La página en general'}),...ds.map(d=>el('option',{value:d.archivo,textContent:d.titulo}))),er=el('textarea',{maxLength:1500,rows:4});
   out.push(formulario('Avisar de un error','Di en qué página está y qué debería poner.',[rotulo('Dónde está',cu),rotulo('Qué está mal',er)],'Enviar aviso',async()=>er.value.trim()?{tipo:'error',asignatura:a.id,titulo:cu.value,nota:er.value.trim()}:'Escribe qué está mal.'));
   return out}
@@ -775,7 +798,7 @@ let scrollFicha=0;addEventListener('scroll',()=>{if(!$('ficha').hidden&&$('lecto
 (async()=>{
   try{
     const j=await pide('apuntes.json');
-    datos={fechas:j.fechas,buzon:/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(j.buzon||'')||location.hostname==='localhost'?j.buzon:'',asignaturas:j.asignaturas||[],documentos:(j.documentos||[]).filter(d=>d&&d.titulo&&/^pdf\/.+\.pdf$/i.test(d.archivo||''))};
+    datos={fechas:j.fechas,enlaces:(j.enlaces||[]).filter(e=>e&&e.titulo&&e.url),buzon:/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(j.buzon||'')||location.hostname==='localhost'?j.buzon:'',asignaturas:j.asignaturas||[],documentos:(j.documentos||[]).filter(d=>d&&d.titulo&&/^pdf\/.+\.pdf$/i.test(d.archivo||''))};
     // La resolución de cada examen se abre en el visor, pero no sale en las listas hasta que se pide.
     const hay=new Set(datos.documentos.map(d=>d.archivo));
     datos.documentos.push(...datos.documentos.filter(d=>d.convocatoria&&d.solucion&&!hay.has(d.solucion)).map(d=>({asignatura:d.asignatura,titulo:d.titulo+', resuelto',tema:d.tema,tipo:'examen',fecha:d.fecha,paginas:d.paginasSolucion,archivo:d.solucion,convocatoria:d.convocatoria,resuelve:true})));
