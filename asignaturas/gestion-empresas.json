@@ -125,8 +125,12 @@
   "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14270&idioma=1",
   "partes": [
    {
-    "nombre": "Evaluación continua",
-    "peso": 40
+    "nombre": "Trabajo en grupo",
+    "peso": 35
+   },
+   {
+    "nombre": "Minitest en clase",
+    "peso": 5
    },
    {
     "nombre": "Examen final",
@@ -137,7 +141,7 @@
   ],
   "extraordinaria": "max",
   "notas": [
-   "La ficha no dice cómo se reparte el 40 % de la evaluación continua. Pon tu media."
+   "La ficha oficial da el 40 % a la evaluación continua, sin repartirlo. El 35 % del trabajo y el 5 % de los minitest salen de lo explicado en clase este curso."
   ]
  },
  "empieza": [

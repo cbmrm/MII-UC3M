@@ -114,7 +114,8 @@
    },
    {
     "nombre": "Parcial (temas 1 a 5)",
-    "peso": 45
+    "peso": 45,
+    "recupera": "Temas del parcial repetidos en el final"
    },
    {
     "nombre": "Examen final (resto de temas y laboratorio)",
@@ -124,12 +125,13 @@
   ],
   "extraordinaria": "otra",
   "notas": [
-   "Hay una nota mínima en el parcial y en el final, pero la ficha no dice cuál. Confírmala en Aula Global.",
-   "La ficha oficial da 45 % al examen final y 55 % a la evaluación continua, formada por el parcial y el trabajo, pero no dice cuánto vale cada uno. El 45 % del parcial y el 10 % del trabajo están sin confirmar para este curso. Deberías verificarlo.",
-   "Si repites en el final los temas del parcial, cuenta la mejor de las dos notas: ponla en la casilla del parcial.",
-   "El laboratorio se evalúa dentro del final, vale 0,675 puntos y exige haber asistido.",
-   "En la extraordinaria cuenta la mejor nota entre esta fórmula y la mitad de cada parte del examen."
-  ]
+   "Nota = 0,1 · trabajo + 0,45 · la mejor entre el parcial y sus temas repetidos en el final + 0,45 · resto del final. Es la fórmula del texto de evaluación de la asignatura, y coincide con el 45 % del final y el 55 % de la continua de la ficha oficial.",
+   "El parcial es liberatorio: solo repites sus temas en el final si lo necesitas.",
+   "Hay una nota mínima en el parcial y en el final, pero ni ese texto ni la ficha dicen cuál. Confírmala en Aula Global.",
+   "El laboratorio se evalúa dentro del final y vale 0,675 puntos del total. Solo puedes optar a ellos si asististe a la sesión.",
+   "En la extraordinaria, según un resumen de la asignatura, cuenta la mejor nota entre esta fórmula y la mitad de cada parte del examen. Está sin confirmar: deberías verificarlo."
+  ],
+  "avisoMinimo": "Ojo: también hay que llegar a una nota mínima en el parcial y en el final. No sabemos cuál es, así que este cálculo no la tiene en cuenta."
  },
  "empieza": [
   "pdf/maquinas-hidraulicas/guia-formulas-enunciados.pdf",

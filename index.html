@@ -616,7 +616,9 @@ const dec=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2});
 // Redondeo hacia arriba, para no dar por suficiente una nota que se queda corta.
 const sube=n=>Math.ceil(n*100-1e-6)/100;
 function calcula(ev,v,meta){
-  const fin=ev.partes.find(p=>p.final),resto=ev.partes.filter(p=>!p.final),max=ev.extraordinaria==='max',val=p=>num(v[p.nombre]);
+  const fin=ev.partes.find(p=>p.final),resto=ev.partes.filter(p=>!p.final),max=ev.extraordinaria==='max',
+    // `recupera`: parte del final que repite esa prueba. Cuenta la mejor de las dos notas.
+    val=p=>{const n=[num(v[p.nombre]),p.recupera?num(v[p.recupera]):null].filter(x=>x!==null);return n.length?Math.max(...n):null};
   const corto=resto.find(p=>p.minimo&&val(p)!==null&&val(p)<p.minimo),falta=resto.some(p=>val(p)===null),base=resto.reduce((s,p)=>s+(val(p)??0)*p.peso/100,0);
   if(corto)return {tit:'No llegas al mínimo',txt:['En «'+corto.nombre+'» hace falta un '+dec(corto.minimo)+'.']};
   if(falta)return {tit:'Rellena tus notas',txt:[fin?'Deja vacío el examen final para saber qué necesitas en él.':'']};
@@ -632,11 +634,11 @@ function calcula(ev,v,meta){
   return {tit:'Necesitas un '+dec(n)+' en el examen final',txt:[n>nec?'Para la media bastaría con '+dec(nec)+', pero el mínimo del examen es '+dec(min)+'.':'Con eso llegas a '+dec(meta)+'.']}}
 function calculadora(a,ev){
   const v=notas[a.id]??={},r=el('div',{className:'res'});r.setAttribute('role','status');
-  const pinta=()=>{const o=calcula(ev,v,num(v._meta)??5);r.replaceChildren(el('strong',{textContent:o.tit}),...o.txt.filter(Boolean).map(par))};
+  const pinta=()=>{const o=calcula(ev,v,num(v._meta)??5);r.replaceChildren(el('strong',{textContent:o.tit}),...o.txt.filter(Boolean).map(par),ev.avisoMinimo&&/^(Nota final|Necesitas)/.test(o.tit)?par(ev.avisoMinimo):'')};
   const campo=(clave,texto,i,ph)=>{const c=el('input',{id:'n-'+a.id+'-'+i,inputMode:'decimal',autocomplete:'off',placeholder:ph,value:v[clave]??''});c.dataset.a=a.id;c.dataset.k=clave;
     c.oninput=()=>{v[clave]=c.value;c.setAttribute('aria-invalid',c.value.trim()!==''&&num(c.value)===null);pinta();guardaNotas(a.id)};return el('label',{},texto,c)};
   r.pinta=pinta;pinta();
-  return [caja('Calcula tu nota',el('div',{className:'cal'},...ev.partes.map((p,i)=>campo(p.nombre,p.nombre+' ('+dec(p.peso)+' %)',i,'0 a 10')),ev.partes.some(p=>p.final)?campo('_meta','Nota que quieres sacar','meta','5'):''),r),
+  return [caja('Calcula tu nota',el('div',{className:'cal'},...ev.partes.flatMap((p,i)=>[campo(p.nombre,p.nombre+' ('+dec(p.peso)+' %)',i,'0 a 10'),...(p.recupera?[campo(p.recupera,p.recupera,i+'r','Opcional')]:[])]),ev.partes.some(p=>p.final)?campo('_meta','Nota que quieres sacar','meta','5'):''),r),
     el('div',{className:'notas'},...ev.partes.filter(p=>p.minimo).map(p=>par('Mínimo en '+p.nombre.toLowerCase()+': '+dec(p.minimo)+'.')),
     ...(ev.notas||[]).map(par),ev.extraordinaria?'':par('La ficha no explica cómo se pondera la extraordinaria.'),
     el('p',{},'Fuente: ',/^https:\/\//.test(ev.url||'')?el('a',{href:ev.url,textContent:ev.fuente,target:'_blank',rel:'noopener'}):(ev.fuente||'sin indicar'),'.'))]}
