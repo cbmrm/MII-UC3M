@@ -75,8 +75,16 @@
   "url": "https://aplicaciones.uc3m.es/cpa/generaFicha?est=226&asig=14269&idioma=1",
   "partes": [
    {
-    "nombre": "Evaluación continua",
-    "peso": 40
+    "nombre": "Práctica de cargas térmicas",
+    "peso": 15
+   },
+   {
+    "nombre": "Cuestionario de cargas térmicas",
+    "peso": 10
+   },
+   {
+    "nombre": "Práctica de frío industrial",
+    "peso": 15
    },
    {
     "nombre": "Examen final",
@@ -87,7 +95,9 @@
   ],
   "extraordinaria": "max",
   "notas": [
-   "La ficha no dice cómo se reparte el 40 % de la evaluación continua. Pon tu media."
+   "El reparto del 40 % de la evaluación continua sale de la presentación del curso 2026/27, diapositivas 5 y 6. Los pesos totales y el mínimo coinciden con la ficha oficial.",
+   "En el examen final entra todo el temario menos cargas térmicas, según esa presentación.",
+   "Asistir a las prácticas no es obligatorio: se pueden hacer por cuenta propia y entregar los resultados. Se convalida la nota de prácticas del curso anterior."
   ]
  },
  "empieza": [

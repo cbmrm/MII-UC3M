@@ -136,9 +136,10 @@
     "minimo": 4
    }
   ],
-  "extraordinaria": "max",
+  "extraordinaria": "otra",
   "notas": [
-   "El parcial elimina materia para el final y las prácticas no son obligatorias, según la presentación del curso 2026/27."
+   "El parcial elimina materia para el final y las prácticas no son obligatorias, según la presentación del curso 2026/27, diapositiva 11.",
+   "En la extraordinaria eliges: hacer solo la segunda parte, con los mismos pesos y el mismo mínimo, o hacer todo el examen, que entonces cuenta el 100 %."
   ]
  },
  "empieza": [
