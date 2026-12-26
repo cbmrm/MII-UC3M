@@ -190,7 +190,7 @@ p+.par{margin-top:20px}.par>.docs>.ver{justify-self:start}
 #hero .falta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px}#hero .falta p{color:var(--ink);margin:0;font-size:17px;line-height:1.35;flex:0 1 330px;text-wrap:balance}
 .subir svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pri{background:var(--btn);color:#fff;font-weight:600;padding:0 24px;min-height:50px;justify-self:start}.pri:disabled{opacity:.6}
-.env>.msj{color:var(--ink);font-weight:500}.msj:empty,.env .peso:empty{display:none}.env .peso{color:var(--mut);margin-top:-8px}.msj span{display:block}.msj progress{width:100%;height:10px;margin-top:12px;accent-color:var(--btn)}
+.env>.msj{color:var(--ink);font-weight:500}.msj:empty,.env .peso:empty{display:none}.env .peso{color:var(--mut);margin-top:-8px}.msj span{display:block}.elige{min-height:52px;padding:0 20px;border:1.5px dashed var(--btn);border-radius:12px;color:var(--btn);font-weight:600;background:var(--card)}.elige:disabled{opacity:.5}.cola{list-style:none;margin:0;padding:0;display:grid;gap:12px}.cola:empty{display:none}.cola li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.cola small{grid-column:1/-1;color:var(--mut)}.cola .mal small{color:#a3262a;font-weight:600}.cola .ok small{color:#1d6b43;font-weight:600}.cola .qui{min-height:48px;padding:0 12px;text-decoration:underline;text-underline-offset:3px}.msj progress{width:100%;height:10px;margin-top:12px;accent-color:var(--btn)}
 .miel{position:absolute;left:-9999px;width:1px;height:1px}
 .nada{color:var(--mut);font-size:16px;align-self:center}
 .notas{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);display:grid;gap:7px;font-size:16px;max-width:74ch}
@@ -503,7 +503,7 @@ function vTemas(a,x,ds){
   if(e?.avisos?.length)out.push(el('details',{className:'mas'},el('summary',{textContent:'De dónde sale el recuento de exámenes'}),el('div',{className:'notas'},...e.avisos.map(par))));
   return out}
 // Compañeros: lo aportado y ya revisado, y el envío al buzón privado (un script de Google; ver buzon/).
-const MAXMB=15;
+const MAXMB=15,MAXDOCS=20;
 async function envia(o){const r=await fetch(datos.buzon,{method:'POST',body:JSON.stringify(o)}),j=await r.json();if(!j.ok)throw Error(j.error||'')}
 // El navegador no deja saber cuánto lleva subido a Google sin una petición previa que Google rechaza. Al elegir
 // el archivo se mide la conexión con dos envíos que el buzón descarta (campo trampa), y el avance se estima.
@@ -511,11 +511,11 @@ let ritmo=null,midiendo=null; // segundos por MB enviado
 const mide=()=>midiendo??=(async()=>{const t=async n=>{const a=performance.now();await fetch(datos.buzon,{method:'POST',body:JSON.stringify({web:'medida',r:'x'.repeat(n)})});return(performance.now()-a)/1000};
   try{const a=await t(10),b=await t(262144);ritmo=Math.min(60,Math.max(.3,(b-a)*4))}catch{midiendo=null}})();
 const previsto=n=>ritmo&&3+n*4/3/1048576*(ritmo+.2),tarda=s=>s<10?'unos segundos':s<55?'unos '+Math.round(s/10)*10+' segundos':s<90?'cerca de 1 minuto':'unos '+Math.round(s/60)+' minutos';
-function avance(m,n){
+function avance(m,n,pre=''){
   const barra=el('progress',{max:100}),t=el('span'),ini=performance.now();barra.setAttribute('aria-label','Avance estimado del envío');m.replaceChildren(t,barra);let pant;navigator.wakeLock?.request('screen').then(w=>{pant=w;if(!tic)w.release()}).catch(()=>{});
   const pon=()=>{const s=(performance.now()-ini)/1000,p=previsto(n),q=p-s;
     if(p)barra.value=q>0?92*s/p:92+7*(1-p/s);
-    const x=!p?'Enviando…':q>4?'Enviando. Tiempo restante: '+tarda(q)+'.':s>p*1.3+5?'Sigue enviándose. Tu conexión va más lenta de lo previsto.':'Terminando de enviar…';if(t.dataset.x!==x){t.dataset.x=x;t.textContent=x+' No cierres la página.'}};
+    const x=!p?'Enviando…':q>4?'Enviando. Tiempo restante: '+tarda(q)+'.':s>p*1.3+5?'Sigue enviándose. Tu conexión va más lenta de lo previsto.':'Terminando de enviar…';if(t.dataset.x!==x){t.dataset.x=x;t.textContent=pre+x+' No cierres la página.'}};
   let tic=setInterval(pon,300);pon();return()=>{clearInterval(tic);tic=0;pant?.release()}}
 function formulario(titulo,intro,campos,boton,prepara){
   const f=el('form',{className:'env',noValidate:true}),b=el('button',{className:'pri',textContent:boton}),m=el('p',{className:'msj'}),miel=el('input',{name:'web',tabIndex:-1,autocomplete:'off',className:'miel'});
@@ -523,23 +523,52 @@ function formulario(titulo,intro,campos,boton,prepara){
   f.append(el('h3',{textContent:titulo}),par(intro),...campos,miel,b,m);
   f.onsubmit=async e=>{e.preventDefault();m.textContent='';let para;
     try{const o=await prepara();if(typeof o==='string'){m.textContent=o;return}
-      b.disabled=true;if(o.pdf){para=avance(m,o.pdf.length*.75);m.scrollIntoView({block:'nearest'})}else m.textContent='Enviando…';await envia({...o,web:miel.value});f.reset();m.textContent='Enviado. Gracias. Se revisará antes de publicarlo.'}
+      b.disabled=true;if(typeof o==='function'){m.textContent=await o(m,miel.value);return}if(o.pdf){para=avance(m,o.pdf.length*.75);m.scrollIntoView({block:'nearest'})}else m.textContent='Enviando…';await envia({...o,web:miel.value});f.reset();m.textContent='Enviado. Gracias. Se revisará antes de publicarlo.'}
     catch(x){console.warn(x);m.textContent='No se ha podido enviar. '+(x.message&&!/fetch|load|JSON/i.test(x.message)?x.message:'Prueba otra vez en un rato.')}finally{para?.();b.disabled=false}};
   return f}
 const rotulo=(t,c)=>el('label',{className:'cam'},t,c);
 function vCompaneros(a,ap,ds){
   const out=[el('h3',{className:'sub',textContent:'Aportaciones de compañeros'}),ap.length?el('div',{className:'docs'},...ap.map(d=>fila(d))):par('Todavía no hay ninguna. La primera puede ser la tuya.')];
   if(!datos.buzon)return out;
-  const pdf=el('input',{type:'file',accept:'application/pdf,.pdf'}),ti=el('input',{maxLength:100,autocomplete:'off'}),no=el('textarea',{maxLength:800,rows:3});
-  const peso=el('small',{className:'peso'});peso.setAttribute('role','status');
-  pdf.onchange=async()=>{const f=pdf.files[0];peso.textContent='';if(!f||f.size>MAXMB*1048576){if(f)peso.textContent='Pesa más de '+MAXMB+' MB. Prueba con una versión más ligera.';return}
-    const mb='Pesa '+(f.size/1048576).toLocaleString('es',{maximumFractionDigits:1})+' MB.';peso.textContent=mb;await mide();if(pdf.files[0]===f&&ritmo)peso.textContent=mb+' Con tu conexión tardará '+tarda(previsto(f.size))+'.'};
-  const fd=formulario('Subir apuntes','PDF de hasta '+MAXMB+' MB. No hace falta cuenta. Se revisa antes de publicarlo, y puede que no se publique.',
-    [rotulo('Archivo PDF',pdf),peso,rotulo('Título',ti),rotulo('Qué es o de dónde sale (opcional)',no)],'Enviar documento',async()=>{
-      const f=pdf.files[0];if(!f)return 'Elige un archivo PDF.';if(f.size>MAXMB*1048576)return 'El archivo pasa de '+MAXMB+' MB.';
-      if(await f.slice(0,5).text()!=='%PDF-')return 'Ese archivo no es un PDF.';if(!ti.value.trim())return 'Ponle un título.';
-      const d=await new Promise((s,n)=>{const l=new FileReader();l.onload=()=>s(l.result);l.onerror=()=>n(Error('No se puede leer el archivo.'));l.readAsDataURL(f)});
-      return {tipo:'documento',asignatura:a.id,titulo:ti.value.trim(),nota:no.value.trim(),pdf:d.slice(d.indexOf(',')+1)}});fd.id='subir';fd.addEventListener('reset',()=>peso.textContent='');out.push(fd);
+  const pdf=el('input',{type:'file',accept:'application/pdf,.pdf',multiple:true,hidden:true}),elige=el('button',{type:'button',className:'elige',textContent:'Elegir archivos PDF',onclick:()=>pdf.click()}),no=el('textarea',{maxLength:800,rows:3}),lista=el('ul',{className:'cola'}),peso=el('small',{className:'peso'});
+  let cola=[],enviando=false;peso.setAttribute('role','status');
+  const mb=n=>(n/1048576).toLocaleString('es',{maximumFractionDigits:1})+' MB';
+  const cuenta=()=>{elige.textContent=cola.length?'Añadir más PDF':'Elegir archivos PDF';const v=cola.filter(x=>!x.malo),n=v.reduce((t,x)=>t+x.f.size,0);
+    fd.querySelector('.pri').textContent=v.length>1?'Enviar '+v.length+' documentos':'Enviar documento';
+    peso.textContent=v.length?(v.length>1?v.length+' documentos, '+mb(n)+' en total.':'Pesa '+mb(n)+'.')+(ritmo?' Con tu conexión tardará '+tarda(v.reduce((t,x)=>t+previsto(x.f.size),0))+'.':''):''};
+  const quita=x=>{cola=cola.filter(y=>y!==x);x.li.remove();cuenta()};
+  const estado=(x,t,c='')=>{x.st.textContent=t;x.li.className=c};
+  const mete=async f=>{
+    const x={f,ti:el('input',{maxLength:100,autocomplete:'off',value:f.name.replace(/\.pdf$/i,'').replace(/[_\s]+/g,' ').trim().slice(0,100)}),st:el('small'),malo:f.size>MAXMB*1048576?'Pesa '+mb(f.size)+' y el máximo son '+MAXMB+' MB. No se enviará.':''};
+    x.bo=el('button',{type:'button',className:'qui',textContent:'Quitar',onclick:()=>{quita(x);elige.focus()}});x.bo.setAttribute('aria-label','Quitar '+f.name);
+    x.li=el('li',{},rotulo('Título',x.ti),x.bo,x.st);cola.push(x);lista.append(x.li);estado(x,x.malo||mb(f.size),x.malo?'mal':'');
+    if(!x.malo&&await f.slice(0,5).text().catch(()=>'')!=='%PDF-'){x.malo='No es un PDF. No se enviará.';estado(x,x.malo,'mal')}};
+  pdf.onchange=async()=>{const nuevos=[...pdf.files].filter(f=>!cola.some(x=>x.f.name===f.name&&x.f.size===f.size)),caben=nuevos.slice(0,Math.max(0,MAXDOCS-cola.length));pdf.value='';lista.querySelectorAll('.ok').forEach(l=>l.remove());
+    fd.querySelector('.msj').textContent=caben.length<nuevos.length?'Caben '+MAXDOCS+' documentos por envío. Los demás puedes mandarlos después.':'';
+    await Promise.all(caben.map(mete));cuenta();if(cola.some(x=>!x.malo)){await mide();if(!enviando)cuenta()}};
+  const lee64=f=>new Promise((s,n)=>{const l=new FileReader();l.onload=()=>s(l.result.slice(l.result.indexOf(',')+1));l.onerror=()=>n(Error('No se puede leer el archivo.'));l.readAsDataURL(f)});
+  // El buzón admite un documento por envío: van uno detrás de otro y los que fallan se quedan en la lista.
+  const manda=async(m,web)=>{
+    const van=cola.filter(x=>!x.malo),bloquea=b=>{enviando=b;elige.disabled=no.disabled=b;for(const x of cola)x.ti.disabled=x.bo.disabled=b};let bien=0,fallo='',tope=false;
+    bloquea(true);
+    try{for(const[i,x]of van.entries()){
+      let para;estado(x,'Enviando…');
+      try{const d=await lee64(x.f);para=avance(m,x.f.size,van.length>1?'Documento '+(i+1)+' de '+van.length+'. ':'');if(!i)m.scrollIntoView({block:'nearest'});
+        await envia({tipo:'documento',asignatura:a.id,titulo:x.ti.value.trim(),nota:no.value.trim(),pdf:d,web});bien++;x.hecho=true;estado(x,'Enviado','ok')}
+      catch(e){console.warn(e);fallo=e.message&&!/fetch|load|JSON/i.test(e.message)?e.message:'Fallo de conexión.';estado(x,'No se ha enviado. '+fallo,'mal');tope=/demasiados envíos/.test(fallo)}
+      finally{para?.()}
+      if(tope){van.slice(i+1).forEach(y=>estado(y,'Sin enviar','mal'));break}}
+    }finally{bloquea(false)}
+    const mal=van.length-bien;cola.filter(x=>x.hecho).forEach(x=>{cola=cola.filter(y=>y!==x);x.bo.remove();x.ti.disabled=true;if(!mal)x.li.remove()});
+    if(!mal){no.value='';if(!cola.length)lista.replaceChildren()}cuenta();
+    const g=bien===1?'Enviado 1 documento':'Enviados '+bien+' documentos';
+    if(!mal)return bien===1?'Enviado. Gracias. Se revisará antes de publicarlo.':g+'. Gracias. Se revisarán antes de publicarlos.';
+    return (bien?g+'. ':'')+(mal===1?'Falta 1 por enviar. ':'Faltan '+mal+' por enviar. ')+(tope?fallo:'Pulsa otra vez para reintentar solo lo que falta.')};
+  const fd=formulario('Subir apuntes','Puedes elegir varios PDF a la vez, de hasta '+MAXMB+' MB cada uno. No hace falta cuenta. Se revisan antes de publicarlos, y puede que alguno no se publique.',
+    [pdf,elige,lista,peso,rotulo('Qué son o de dónde salen (opcional)',no)],'Enviar documento',async()=>{
+      const v=cola.filter(x=>!x.malo);if(!v.length)return cola.length?'Ninguno de esos archivos se puede enviar.':'Elige al menos un archivo PDF.';
+      const s=v.find(x=>!x.ti.value.trim());if(s){s.ti.focus();return 'Ponle un título a cada documento.'}
+      return manda});fd.id='subir';out.push(fd);
   const cu=el('select',{},el('option',{value:'',textContent:'La página en general'}),...ds.map(d=>el('option',{value:d.archivo,textContent:d.titulo}))),er=el('textarea',{maxLength:1500,rows:4});
   out.push(formulario('Avisar de un error','Di en qué página está y qué debería poner.',[rotulo('Dónde está',cu),rotulo('Qué está mal',er)],'Enviar aviso',async()=>er.value.trim()?{tipo:'error',asignatura:a.id,titulo:cu.value,nota:er.value.trim()}:'Escribe qué está mal.'));
   return out}
