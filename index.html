@@ -3,7 +3,7 @@
 <title>Apuntes del máster</title>
 <meta name="claude:search" content="Portal personal de apuntes del Máster en Ingeniería Industrial de la UC3M. Se elige año y cuatrimestre, y cada asignatura tiene su escena ilustrada, con sus temas, documentos PDF, prácticas, profesorado y calculadora de nota. Los PDF se abren en un lector propio. Biblioteca de apuntes, campus personal, study hub.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f8f7f3" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#14181f" media="(prefers-color-scheme:dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Apuntes">
+<meta name="color-scheme" content="only light"><meta name="theme-color" content="#f8f7f3"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Apuntes">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="iconos/180.png"><link rel="icon" href="iconos/192.png">
 <style>
 /* Letras propias: si vinieran de otra web y esta no respondiera, la página se quedaría en blanco. */
@@ -19,7 +19,8 @@
 @font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(lib/fuentes/barlow-semi-condensed-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(lib/fuentes/barlow-semi-condensed-700-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(lib/fuentes/barlow-semi-condensed-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{color-scheme:light dark;--bg:light-dark(#f8f7f3,#14181f);--ink:light-dark(#232b3a,#e9ebf0);--mut:light-dark(#5b6474,#aab2c0);--line:light-dark(#dddfe3,#2b323e);--soft:light-dark(#eceff4,#1d232d);--blue:light-dark(#3c5b8c,#a9c1e6);--btn:light-dark(#46679b,#4a6a9d);--desk:light-dark(#dfe1e4,#0c0f14);--sol:#a9c0e2;
+/* Siempre en claro, aunque el equipo esté en modo oscuro. «only» evita que el navegador la oscurezca. */
+:root{color-scheme:only light;--bg:light-dark(#f8f7f3,#14181f);--ink:light-dark(#232b3a,#e9ebf0);--mut:light-dark(#5b6474,#aab2c0);--line:light-dark(#dddfe3,#2b323e);--soft:light-dark(#eceff4,#1d232d);--blue:light-dark(#3c5b8c,#a9c1e6);--btn:light-dark(#46679b,#4a6a9d);--desk:light-dark(#dfe1e4,#0c0f14);--sol:#a9c0e2;
 /* Dibujos y cabeceras: blanco roto y azul pastel. d0 claro, d1 trazo, d2 suelo, d3 sol, d4 claro azulado, d5 fondo de contraste, dm montes. */
 --d0:light-dark(#fcfbf8,#d9dfe9);--d1:light-dark(#6484b5,#7d9ac6);--d2:light-dark(#7e9bc6,#3a5079);--d3:light-dark(#a8c0e2,#8aa6d1);--d4:light-dark(#e2e9f3,#b4c1d6);--d5:light-dark(#4d6da1,#33466a);--dm:light-dark(#fcfbf8,#546a92);--card:light-dark(#fdfcfa,#191f28);--tira:light-dark(#e3eaf4,#243044);--cielo:linear-gradient(light-dark(#f8f7f3,#14181f),light-dark(#e6ecf4,#1f2836) 50%,light-dark(#c9d7ea,#2f3e58))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -42,7 +43,7 @@ svg.e{display:block;width:100%;height:100%}
 #port{background:var(--cielo);color:var(--ink);position:relative;overflow:hidden}
 #port .w{position:relative;padding-top:20px}
 #logo{height:44px;display:block}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #logo{filter:brightness(0) invert(1)}}:root[data-theme=dark] #logo{filter:brightness(0) invert(1)}
+:root[data-theme=dark] #logo{filter:brightness(0) invert(1)}
 #port h1{font-size:clamp(44px,7.4vw,84px);margin-top:clamp(24px,4vw,44px);line-height:.98;max-width:9ch}
 #port .sub1{margin-top:10px;font-size:18px;opacity:.88}
 #prox{display:flex;align-items:center;gap:14px;margin-top:24px;color:var(--ink);text-align:start;padding:0;border-radius:12px;max-width:460px}
