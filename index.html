@@ -365,7 +365,7 @@ const portada=d=>{const c=el('span',{className:'pt',textContent:'PDF'}),i=el('im
 function fila(d,conAsig){
   const t=norm(d.tipo),a=datos.asignaturas.find(x=>x.id===d.asignatura);
   const b=el('button',{className:'doc',onclick:ir(idDoc(d))},portada(d),
-    el('span',{},el('b',{textContent:d.titulo}),el('small',{textContent:[conAsig&&a?.nombre,NOMBRE[t]||d.tipo,d.paginas&&d.paginas+(d.paginas===1?' página':' páginas'),fecha(d.fecha)].filter(Boolean).join(' · ')}),d.nota&&!d.convocatoria?el('small',{textContent:d.nota}):''),el('em',{textContent:'Ver'}));
+    el('span',{},el('b',{textContent:d.titulo}),el('small',{textContent:[conAsig&&a?.nombre,d.aportacion&&'De un compañero',NOMBRE[t]||d.tipo,d.paginas&&d.paginas+(d.paginas===1?' página':' páginas'),fecha(d.fecha)].filter(Boolean).join(' · ')}),d.nota&&!d.convocatoria?el('small',{textContent:d.nota}):''),el('em',{textContent:'Ver'}));
   if(a)b.style.setProperty('--c',AZUL);b.dataset.doc=idDoc(d);b.addEventListener('click',()=>{clic=b});
   const g=el('a',{className:'baja',href:d.archivo,download:nombreFich(d),title:'Descargar'});g.innerHTML=FLECHA;g.setAttribute('aria-label','Descargar '+d.titulo);
   return el('div',{className:'fila'},b,g)}
@@ -463,7 +463,7 @@ function pintaFicha(){
   const tabs=el('div',{className:'w',role:'tablist'},...pest.map(([k,t])=>{const b=el('button',{textContent:t,role:'tab',id:'t-'+k,onclick:()=>{suelta();pestana=k;for(const o of tabs.children)o.setAttribute('aria-selected',o===b);panel()}});b.setAttribute('aria-selected',k===pestana);return b}));
   guardaLector();const esc=el('div',{className:'esc'});if(Object.hasOwn(ESCENAS,a.id))esc.innerHTML=escena(a.id);else dibujo(esc,a.id);$('ficha').replaceChildren(el('div',{id:'hero'},w,esc),el('div',{id:'tabs'},tabs),el('div',{className:'w',id:'panel',role:'tabpanel'}));panel()}
 function panel(){
-  const a=activa,x=info.get(a.id)||{},todos=docsDe(a),ds=todos.filter(d=>!d.aportacion),pr=ds.filter(d=>norm(d.tipo)==='practica'),te=ds.filter(d=>norm(d.tipo)!=='practica');
+  const a=activa,x=info.get(a.id)||{},todos=docsDe(a),ds=todos.filter(d=>!d.aportacion),pr=ds.filter(d=>norm(d.tipo)==='practica'),te=[...ds.filter(d=>norm(d.tipo)!=='practica'),...todos.filter(d=>d.aportacion&&d.tema)];
   guardaLector();const p=$('panel');p.setAttribute('aria-labelledby','t-'+pestana);
   p.replaceChildren(...({temas:()=>vTemas(a,x,te),companeros:()=>vCompaneros(a,todos.filter(d=>d.aportacion),ds),examenes:()=>vExamenes(a,ds),examen:()=>vExamen(ds),practicas:()=>vPracticas(pr),nota:()=>vNota(a,x),info:()=>vInfo(a,x)})[pestana]());
   if(x.aviso&&pestana!=='info')p.prepend(el('p',{className:'aviso',textContent:x.aviso}))}
@@ -527,11 +527,12 @@ function formulario(titulo,intro,campos,boton,prepara){
     catch(x){console.warn(x);m.textContent='No se ha podido enviar. '+(x.message&&!/fetch|load|JSON/i.test(x.message)?x.message:'Prueba otra vez en un rato.')}finally{para?.();b.disabled=false}};
   return f}
 const rotulo=(t,c)=>el('label',{className:'cam'},t,c);
-const filaEnlace=e=>{let h='';try{h=new URL(e.url).hostname.replace(/^www\./,'')}catch{}
+const filaEnlace=e=>{let h='';try{h=new URL(e.url).hostname.split('.').slice(-2).join('.')}catch{}
   return el('p',{className:'enlp'},el('a',{href:e.url,textContent:e.titulo,target:'_blank',rel:'noopener noreferrer'}),el('small',{textContent:'Enlace a '+h+(e.nota?'. '+e.nota:'')}))};
 function vCompaneros(a,ap,ds){
   const en=(datos.enlaces||[]).filter(e=>e.asignatura===a.id&&/^https?:\/\//.test(e.url));
-  const out=[el('h3',{className:'sub',textContent:'Aportaciones de compañeros'}),ap.length+en.length?el('div',{className:'docs'},...ap.map(d=>fila(d)),...en.map(filaEnlace)):par('Todavía no hay ninguna. La primera puede ser la tuya.')];
+  const out=[el('h3',{className:'sub',textContent:'Aportaciones de compañeros'}),ap.length?el('div',{className:'docs'},...ap.map(d=>fila(d))):en.length?'':par('Todavía no hay ninguna. La primera puede ser la tuya.')];
+  if(en.length)out.push(el('h3',{className:'sub',textContent:'Enlaces'}),el('div',{className:'docs'},...en.map(filaEnlace)));
   if(!datos.buzon)return out;
   const pdf=el('input',{type:'file',accept:'application/pdf,.pdf',multiple:true,hidden:true}),elige=el('button',{type:'button',className:'elige',textContent:'Elegir archivos PDF',onclick:()=>pdf.click()}),no=el('textarea',{maxLength:800,rows:3}),lista=el('ul',{className:'cola'}),peso=el('small',{className:'peso'});
   let cola=[],enviando=false;peso.setAttribute('role','status');

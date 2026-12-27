@@ -1164,6 +1164,50 @@
    "paginas": 1,
    "archivo": "pdf/sistemas-electronicos/companeros-resumen-test-digital.pdf",
    "nota": "Hecho por un compañero. Las preguntas están reconstruidas a partir de soluciones de alumnos de 2021 a 2024: no es el enunciado original ni es oficial."
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Esquema del tema 1: valor y ventaja competitiva",
+   "tema": "1. Creación de ventajas competitivas",
+   "tipo": "resumen",
+   "fecha": "2026-12-26",
+   "paginas": 1,
+   "archivo": "pdf/gestion-empresas/companeros-esquema-tema1.pdf",
+   "aportacion": true,
+   "nota": "No es material oficial."
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Esquema del tema 2: gobierno corporativo",
+   "tema": "2. El gobierno corporativo de la empresa",
+   "tipo": "resumen",
+   "fecha": "2026-12-26",
+   "paginas": 1,
+   "archivo": "pdf/gestion-empresas/companeros-esquema-tema2.pdf",
+   "aportacion": true,
+   "nota": "No es material oficial."
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Esquema del tema 3: objetivos, valor y resultados",
+   "tema": "3. Objetivos, valores y resultados",
+   "tipo": "resumen",
+   "fecha": "2026-12-26",
+   "paginas": 1,
+   "archivo": "pdf/gestion-empresas/companeros-esquema-tema3.pdf",
+   "aportacion": true,
+   "nota": "No es material oficial. El margen bruto sale de dos formas: en el cuadro 3 resta también los gastos de explotación y en el 5 solo las mercancías vendidas."
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Apuntes de analógico y repaso del test",
+   "tema": "Sistemas Electrónicos Analógicos",
+   "tipo": "apuntes",
+   "fecha": "2026-12-27",
+   "paginas": 12,
+   "archivo": "pdf/sistemas-electronicos/companeros-apuntes-electronica.pdf",
+   "aportacion": true,
+   "nota": "No es material oficial. Las respuestas de los test antiguos están sin comprobar. Página 8, extraordinario 25/26: no usa el punto de 11 m de la tabla; si cuenta, el error de linealidad es 0,25 mA y no 0,15."
   }
  ],
  "fechas": {
@@ -1195,5 +1239,13 @@
    }
   ]
  },
- "buzon": "https://script.google.com/macros/s/AKfycbx1ubqbKgfOWkzUxsXxLkNrKcQ3B4oG3bEeOqh7qHZkerpaSZFBLezH-gbIPrsrbk2N2Q/exec"
+ "buzon": "https://script.google.com/macros/s/AKfycbx1ubqbKgfOWkzUxsXxLkNrKcQ3B4oG3bEeOqh7qHZkerpaSZFBLezH-gbIPrsrbk2N2Q/exec",
+ "enlaces": [
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Juego de preguntas de Gestión de Empresas",
+   "url": "https://100472790-ui.github.io/MII-Ainara/",
+   "nota": "Lo ha hecho alguien de clase. Las preguntas están sin comprobar."
+  }
+ ]
 }
