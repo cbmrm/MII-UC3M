@@ -971,8 +971,13 @@ $('volver').onclick=sal;
 addEventListener('keydown',e=>{
   if($('lector').hidden)return;const c=e.ctrlKey||e.metaKey,en=$('lector').contains(document.activeElement),escribe=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
   if(e.key==='Escape')return $('halla').hidden?sal():$('noHalla').click();
+  // Las flechas mueven el documento aunque se acabe de pulsar un botón de la barra o una miniatura, o no haya nada elegido.
+  const foco=document.activeElement,r=hojas.getBoundingClientRect(),suelto1=(!foco||foco===document.body)&&(!L.classList.contains('dentro')||r.top<innerHeight*.6&&r.bottom>innerHeight*.4);
+  if(pdf&&!c&&!e.altKey&&!escribe&&foco!==hojas&&(en||suelto1)){
+    const alto=hojas.clientHeight*.9,m={ArrowDown:[0,60],ArrowUp:[0,-60],PageDown:[0,alto],PageUp:[0,-alto],Home:[0,-1e7],End:[0,1e7],...(foco?.tagName==='BUTTON'||foco?.tagName==='A'?{}:{' ':[0,e.shiftKey?-alto:alto]}),...(hojas.scrollWidth>hojas.clientWidth+1?{ArrowRight:[60,0],ArrowLeft:[-60,0]}:{})}[e.key];
+    if(m||/^Arrow/.test(e.key))hojas.focus({preventScroll:true});if(m){e.preventDefault();hojas.scrollBy(...m);return}}
   const f=c&&!e.altKey?{f:abreBusca,g:()=>hallado.length&&elige(cual+(e.shiftKey?-1:1)),...(en?{'+':()=>$('mas').click(),'=':()=>$('mas').click(),'-':()=>$('menos').click(),'0':()=>zoomA(1),p:()=>$('imprime').click()}:{})}[e.key.toLowerCase()]
-    :en&&!escribe&&!e.altKey&&hojas.scrollWidth<=hojas.clientWidth+1?{ArrowRight:()=>irA(nAct+(dos?2:1)),ArrowLeft:()=>irA(nAct-(dos?2:1))}[e.key]:null;
+    :(en||suelto1)&&!escribe&&!e.altKey&&hojas.scrollWidth<=hojas.clientWidth+1?{ArrowRight:()=>irA(nAct+(dos?2:1)),ArrowLeft:()=>irA(nAct-(dos?2:1))}[e.key]:null;
   if(f&&pdf){e.preventDefault();f()}});
 $('sol').onclick=()=>{const s=datos.documentos.find(x=>x.archivo===actual?.solucion);if(s)location.hash=idDoc(s)};
 // En pantallas anchas el visor se abre debajo del documento; en el móvil, a pantalla completa.
