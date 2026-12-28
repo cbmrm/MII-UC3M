@@ -542,8 +542,9 @@ function vTemas(a,x,ds,ap){
     const c=el('input',{type:'checkbox',checked:h.lista.includes(t.nombre)});c.onchange=()=>{h.lista=h.lista.filter(n=>n!==t.nombre);if(c.checked)h.lista.push(t.nombre);h.total=ts.length;guarda('hechos',JSON.stringify(hechos));h.pon()};
     iz.append(el('label',{className:'est'},c,'Estudiado'));
     const suyos=prin.filter(d=>norm(d.tema)===norm(t.nombre));
-    const ay=ap.filter(d=>norm(d.tema)===norm(t.nombre)).length;
-    out.push(el('section',{className:'tema'},iz,suyos.length?el('div',{className:'docs'},...suyos.map(d=>fila(d))):el('div',{className:'nada',textContent:extra.some(d=>norm(d.tema)===norm(t.nombre))?'Sus apuntes están en «Más material», al final':ds.some(d=>d.convocatoria&&norm(d.tema)===norm(t.nombre))?'Sus exámenes están en la pestaña Exámenes':ay?'Hay algo de este tema en «De compañeros», más abajo':'Sin documentos todavía'})))}
+    // Primero los de la web y después los de compañeros, que llevan su marca.
+    const hay=[...suyos,...ap.filter(d=>norm(d.tema)===norm(t.nombre))];
+    out.push(el('section',{className:'tema'},iz,hay.length?el('div',{className:'docs'},...hay.map(d=>fila(d))):el('div',{className:'nada',textContent:extra.some(d=>norm(d.tema)===norm(t.nombre))?'Sus apuntes están en «Más material», al final':ds.some(d=>d.convocatoria&&norm(d.tema)===norm(t.nombre))?'Sus exámenes están en la pestaña Exámenes':'Sin documentos todavía'})))}
   if(!x.sueltosAntes)out.push(...bSueltos);
   const en=enlacesDe(a);if(ap.length+en.length)out.push(caja('De compañeros',el('div',{className:'docs'},...ap.map(d=>fila(d)),...en.map(filaEnlace))));
   const otros=e?e.datos.filter(d=>!nom.has(norm(d.tema))):[];
