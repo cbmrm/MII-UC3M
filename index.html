@@ -140,6 +140,9 @@ svg.e{display:block;width:100%;height:100%}
 .baja:hover{background:var(--soft)}
 .baja svg,#baja svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fila #lector{grid-column:1/-1}
+.irt{position:sticky;top:64px;z-index:1;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:12px 0;margin:-12px 0 14px}#panel:has(#lector.dentro) .irt{position:static}
+.irt select,.irt input{font:inherit;font-size:17px;font-weight:500;color:inherit;height:50px;width:100%;border:1px solid var(--mut);border-radius:12px;background:var(--card);padding:0 14px;text-overflow:ellipsis}.irt select{font-weight:600}.nadaT{grid-column:1/-1;font-weight:500;padding:14px 0}.fuera{display:none!important}
+.llega{animation:llega 1.4s}@keyframes llega{0%,55%{box-shadow:0 0 0 3px var(--btn)}100%{box-shadow:0 0 0 3px transparent}}
 .emp{background:var(--card);border:2px solid var(--ac);border-radius:18px;padding:24px;margin-bottom:28px;display:grid;gap:14px}
 .emp h3{font-size:30px}.sub{font-size:30px;margin:44px 0 14px}.sub:first-child{margin-top:0}.sub+p{margin-bottom:18px;color:var(--mut)}
 .emp .baja:hover{background:var(--bg)}
@@ -190,7 +193,8 @@ p+.par{margin-top:20px}.par>.docs>.ver{justify-self:start}
 #hero .falta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px}#hero .falta p{color:var(--ink);margin:0;font-size:17px;line-height:1.35;flex:0 1 330px;text-wrap:balance}
 .subir svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pri{background:var(--btn);color:#fff;font-weight:600;padding:0 24px;min-height:50px;justify-self:start}.pri:disabled{opacity:.6}
-.env>.msj{color:var(--ink);font-weight:500}.msj:empty,.env .peso:empty{display:none}.env .peso{color:var(--mut);margin-top:-8px}.msj span{display:block}.elige{min-height:52px;padding:0 20px;border:1.5px dashed var(--btn);border-radius:12px;color:var(--btn);font-weight:600;background:var(--card)}.elige:disabled{opacity:.5}.enlp{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px}.enlp a{font-weight:600;overflow-wrap:anywhere;min-height:44px;display:flex;align-items:center}.enlp small{color:var(--mut)}.enl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end}.enl small{grid-column:1/-1;color:var(--mut)}.enl .ver{min-height:50px}.cola small{overflow-wrap:anywhere}.cola{list-style:none;margin:0;padding:0;display:grid;gap:12px}.cola:empty{display:none}.cola li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.cola small{grid-column:1/-1;color:var(--mut)}.cola .mal small{color:#a3262a;font-weight:600}.cola .ok small{color:#1d6b43;font-weight:600}.cola .qui{min-height:48px;padding:0 12px;text-decoration:underline;text-underline-offset:3px}.msj progress{width:100%;height:10px;margin-top:12px;accent-color:var(--btn)}
+.env>.msj{color:var(--ink);font-weight:500}.msj:empty,.env .peso:empty{display:none}.env .peso{color:var(--mut);margin-top:-8px}.msj span{display:block}.elige{min-height:52px;padding:0 20px;border:1.5px dashed var(--btn);border-radius:12px;color:var(--btn);font-weight:600;background:var(--card)}.elige:disabled{opacity:.5}.enlp{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px}.enlp a{font-weight:600;overflow-wrap:anywhere;min-height:44px;display:flex;align-items:center}.enlp small{color:var(--mut)}.firma{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 26px}.firma legend{font-weight:600;font-size:16px;padding:0;margin-bottom:4px}.firma>label{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.firma [type=radio]{width:22px;height:22px;margin:0;accent-color:var(--btn)}.nom{flex-basis:100%;display:grid;gap:6px}.nom small{color:var(--mut)}
+.enl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end}.enl small{grid-column:1/-1;color:var(--mut)}.enl .ver{min-height:50px}.cola small{overflow-wrap:anywhere}.cola{list-style:none;margin:0;padding:0;display:grid;gap:12px}.cola:empty{display:none}.cola li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.cola small{grid-column:1/-1;color:var(--mut)}.cola .mal small{color:#a3262a;font-weight:600}.cola .ok small{color:#1d6b43;font-weight:600}.cola .qui{min-height:48px;padding:0 12px;text-decoration:underline;text-underline-offset:3px}.msj progress{width:100%;height:10px;margin-top:12px;accent-color:var(--btn)}
 .miel{position:absolute;left:-9999px;width:1px;height:1px}
 .nada{color:var(--mut);font-size:16px;align-self:center}
 .notas{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);display:grid;gap:7px;font-size:16px;max-width:74ch}
@@ -408,7 +412,7 @@ const portada=d=>{const c=el('span',{className:'pt',textContent:'PDF'}),i=el('im
 function fila(d,conAsig){
   const t=norm(d.tipo),a=datos.asignaturas.find(x=>x.id===d.asignatura);
   const b=el('button',{className:'doc',onclick:ir(idDoc(d))},portada(d),
-    el('span',{},el('b',{textContent:d.titulo}),el('small',{textContent:[conAsig&&a?.nombre,d.aportacion&&'De un compañero',NOMBRE[t]||d.tipo,d.paginas&&d.paginas+(d.paginas===1?' página':' páginas'),fecha(d.fecha)].filter(Boolean).join(' · ')}),d.nota&&!d.convocatoria?el('small',{textContent:d.nota}):''),el('em',{textContent:'Ver'}));
+    el('span',{},el('b',{textContent:d.titulo}),el('small',{textContent:[conAsig&&a?.nombre,d.aportacion&&(d.autor?'De '+d.autor:'De un compañero'),NOMBRE[t]||d.tipo,d.paginas&&d.paginas+(d.paginas===1?' página':' páginas'),fecha(d.fecha)].filter(Boolean).join(' · ')}),d.nota&&!d.convocatoria?el('small',{textContent:d.nota}):''),el('em',{textContent:'Ver'}));
   if(a)b.style.setProperty('--c',AZUL);b.dataset.doc=idDoc(d);b.addEventListener('click',()=>{clic=b});
   const g=el('a',{className:'baja',href:d.archivo,download:nombreFich(d),title:'Descargar'});g.innerHTML=FLECHA;g.setAttribute('aria-label','Descargar '+d.titulo);
   return el('div',{className:'fila'},b,g)}
@@ -506,13 +510,14 @@ function pintaFicha(){
   const tabs=el('div',{className:'w',role:'tablist'},...pest.map(([k,t])=>{const b=el('button',{textContent:t,role:'tab',id:'t-'+k,onclick:()=>{suelta();pestana=k;for(const o of tabs.children)o.setAttribute('aria-selected',o===b);panel()}});b.setAttribute('aria-selected',k===pestana);return b}));
   guardaLector();const esc=el('div',{className:'esc'});if(Object.hasOwn(ESCENAS,a.id))esc.innerHTML=escena(a.id);else dibujo(esc,a.id);$('ficha').replaceChildren(el('div',{id:'hero'},w,esc),el('div',{id:'tabs'},tabs),el('div',{className:'w',id:'panel',role:'tabpanel'}));panel()}
 function panel(){
-  const a=activa,x=info.get(a.id)||{},todos=docsDe(a),ds=todos.filter(d=>!d.aportacion),pr=ds.filter(d=>norm(d.tipo)==='practica'),te=[...ds.filter(d=>norm(d.tipo)!=='practica'),...todos.filter(d=>d.aportacion&&d.tema)];
+  const a=activa,x=info.get(a.id)||{},todos=docsDe(a),ds=todos.filter(d=>!d.aportacion),pr=ds.filter(d=>norm(d.tipo)==='practica'),te=ds.filter(d=>norm(d.tipo)!=='practica'),ap=todos.filter(d=>d.aportacion);
   guardaLector();const p=$('panel');p.setAttribute('aria-labelledby','t-'+pestana);
-  p.replaceChildren(...({temas:()=>vTemas(a,x,te),companeros:()=>vCompaneros(a,todos.filter(d=>d.aportacion),ds),examenes:()=>vExamenes(a,ds),examen:()=>vExamen(ds),practicas:()=>vPracticas(pr),nota:()=>vNota(a,x),info:()=>vInfo(a,x)})[pestana]());
+  p.replaceChildren(...({temas:()=>vTemas(a,x,te,ap),companeros:()=>vCompaneros(a,ap,ds),examenes:()=>vExamenes(a,ds),examen:()=>vExamen(ds),practicas:()=>vPracticas(pr),nota:()=>vNota(a,x),info:()=>vInfo(a,x)})[pestana]());
   if(x.aviso&&pestana!=='info')p.prepend(el('p',{className:'aviso',textContent:x.aviso}))}
 // Una sección: recuadro con el título en su franja.
 const caja=(t,...k)=>el('section',{className:'caja'},el('h3',{textContent:t}),...k),titulo=t=>el('h3',{className:'sub',textContent:t});
-function vTemas(a,x,ds){
+const enlacesDe=a=>(datos.enlaces||[]).filter(e=>e.asignatura===a.id&&/^https?:\/\//.test(e.url));
+function vTemas(a,x,ds,ap){
   const e=x.examen?.datos?.length&&x.examen.total>0?x.examen:null,veces=t=>e?.datos.find(d=>norm(d.tema)===norm(t.nombre)),out=[];
   const extra=ds.filter(d=>d.extra),prin=ds.filter(d=>!d.extra&&!d.convocatoria);
   const ts=[...(x.temas||[])],nom=new Set(ts.map(t=>norm(t.nombre)));
@@ -537,14 +542,37 @@ function vTemas(a,x,ds){
     const c=el('input',{type:'checkbox',checked:h.lista.includes(t.nombre)});c.onchange=()=>{h.lista=h.lista.filter(n=>n!==t.nombre);if(c.checked)h.lista.push(t.nombre);h.total=ts.length;guarda('hechos',JSON.stringify(hechos));h.pon()};
     iz.append(el('label',{className:'est'},c,'Estudiado'));
     const suyos=prin.filter(d=>norm(d.tema)===norm(t.nombre));
-    out.push(el('section',{className:'tema'},iz,suyos.length?el('div',{className:'docs'},...suyos.map(d=>fila(d))):el('div',{className:'nada',textContent:extra.some(d=>norm(d.tema)===norm(t.nombre))?'Sus apuntes están en «Más material», al final':ds.some(d=>d.convocatoria&&norm(d.tema)===norm(t.nombre))?'Sus exámenes están en la pestaña Exámenes':'Sin documentos todavía'})))}
+    const ay=ap.filter(d=>norm(d.tema)===norm(t.nombre)).length;
+    out.push(el('section',{className:'tema'},iz,suyos.length?el('div',{className:'docs'},...suyos.map(d=>fila(d))):el('div',{className:'nada',textContent:extra.some(d=>norm(d.tema)===norm(t.nombre))?'Sus apuntes están en «Más material», al final':ds.some(d=>d.convocatoria&&norm(d.tema)===norm(t.nombre))?'Sus exámenes están en la pestaña Exámenes':ay?'Hay algo de este tema en «De compañeros», más abajo':'Sin documentos todavía'})))}
   if(!x.sueltosAntes)out.push(...bSueltos);
+  const en=enlacesDe(a);if(ap.length+en.length)out.push(caja('De compañeros',el('div',{className:'docs'},...ap.map(d=>fila(d)),...en.map(filaEnlace))));
   const otros=e?e.datos.filter(d=>!nom.has(norm(d.tema))):[];
   if(otros.length)out.push(el('h3',{className:'sub',textContent:'Qué se pregunta en el examen'}),par(e.base),...otros.map(v=>{const d=el('div',{},el('h3',{textContent:v.tema})),s=el('section',{className:'tema'},d,el('div'));peso(v,s.lastChild);return s}));
   if(extra.length)out.push(el('details',{className:'mas'},el('summary',{textContent:'Más material ('+extra.length+')'}),el('div',{className:'docs'},...extra.map(d=>fila(d)))));
   if(!out.length)out.push(vacio('Falta el temario','La universidad no lo publica en la página del máster. Se rellenará con el material de la asignatura.'));
   if(e?.avisos?.length)out.push(el('details',{className:'mas'},el('summary',{textContent:'De dónde sale el recuento de exámenes'}),el('div',{className:'notas'},...e.avisos.map(par))));
-  return out}
+  return ts.length+ap.length?[irTema(out),...out]:out}
+// Barra fija de Temas: ir directo a un tema o quedarse solo con lo que coincide con lo escrito.
+let sigueTema=null;
+function irTema(out){
+  const nombre=n=>n.querySelector('h3,summary').textContent,secs=out.filter(n=>n.querySelector&&n.matches('.tema,.caja,details.mas')&&n.querySelector('.docs,.est')),
+    s=el('select',{},el('option',{value:'',textContent:'Ir a un tema'}),...secs.map((n,i)=>el('option',{value:i,textContent:nombre(n)}))),q=el('input',{type:'search',placeholder:'Buscar tema',autocomplete:'off',autocapitalize:'off',spellcheck:false,enterKeyHint:'search'}),
+    nada=el('p',{className:'nadaT',hidden:true}),b=el('div',{className:'irt',role:'search'},s,q);s.setAttribute('aria-label','Ir a un tema');q.setAttribute('aria-label','Buscar tema o documento');nada.setAttribute('role','status');
+  const filas=n=>[...n.querySelectorAll('.docs>*')],arriba=()=>b.offsetHeight+$('tabs').offsetHeight+12;
+  const filtra=()=>{
+    const pal=norm(q.value).split(/\s+/).filter(Boolean),va=t=>pal.every(p=>norm(t).includes(p));let hay=0;
+    for(const n of out)if(n.nodeType===1&&!secs.includes(n))n.classList.toggle('fuera',!!pal.length);
+    secs.forEach(n=>{const tit=n.matches('.tema')?n.firstChild.querySelector('h3').textContent+' '+(n.firstChild.querySelector('h3+p')?.textContent||''):nombre(n),todo=!pal.length||va(tit);let k=0;
+      for(const f of filas(n)){const si=todo||va(tit+' '+f.textContent);f.classList.toggle('fuera',!si);k+=si}
+      n.classList.toggle('fuera',!todo&&!k);if(todo||k)hay++;if(n.matches('details')&&pal.length)n.open=true});
+    nada.hidden=!!hay;nada.textContent=hay?'':'No hay ningún tema ni documento con «'+q.value.trim()+'».'};
+  const inicio=()=>{const y=b.parentNode.getBoundingClientRect().top+scrollY-$('tabs').offsetHeight;if(scrollY>y)scrollTo(0,y)};
+  q.oninput=()=>{filtra();inicio();mira()};q.onkeydown=e=>{if(e.key==='Enter')q.blur();else if(e.key==='Escape'&&q.value){e.stopPropagation();q.value='';filtra()}};
+  s.onchange=()=>{const n=secs[s.value];if(!n)return;if(q.value){q.value='';filtra()}if(n.matches('details'))n.open=true;scrollTo({top:n.getBoundingClientRect().top+scrollY-arriba()});n.classList.remove('llega');void n.offsetWidth;n.classList.add('llega')};
+  // La lista enseña siempre el tema por el que se va.
+  let fr=0;const mira=()=>{if(fr)return;fr=requestAnimationFrame(()=>{fr=0;if(!b.isConnected)return;const lim=arriba()+60;let k='';secs.forEach((n,i)=>{if(!n.classList.contains('fuera')&&n.getBoundingClientRect().top<=lim)k=i});if(document.activeElement!==s||!matchMedia('(pointer:coarse)').matches)s.value=k})};
+  if(sigueTema)removeEventListener('scroll',sigueTema);sigueTema=mira;addEventListener('scroll',mira,{passive:true});
+  b.append(nada);return b}
 // Compañeros: lo aportado y ya revisado, y el envío al buzón privado (un script de Google; ver buzon/).
 const MAXMB=15,MAXDOCS=20,MAXURL=680;
 async function envia(o){const r=await fetch(datos.buzon,{method:'POST',body:JSON.stringify(o)}),j=await r.json();if(!j.ok)throw Error(j.error||'')}
@@ -571,13 +599,14 @@ function formulario(titulo,intro,campos,boton,prepara){
   return f}
 const rotulo=(t,c)=>el('label',{className:'cam'},t,c);
 const filaEnlace=e=>{let h='';try{h=new URL(e.url).hostname.split('.').slice(-2).join('.')}catch{}
-  return el('p',{className:'enlp'},el('a',{href:e.url,textContent:e.titulo,target:'_blank',rel:'noopener noreferrer'}),el('small',{textContent:'Enlace a '+h+(e.nota?'. '+e.nota:'')}))};
+  return el('p',{className:'enlp'},el('a',{href:e.url,textContent:e.titulo,target:'_blank',rel:'noopener noreferrer'}),el('small',{textContent:(e.autor?'De '+e.autor+'. ':'')+'Enlace a '+h+(e.nota?'. '+e.nota:'')}))};
 function vCompaneros(a,ap,ds){
-  const en=(datos.enlaces||[]).filter(e=>e.asignatura===a.id&&/^https?:\/\//.test(e.url));
+  const en=enlacesDe(a);
   const out=[el('h3',{className:'sub',textContent:'Aportaciones de compañeros'}),ap.length?el('div',{className:'docs'},...ap.map(d=>fila(d))):en.length?'':par('Todavía no hay ninguna. La primera puede ser la tuya.')];
   if(en.length)out.push(el('h3',{className:'sub',textContent:'Enlaces'}),el('div',{className:'docs'},...en.map(filaEnlace)));
   if(!datos.buzon)return out;
-  const pdf=el('input',{type:'file',accept:'application/pdf,.pdf',multiple:true,hidden:true}),elige=el('button',{type:'button',className:'elige',textContent:'Elegir archivos PDF',onclick:()=>pdf.click()}),no=el('textarea',{maxLength:800,rows:3}),lista=el('ul',{className:'cola'}),peso=el('small',{className:'peso'});
+  const pdf=el('input',{type:'file',accept:'application/pdf,.pdf',multiple:true,hidden:true}),elige=el('button',{type:'button',className:'elige',textContent:'Elegir archivos PDF',onclick:()=>pdf.click()}),no=el('textarea',{maxLength:700,rows:3}),anon=el('input',{type:'radio',name:'firma',checked:true}),firma=el('input',{type:'radio',name:'firma'}),quienes=el('input',{maxLength:60,autocomplete:'name',placeholder:'Tu nombre, como quieras que salga'}),cajaN=el('div',{className:'nom',hidden:true},rotulo('Nombre',quienes),el('small',{textContent:'Saldrá en la web, junto a lo que envías, y la web es pública.'})),lista=el('ul',{className:'cola'}),peso=el('small',{className:'peso'});
+  quienes.name='nombre';anon.onchange=firma.onchange=()=>{cajaN.hidden=!firma.checked;if(firma.checked)quienes.focus()};
   let cola=[],enviando=false;peso.setAttribute('role','status');
   const url=el('input',{type:'text',inputMode:'url',maxLength:4000,autocomplete:'off',autocapitalize:'off',spellcheck:false,placeholder:'https://'}),mas=el('button',{type:'button',className:'ver',textContent:'Añadir enlace',onclick:()=>{const t=meteEnlaces();fd.querySelector('.msj').textContent=t||'';if(!t)lista.lastChild?.querySelector('input').focus()}});
   url.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();mas.click()}};
@@ -612,11 +641,11 @@ function vCompaneros(a,ap,ds){
   const lee64=f=>new Promise((s,n)=>{const l=new FileReader();l.onload=()=>s(l.result.slice(l.result.indexOf(',')+1));l.onerror=()=>n(Error('No se puede leer el archivo.'));l.readAsDataURL(f)});
   // El buzón admite un documento por envío: van uno detrás de otro y los que fallan se quedan en la lista.
   const manda=async(m,web)=>{
-    const van=cola.filter(x=>!x.malo),bloquea=b=>{enviando=b;elige.disabled=no.disabled=url.disabled=mas.disabled=b;for(const x of cola)x.ti.disabled=x.bo.disabled=b};let bien=0,fallo='',tope=false;
+    const van=cola.filter(x=>!x.malo),bloquea=b=>{enviando=b;elige.disabled=no.disabled=anon.disabled=firma.disabled=quienes.disabled=url.disabled=mas.disabled=b;for(const x of cola)x.ti.disabled=x.bo.disabled=b};let bien=0,fallo='',tope=false;
     bloquea(true);
     try{for(const[i,x]of van.entries()){
       let para;estado(x,'Enviando…');
-      try{const de=van.length>1?(i+1)+' de '+van.length+'. ':'',ti=x.ti.value.trim(),nota=no.value.trim();
+      try{const de=van.length>1?(i+1)+' de '+van.length+'. ':'',ti=x.ti.value.trim(),nota=[firma.checked?'Publicar con el nombre: '+quienes.value.replace(/\s+/g,' ').trim():'Publicar como anónimo',no.value.trim()].filter(Boolean).join('\n\n');
         // Un enlace viaja como aviso de texto: así vale el script del buzón tal como está. La revisión lo reconoce por «ENLACE».
         if(x.url){m.textContent=de+'Enviando el enlace…';await envia({tipo:'error',asignatura:a.id,titulo:'ENLACE '+ti,nota:'Enlace: '+x.url+(nota?'\n\n'+nota:''),web})}
         else{const d=await lee64(x.f);para=avance(m,x.f.size,de);if(!i)m.scrollIntoView({block:'nearest'});await envia({tipo:'documento',asignatura:a.id,titulo:ti,nota,pdf:d,web})}
@@ -631,10 +660,11 @@ function vCompaneros(a,ap,ds){
     if(!mal)return bien===1?'Enviado. Gracias. Se revisará antes de publicarlo.':g+'. Gracias. Se revisarán antes de publicarlos.';
     return (bien?g+'. ':'')+(mal===1?'Falta 1 por enviar. ':'Faltan '+mal+' por enviar. ')+(tope?fallo:'Pulsa otra vez para reintentar solo lo que falta.')};
   const fd=formulario('Subir apuntes','Puedes mandar varios PDF a la vez, de hasta '+MAXMB+' MB cada uno, y también enlaces. No hace falta cuenta. Se revisan antes de publicarlos, y puede que alguno no se publique.',
-    [pdf,elige,el('div',{className:'enl'},rotulo('O pega un enlace',url),mas,el('small',{textContent:'Si es de Drive o OneDrive, compártelo para que lo abra cualquiera que tenga el enlace.'})),lista,peso,rotulo('Qué son o de dónde salen (opcional)',no)],'Enviar',async()=>{
+    [pdf,elige,el('div',{className:'enl'},rotulo('O pega un enlace',url),mas,el('small',{textContent:'Si es de Drive o OneDrive, compártelo para que lo abra cualquiera que tenga el enlace.'})),lista,peso,rotulo('Qué son o de dónde salen (opcional)',no),el('fieldset',{className:'firma'},el('legend',{textContent:'¿Cómo quieres que salga?'}),el('label',{},anon,'Anónimo'),el('label',{},firma,'Con mi nombre'),cajaN)],'Enviar',async()=>{
       if(url.value.trim()){const t=meteEnlaces();if(t)return t}
       const v=cola.filter(x=>!x.malo);if(!v.length)return cola.length?'Ninguno de esos archivos se puede enviar.':'Elige un PDF o pega un enlace.';
       const s=v.find(x=>!x.ti.value.trim());if(s){s.ti.focus();return 'Ponle un título a cada uno.'}
+      if(firma.checked&&quienes.value.trim().length<2){quienes.focus();return 'Escribe tu nombre o elige «Anónimo».'}
       return manda});fd.id='subir';fd.addEventListener('input',()=>{if(!enviando)fd.querySelector('.msj').textContent=''});out.push(fd);
   const cu=el('select',{},el('option',{value:'',textContent:'La página en general'}),...ds.map(d=>el('option',{value:d.archivo,textContent:d.titulo}))),er=el('textarea',{maxLength:1500,rows:4});
   out.push(formulario('Avisar de un error','Di en qué página está y qué debería poner.',[rotulo('Dónde está',cu),rotulo('Qué está mal',er)],'Enviar aviso',async()=>er.value.trim()?{tipo:'error',asignatura:a.id,titulo:cu.value,nota:er.value.trim()}:'Escribe qué está mal.'));
