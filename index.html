@@ -190,6 +190,7 @@ p+.par{margin-top:20px}.par>.docs>.ver{justify-self:start}
 .sube h2{font-size:25px}.sube h2+p{color:var(--mut);margin-top:6px}.sube form{display:grid;gap:12px}
 @media(min-width:900px){.sube{grid-template-columns:1fr 1.25fr}.sube form{grid-template-columns:1fr auto;align-items:end}.sube .msj{grid-column:1/-1}}
 #hero .subir{background:var(--btn);color:#fff;font-weight:600;border-radius:12px;padding:0 20px;min-height:48px;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;flex:none}
+#hero .todo{background:var(--card);color:var(--btn);border:1.5px solid var(--btn);font-weight:600;border-radius:12px;padding:0 20px;min-height:48px;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;flex:none}.todo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.falta progress{display:block;width:100%;height:10px;margin-top:8px;accent-color:var(--btn)}.falta p a{color:var(--btn);font-weight:600}
 #hero .falta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px}#hero .falta p{color:var(--ink);margin:0;font-size:17px;line-height:1.35;flex:0 1 330px;text-wrap:balance}
 .subir svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pri{background:var(--btn);color:#fff;font-weight:600;padding:0 24px;min-height:50px;justify-self:start}.pri:disabled{opacity:.6}
@@ -251,6 +252,7 @@ dd b{font-size:18px}
 #que{width:190px;flex:1;background:none;border:0;height:40px;color:#fff;font-size:16px;outline:0!important}#que::placeholder{color:#bdc1c6}#cuantos{font-size:13px;color:#d2d5d9;white-space:nowrap;padding:0 8px;font-variant-numeric:tabular-nums}
 #aviso{margin:auto;padding:24px;text-align:center;max-width:44ch}
 #aviso.previa{position:relative;padding:0;max-width:none;margin:0 auto 10px;background:#fff;color:#0e1230;font-weight:600}.previa img{display:block;width:100%;opacity:.22;margin-bottom:-100%}.previa progress{position:relative}
+#aviso button,.hoja>button{display:block;margin:14px auto 0}#aviso button{border:1px solid #9aa0a6;padding:0 20px}#sinred{position:absolute;left:12px;right:12px;bottom:14px;width:fit-content;margin:auto;z-index:4;background:#fff;color:#1f2433;padding:10px 16px;border-radius:10px;font-size:15px;box-shadow:0 3px 14px #0008}#sinred[hidden]{display:none}
 #aviso progress{width:220px;accent-color:#8ab4f8;display:block;margin:14px auto 0}
 iframe.imp{position:fixed;width:1px;height:1px;right:0;bottom:0;border:0;opacity:0;pointer-events:none}
 @media(hover:none){#barra #imprime{display:none}}
@@ -307,6 +309,7 @@ footer.w{padding-block:28px max(36px,env(safe-area-inset-bottom));margin-top:48p
 <button id="entera"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ab" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="ce2" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></div></div>
 <div id="cuerpo"><aside id="lado" aria-label="Páginas del documento" hidden><div id="pestanas" hidden><button id="pPaginas">Páginas</button><button id="pIndice">Índice</button></div><div id="minis"></div><div id="capitulos" hidden></div></aside>
 <div id="hojas" tabindex="0" aria-label="Documento"><div id="pags"></div></div>
+<p id="sinred" role="status" hidden>Se ha cortado la conexión. Se seguirá cargando solo cuando vuelva.</p>
 <form id="halla" role="search" hidden><input id="que" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Buscar" aria-label="Buscar en el documento"><span id="cuantos" role="status"></span><button type="button" id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" id="sig" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" id="noHalla" aria-label="Cerrar la búsqueda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p id="mano" hidden>Lo escrito a mano no se puede buscar.</p></form></div>
 </div>
 <div id="reloj" role="group" aria-label="Simulacro" hidden><b id="rhora"></b><button id="rtit"></button><button id="rpausa"></button><button id="rfin"></button></div>
@@ -494,6 +497,56 @@ function pintaSube(){
   const s=el('select',{},el('option',{value:'',textContent:'Elige una'}),...[1,2].map(n=>el('optgroup',{label:n===1?'Primer año':'Segundo año'},...datos.asignaturas.filter(a=>(a.curso||1)===n).map(a=>el('option',{value:a.id,textContent:a.nombre}))))),m=el('p',{className:'msj'}),f=el('form',{noValidate:true},rotulo('Asignatura',s),el('button',{className:'pri',textContent:'Subir apuntes'}),m);
   m.setAttribute('role','status');f.onsubmit=e=>{e.preventDefault();if(!s.value){m.textContent='Elige primero la asignatura.';s.focus();return}m.textContent='';aSubir=true;location.hash=s.value};
   $('sube').replaceChildren(el('div',{},el('h2',{textContent:'¿Ves que falta algo o tienes apuntes que pueden ayudar?'}),par('Súbelos en PDF, sin cuenta. Se revisan antes de publicarlos.')),f);$('sube').hidden=false}
+// Descargar una asignatura entera en un zip. Se hace en el navegador con lo publicado en ese momento, así nunca se queda viejo.
+const limpio=t=>String(t).normalize('NFC').replace(/[\\/:*?"<>|\u0000-\u001f]+/g,' - ').replace(/\s+/g,' ').replace(/ - (?= |$)/g,' ').trim().slice(0,110).replace(/[. ]+$/,'')||'Documento';
+function paraZip(a){
+  const raiz=limpio(a.nombre),l=[],ya=new Set(),mete=(d,f,t)=>{
+    const c=d.aportacion?'De compañeros':d.convocatoria?'Exámenes':norm(d.tipo)==='practica'?'Prácticas':d.tema?limpio(d.tema):'Resúmenes y otros';
+    let n=raiz+'/'+c+'/'+limpio(t),k=1;while(ya.has(norm(n+(k>1?' ('+k+')':''))))k++;if(k>1)n+=' ('+k+')';ya.add(norm(n));l.push({url:f,nombre:n+'.pdf',fecha:d.fecha})},vistos=new Set();
+  const ds=docsDe(a);for(const d of ds){if(!vistos.has(d.archivo)){vistos.add(d.archivo);mete(d,d.archivo,d.titulo)}}
+  for(const d of ds)if(/^pdf\/.+\.pdf$/i.test(d.solucion||'')&&!vistos.has(d.solucion)){vistos.add(d.solucion);mete(d,d.solucion,d.titulo+', resuelto')}
+  return l}
+let tablaCrc=null;
+function crc32(d){if(!tablaCrc){tablaCrc=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^c>>>1:c>>>1;tablaCrc[i]=c}}let c=-1;for(let i=0;i<d.length;i++)c=tablaCrc[(c^d[i])&255]^c>>>8;return ~c>>>0}
+// Zip sin comprimir: los PDF ya vienen comprimidos. f: {nombre, blob, n, crc, fecha}
+function haceZip(fs){
+  const tx=new TextEncoder(),out=[],dir=[];let pos=0,nd=0;
+  for(const f of fs){
+    const nb=tx.encode(f.nombre),[y,m,d]=(/^\d{4}-\d\d-\d\d$/.test(f.fecha||'')?f.fecha:hoyISO()).split('-').map(Number),dia=(y-1980)<<9|m<<5|d;
+    const cab=(c)=>{const b=new Uint8Array((c?46:30)+nb.length),v=new DataView(b.buffer);let o=0;const w=x=>{v.setUint16(o,x,true);o+=2},q=x=>{v.setUint32(o,x,true);o+=4};
+      q(c?0x02014b50:0x04034b50);if(c)w(20);w(20);w(0x800);w(0);w(0x6000);w(dia);q(f.crc);q(f.n);q(f.n);w(nb.length);w(0);if(c){w(0);w(0);w(0);q(0);q(pos)}b.set(nb,o);return b};
+    const l=cab(false),c=cab(true);out.push(l,f.blob);dir.push(c);pos+=l.length+f.n;nd+=c.length}
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,fs.length,true);e.setUint16(10,fs.length,true);e.setUint32(12,nd,true);e.setUint32(16,pos,true);
+  return new Blob([...out,...dir,e.buffer],{type:'application/zip'})}
+const hoyISO=()=>{const h=new Date();return h.getFullYear()+'-'+String(h.getMonth()+1).padStart(2,'0')+'-'+String(h.getDate()).padStart(2,'0')};
+const enMB=n=>n<1e6?'menos de 1 MB':Math.round(n/1e6)+' MB';
+const cajasZip=new Map();
+// La caja se guarda para que la descarga siga aunque se cambie de pestaña o de asignatura.
+function todoZip(a){
+  if(cajasZip.has(a.id))return cajasZip.get(a.id);
+  const b=el('button',{className:'todo'}),m=el('p',{}),c=el('div',{className:'falta'},b,m);cajasZip.set(a.id,c);m.setAttribute('role','status');
+  let ctl=null,url=null;
+  const reposo=t=>{ctl=null;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar todo';m.replaceChildren(t)};
+  reposo('Todos los PDF de la asignatura, ordenados por carpetas en un zip.');
+  b.onclick=async()=>{
+    if(ctl){ctl.abort();reposo('Descarga cancelada.');return}
+    const yo=ctl=new AbortController(),sig=yo.signal,l=paraZip(a),va=l.map(()=>0),pr=el('progress',{max:1,value:0}),tx=el('span',{textContent:'Preparando '+l.length+' documentos…'});
+    if(url){URL.revokeObjectURL(url);url=null}
+    b.textContent='Cancelar';m.replaceChildren(tx,pr);
+    try{
+      const tam=await Promise.all(l.map(f=>fetch(f.url,{method:'HEAD',cache:'no-cache',signal:sig}).then(r=>+r.headers.get('content-length')||0).catch(()=>0)));if(sig.aborted)return;
+      const total=tam.every(Boolean)?tam.reduce((x,y)=>x+y,0):0,hechos=[];let i=0,mal=0,red=false;
+      const pinta=()=>{const n=va.reduce((x,y)=>x+y,0);pr.value=total?Math.min(1,n/total):hechos.filter(Boolean).length/l.length;tx.textContent=red?'Se ha cortado la conexión. Reintentando…':'Descargando: '+Math.floor(n/1e6)+(total?' de '+Math.round(total/1e6):'')+' MB. No cierres la página.'};pinta();
+      const uno=async()=>{while(i<l.length&&!sig.aborted){const k=i++,f=l[k];
+        try{const t=await trozo(f.url,0,0,{sig,veces:8,corte:s=>{red=s;pinta()},llega:n=>{va[k]=n;pinta()}});hechos[k]={...f,n:t.datos.length,crc:crc32(t.datos),blob:new Blob([t.datos])}}
+        catch(e){if(sig.aborted)return;if(!e.fin)throw e;console.warn(f.url,e.message);mal++}}};
+      await Promise.all([uno(),uno(),uno()]);if(sig.aborted||ctl!==yo)return;
+      const z=haceZip(hechos.filter(Boolean)),nom=limpio(a.nombre).normalize('NFD').replace(/[^ -~]/g,'')+'.zip';url=URL.createObjectURL(z);
+      const g=el('a',{href:url,download:nom,textContent:'Guardar otra vez'});
+      reposo('');m.append('Listo: '+(l.length-mal)+' documentos, '+enMB(z.size)+(mal?'. No se han encontrado '+mal:'')+'. ',g);g.click();
+    }catch(e){if(sig.aborted||ctl!==yo)return;yo.abort();console.error(e);reposo('No se ha podido descargar. '+(e.message||''))}
+  };
+  return c}
 const enlace=c=>/^[\w.+-]+@[\w.-]+$/.test(c)?el('a',{href:'mailto:'+c,textContent:c}):el('span',{textContent:c});
 const PEST=[['temas','Temas'],['examenes','Exámenes'],['examen','Ejercicios'],['practicas','Prácticas'],['nota','Nota'],['companeros','Compañeros'],['info','Info']];
 async function abreFicha(a){
@@ -507,6 +560,7 @@ function pintaFicha(){
     par([(a.curso===2?'Segundo':'Primer')+' año, '+(CUATRI[a.cuatrimestre]||'').toLowerCase(),a.ects+' ECTS',fechaDe(a)&&dias(fechaDe(a))>=0&&'examen: '+faltan(dias(fechaDe(a))).toLowerCase()].filter(Boolean).join(' · ')));
   if(c?.nombre){const b=c.correo&&el('button',{textContent:'Copiar correo'});if(b)b.onclick=()=>copia(b,c.correo);w.append(el('div',{className:'prof'},el('b',{textContent:c.nombre}),c.correo?enlace(c.correo):'',b||''))}
   if(datos.buzon){const b=el('button',{className:'subir',onclick:alFormulario});b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></svg>Subir apuntes';w.append(el('div',{className:'falta'},b,par('¿Ves que falta algo o tienes apuntes que pueden ayudar? Súbelos.')))}
+  if(ds.length)w.append(todoZip(a));
   const tabs=el('div',{className:'w',role:'tablist'},...pest.map(([k,t])=>{const b=el('button',{textContent:t,role:'tab',id:'t-'+k,onclick:()=>{suelta();pestana=k;for(const o of tabs.children)o.setAttribute('aria-selected',o===b);panel()}});b.setAttribute('aria-selected',k===pestana);return b}));
   guardaLector();const esc=el('div',{className:'esc'});if(Object.hasOwn(ESCENAS,a.id))esc.innerHTML=escena(a.id);else dibujo(esc,a.id);$('ficha').replaceChildren(el('div',{id:'hero'},w,esc),el('div',{id:'tabs'},tabs),el('div',{className:'w',id:'panel',role:'tabpanel'}));panel()}
 function panel(){
@@ -780,27 +834,72 @@ class CMapas{async fetch({name}){tablas??=fetch('lib/cmaps.json').then(r=>r.json
 let lectorPdf=null,motor=null;
 const calienta=()=>{if(!navigator.connection?.saveData)cargaLector().catch(()=>{})};
 const cargaLector=()=>lectorPdf??=new Promise((s,n)=>{const e=el('script',{src:'lib/pdf.min.js',onload:()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';motor=new pdfjsLib.PDFWorker();s()},onerror:()=>{lectorPdf=null;e.remove();n(Error('No se ha cargado el lector. Vuelve a intentarlo.'))}});document.head.append(e)});
+// Descargas del visor. Cada trozo se repite solo si se corta la conexión, y todos tienen que ser de la misma versión del PDF:
+// si el archivo se ha actualizado a medias, se vuelve a abrir. Sin esto, algunas páginas se quedaban en blanco.
+const TROZO=65536;
+const descansa=(ms,sig)=>new Promise(s=>{const f=()=>{clearTimeout(t);removeEventListener('online',f);document.removeEventListener('visibilitychange',g);sig.removeEventListener('abort',f);s()},g=()=>{if(!document.hidden)f()},t=setTimeout(f,ms);addEventListener('online',f);document.addEventListener('visibilitychange',g);sig.addEventListener('abort',f)});
+// Devuelve los bytes de a hasta b (sin incluir b), el tamaño del archivo y su versión. Sin b, baja el archivo entero.
+async function trozo(url,a,b,{sig,version,veces=1e9,corte,llega}){
+  let partes=[],n=0,total=0,v=version;
+  for(let fallos=0;;){
+    if(sig.aborted)throw Error('Cancelado');
+    const c=new AbortController(),para=()=>c.abort();sig.addEventListener('abort',para);let t;const vivo=()=>{clearTimeout(t);t=setTimeout(para,15000)};
+    try{
+      vivo();const r=await fetch(url,{signal:c.signal,cache:version?'default':'no-cache',headers:b?{Range:'bytes='+(a+n)+'-'+(b-1)}:{}});
+      if(r.status===404)throw Object.assign(Error('No encuentro el archivo.'),{fin:true});
+      if(r.status===416)throw Object.assign(Error('El archivo ha cambiado.'),{cambia:true});
+      if(!r.ok)throw Error('El servidor ha respondido '+r.status+'.');
+      const m=/\/(\d+)$/.exec(r.headers.get('content-range')||''),entero=r.status===200,ve=(r.headers.get('etag')||r.headers.get('last-modified')||'').replace(/^W\//,'');
+      if(v&&ve&&v!==ve)throw Object.assign(Error('El archivo ha cambiado.'),{cambia:true});v=ve||v;
+      if(entero){partes=[];n=0;total=+r.headers.get('content-length')||0}else total=m?+m[1]:0;
+      const l=r.body.getReader();for(;;){const{done,value}=await l.read();if(done)break;vivo();partes.push(value);n+=value.length;fallos=0;llega?.(n,total)}
+      const falta=entero?0:Math.min(b,total||b)-a-n;if(falta>0)throw Error('Ha llegado incompleto.');
+      const d=new Uint8Array(n);let o=0;for(const x of partes){d.set(x,o);o+=x.length}
+      corte?.(false);return entero&&b?{datos:a||b<n?d.slice(a,b):d,todo:d,total:n,version:v}:{datos:d,total:total||n,version:v,todo:b?null:d};
+    }catch(e){
+      if(sig.aborted||e.fin||e.cambia||++fallos>=veces)throw sig.aborted||e.fin||e.cambia?e:Error('Comprueba tu conexión y vuelve a intentarlo.');
+      if(fallos>1)corte?.(true);
+    }finally{clearTimeout(t);sig.removeEventListener('abort',para)}
+    await descansa(Math.min(8000,400*2**fallos),sig)}
+}
+let bajando=0,cambios=0,reinicios=0;
+const sinRed=si=>{$('sinred').hidden=!si};
+// Prepara el PDF para el lector: el primer trozo y, después, solo los de las páginas que se miran.
+async function fuente(url,sig){
+  const op={isEvalSupported:false,cMapUrl:'lib/',CMapReaderFactory:CMapas,worker:motor};
+  // Si la versión cambia una y otra vez, se baja entero, que siempre es de una sola pieza.
+  if(cambios>2){const t=await trozo(url,0,0,{sig,veces:4});return{...op,data:t.datos}}
+  const p=await trozo(url,0,TROZO,{sig,veces:4});if(p.todo||p.total<=TROZO)return{...op,data:p.todo||p.datos};
+  const u=p.version?url+'?v='+encodeURIComponent(p.version.replace(/"/g,'')):url;
+  const R=new pdfjsLib.PDFDataRangeTransport(p.total,p.datos);R.abort=()=>{};
+  R.requestDataRange=(a,b)=>{bajando++;trozo(u,a,b,{sig,version:p.version,corte:sinRed}).then(t=>{if(!sig.aborted)R.onDataRange(a,t.datos)},e=>{
+    if(!sig.aborted&&actual){console.warn(e.message);cambios++;abre(actual,nAct,true)}}).finally(()=>bajando--)};
+  return{...op,range:R,rangeChunkSize:TROZO,disableAutoFetch:true,disableStream:true}}
+// El navegador puede cerrar el lector para ahorrar memoria, sobre todo en el móvil: se crea otro.
+const motorNuevo=()=>{if(!motor)return;try{motor.destroy()}catch{}motor=new pdfjsLib.PDFWorker()};
 // Lector de PDF: solo dibuja las páginas cercanas a la pantalla, para no llenar la memoria del móvil.
 // destino: página pedida en la dirección (#documento~página), al venir de la búsqueda por tipo de problema.
-let destino=0,turno=0,pdf=null,actual=null,ojo=null,base=[];
+let paraRed=null,destino=0,turno=0,pdf=null,actual=null,ojo=null,base=[];
 // Medidas: modo auto (ancho cómodo), ancho, pagina o fijo (en tanto por uno, como en Chrome). giro en grados. dos: dos páginas por fila.
 let modo='auto',fijo=1,giro=0,dos=false,nAct=1,anchoVisto=0,ocupado=0;
 const L=$('lector'),ancha=matchMedia('(min-width:761px)'),hojas=$('hojas'),pags=$('pags'),lado=$('lado'),PASOS=[.25,.33,.5,.67,.75,.8,.9,1,1.1,1.25,1.5,1.75,2,2.5,3,4,5];
 const nombra=(b,t)=>{b.title=t;b.setAttribute('aria-label',t)};
 const aviso=(t,prog)=>{const a=el('div',{id:'aviso',textContent:t});if(prog)a.append(prog);pags.replaceChildren(a)};
 function cierra(){
-  turno++;ojo?.disconnect();ojo=null;cierraBusca();miniOjo?.disconnect();miniOjo=null;colaMini=[];indice=null;$('minis').replaceChildren();$('capitulos').replaceChildren();
+  turno++;paraRed?.abort();sinRed(false);ojo?.disconnect();ojo=null;cierraBusca();miniOjo?.disconnect();miniOjo=null;colaMini=[];indice=null;$('minis').replaceChildren();$('capitulos').replaceChildren();
   for(const h of pags.children)borra(h);pdf?.destroy();pdf=null;actual=null;base=[];pags.replaceChildren();$('num').textContent='';$('pag').value='';$('pct').value='';clearTimeout(tr)}
-async function abre(d,pag){
-  cierra();const yo=turno;actual=d;modo='auto';giro=0;ocupado=0;dos=false;pags.className='';$('dos').setAttribute('aria-pressed',false);
+async function abre(d,pag,otra){
+  if(!otra)cambios=reinicios=0;cierra();const yo=turno,sig=(paraRed=new AbortController()).signal;actual=d;modo='auto';giro=0;ocupado=0;dos=false;pags.className='';$('dos').setAttribute('aria-pressed',false);
   $('tit').textContent=d.titulo;$('baja').href=d.archivo;$('baja').download=nombreFich(d);$('sol').hidden=!d.solucion||enSim(d);pintaReloj();
   abreLado(false,true);aviso('Abriendo el documento…',el('progress'));
   // Mientras llega, la portada en pequeño que ya se ha visto en la lista.
   if((pag||destino||+lee('pag:'+d.archivo)||1)<2){const i=el('img',{alt:''});i.onload=()=>{if(yo===turno&&!pdf&&$('aviso')){$('aviso').className='previa';$('aviso').style.width=ancho()+'px';$('aviso').prepend(i)}};i.src='portadas/'+d.archivo.slice(4,-4)+'.jpg'}
   try{
     await cargaLector();if(yo!==turno)return;
-    // Baja solo los trozos de las páginas que se miran, no el PDF entero. Si el servidor no sabe partirlo, pdf.js lo baja completo.
-    const p=await pdfjsLib.getDocument({url:d.archivo,worker:motor,rangeChunkSize:65536,disableAutoFetch:true,disableStream:true,isEvalSupported:false,cMapUrl:'lib/',CMapReaderFactory:CMapas}).promise;
+    // Baja solo los trozos de las páginas que se miran, no el PDF entero. Si el servidor no sabe partirlo, lo baja completo.
+    const f=await fuente(d.archivo,sig);if(yo!==turno)return;
+    setTimeout(()=>{if(yo===turno&&!pdf&&!bajando&&reinicios<2){reinicios++;motorNuevo();abre(d,pag,true)}},12000);
+    const p=await pdfjsLib.getDocument(f).promise;
     if(yo!==turno){p.destroy();return}
     pdf=p;
     const v=(await p.getPage(1)).getViewport({scale:1});if(yo!==turno)return;
@@ -812,7 +911,7 @@ async function abre(d,pag){
     for(const h of pags.children)ojo.observe(h);
     irA(pag||destino||+lee('pag:'+d.archivo)||1);
     marca();hojas.focus({preventScroll:true});
-  }catch(e){if(yo===turno){console.error(e);$('num').textContent='';aviso('No se ha podido abrir. '+(e?.name==='MissingPDFException'?'No encuentro el archivo '+d.archivo+'.':e.message||''))}}
+  }catch(e){if(yo===turno){console.error(e);$('num').textContent='';aviso('No se ha podido abrir. '+(e.message||''));$('aviso').append(el('button',{textContent:'Repetir',onclick:()=>{motorNuevo();abre(d,pag)}}))}}
 }
 const dim=i=>giro%180?[base[i][1],base[i][0]]:base[i];
 function ancho(){
@@ -828,7 +927,9 @@ function borra(h){h.tarea?.cancel();h.tarea=null;h.token=0;h.k='';h.tl=null;h.qu
 let cont=0;
 async function dibuja(h){
   const k=Math.round(ancho())+'/'+giro;if(h.k===k)return;
-  h.tarea?.cancel();h.tarea=null;const t=h.token=++cont,yo=turno,i=h.dataset.n-1,vale=()=>yo===turno&&h.token===t;h.k=k;ocupado++;
+  h.tarea?.cancel();h.tarea=null;const t=h.token=++cont,yo=turno,i=h.dataset.n-1,vale=()=>yo===turno&&h.token===t;h.k=k;ocupado++;let listo=false;
+  // Si pasa mucho tiempo sin dibujarse y no se está bajando nada, el lector se ha parado: se abre otra vez por la misma página.
+  const vigila=()=>setTimeout(()=>{if(listo||!vale())return;if(bajando||document.hidden||reinicios>1)return vigila();reinicios++;motorNuevo();abre(actual,nAct,true)},12000);vigila();
   try{
     const pg=await pdf.getPage(i+1);if(!vale())return;
     const v=pg.getViewport({scale:1}),r=(pg.rotate+giro)%360;
@@ -844,7 +945,7 @@ async function dibuja(h){
     if(h.tl?.giro!==giro)await capa(h,pg,pg.getViewport({scale:e,rotation:r}),vale);
     pg.cleanup();
   }catch(e){if(e?.name!=='RenderingCancelledException'&&vale()){console.error(e);h.k='';h.replaceChildren(el('button',{textContent:'No se ha cargado esta página. Repetir',onclick:()=>abre(actual,+h.dataset.n)}))}}
-  finally{if(yo===turno)ocupado--}
+  finally{listo=true;if(yo===turno)ocupado--}
 }
 // Encima de cada página: su texto, transparente, para poder seleccionarlo, y sus enlaces.
 async function capa(h,pg,vp,vale){
