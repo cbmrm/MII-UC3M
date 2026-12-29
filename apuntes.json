@@ -1208,6 +1208,86 @@
    "archivo": "pdf/sistemas-electronicos/companeros-apuntes-electronica.pdf",
    "aportacion": true,
    "nota": "No es material oficial. Las respuestas de los test antiguos están sin comprobar. Página 8, extraordinario 25/26: no usa el punto de 11 m de la tabla; si cuenta, el error de linealidad es 0,25 mA y no 0,15."
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Esquema del tema 4: análisis externo",
+   "tema": "4. Análisis externo: el entorno empresarial",
+   "tipo": "resumen",
+   "fecha": "2026-12-29",
+   "paginas": 1,
+   "archivo": "pdf/gestion-empresas/esquema-tema4.pdf",
+   "nota": "No es material oficial. Para imprimir, mejor en A3."
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Esquema del tema 5: análisis interno",
+   "tema": "5. Análisis interno: recursos y capacidades",
+   "tipo": "resumen",
+   "fecha": "2026-12-29",
+   "paginas": 1,
+   "archivo": "pdf/gestion-empresas/esquema-tema5.pdf",
+   "nota": "No es material oficial. Para imprimir, mejor en A3."
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Esquema del tema 6: palancas de valor",
+   "tema": "6. Fuentes de ventajas competitivas",
+   "tipo": "resumen",
+   "fecha": "2026-12-29",
+   "paginas": 2,
+   "archivo": "pdf/gestion-empresas/esquema-tema6.pdf",
+   "nota": "No es material oficial. Para imprimir, mejor en A3."
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Esquema del tema 7: estrategias competitivas",
+   "tema": "7. Estrategias competitivas",
+   "tipo": "resumen",
+   "fecha": "2026-12-29",
+   "paginas": 1,
+   "archivo": "pdf/gestion-empresas/esquema-tema7.pdf",
+   "nota": "No es material oficial. Para imprimir, mejor en A3."
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Esquema del tema 8: gestión de la tecnología",
+   "tema": "8. Gestión de la tecnología",
+   "tipo": "resumen",
+   "fecha": "2026-12-29",
+   "paginas": 1,
+   "archivo": "pdf/gestion-empresas/esquema-tema8.pdf",
+   "nota": "No es material oficial. Para imprimir, mejor en A3."
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Esquema del tema 9: estrategias corporativas",
+   "tema": "9. Estrategias corporativas",
+   "tipo": "resumen",
+   "fecha": "2026-12-29",
+   "paginas": 1,
+   "archivo": "pdf/gestion-empresas/esquema-tema9.pdf",
+   "nota": "No es material oficial. Para imprimir, mejor en A3."
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Esquema del tema 10: formas de crecimiento",
+   "tema": "10. Formas de crecimiento empresarial",
+   "tipo": "resumen",
+   "fecha": "2026-12-29",
+   "paginas": 1,
+   "archivo": "pdf/gestion-empresas/esquema-tema10.pdf",
+   "nota": "No es material oficial. Para imprimir, mejor en A3."
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Esquema del tema 11: organización y recursos humanos",
+   "tema": "11. Diseño organizativo y recursos humanos",
+   "tipo": "resumen",
+   "fecha": "2026-12-29",
+   "paginas": 1,
+   "archivo": "pdf/gestion-empresas/esquema-tema11.pdf",
+   "nota": "No es material oficial. Para imprimir, mejor en A3."
   }
  ],
  "fechas": {
