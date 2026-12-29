@@ -1289,7 +1289,28 @@
    "archivo": "pdf/gestion-empresas/esquema-tema11.pdf",
    "nota": "No es material oficial. Para imprimir, mejor en A3."
   },
-  {"asignatura": "gestion-empresas", "titulo": "Examen de enero 2026", "tipo": "examen", "convocatoria": "2026-01", "fecha": "2026-01-12", "archivo": "pdf/gestion-empresas/examen-2026-01-enunciado.pdf", "solucion": "pdf/gestion-empresas/examen-2026-01-resuelto.pdf", "paginas": 2, "paginasSolucion": 3, "minutos": 90, "nota": "Reconstruido de memoria por un alumno. La resolución no es oficial."}
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Examen de enero 2026",
+   "tipo": "examen",
+   "convocatoria": "2026-01",
+   "fecha": "2026-01-12",
+   "archivo": "pdf/gestion-empresas/examen-2026-01-enunciado.pdf",
+   "solucion": "pdf/gestion-empresas/examen-2026-01-resuelto.pdf",
+   "paginas": 2,
+   "paginasSolucion": 3,
+   "minutos": 90,
+   "nota": "Reconstruido de memoria por un alumno. La resolución no es oficial."
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Esquemas de los 11 temas en un solo PDF",
+   "tipo": "resumen",
+   "fecha": "2026-12-29",
+   "paginas": 12,
+   "archivo": "pdf/gestion-empresas/esquemas-completos.pdf",
+   "nota": "No es material oficial. Los esquemas de los temas 1 a 3 son de compañeros. Para imprimir, mejor en A3."
+  }
  ],
  "fechas": {
   "fuente": "Calendario oficial de la UC3M, actualizado el 5/12/2026",
