@@ -1210,6 +1210,25 @@
    "nota": "No es material oficial. Las respuestas de los test antiguos están sin comprobar. Página 8, extraordinario 25/26: no usa el punto de 11 m de la tabla; si cuenta, el error de linealidad es 0,25 mA y no 0,15."
   },
   {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Ejercicios de clase resueltos: operacionales, filtros, galgas y A/D",
+   "tema": "Sistemas Electrónicos Analógicos",
+   "tipo": "problemas",
+   "fecha": "2026-12-30",
+   "paginas": 16,
+   "archivo": "pdf/sistemas-electronicos/ejercicios-clase.pdf",
+   "nota": "No es material oficial. Incluye los dos finales de 25/26 paso a paso. Lo añadido y lo corregido va marcado. Para imprimir, mejor en A3."
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Diapositivas clave: las que caen en el examen y las que puedes dejar para el final",
+   "tipo": "resumen",
+   "fecha": "2026-12-30",
+   "paginas": 6,
+   "archivo": "pdf/sistemas-electronicos/diapositivas-clave.pdf",
+   "nota": "No es material oficial. Selección hecha a partir de los exámenes disponibles. Numeración de ediciones anteriores, y sin las diapositivas de amplificadores. Para imprimir, mejor en A3."
+  },
+  {
    "asignatura": "gestion-empresas",
    "titulo": "Esquema del tema 4: análisis externo",
    "tema": "4. Análisis externo: el entorno empresarial",

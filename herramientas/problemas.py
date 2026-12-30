@@ -333,10 +333,26 @@ GP, IT, TM, ADC, FLU, FI, ESP, SEN, SAT, FDI, WH, AIN = ['Sensor: sensibilidad y
 for f, t, pags in [('parcial-cafetera-solucion', 'Parcial 23/24: cafetera', (3, 3, 4, 5, 6)), ('parcial-cinta-transportadora-solucion', 'Parcial 24/25: cinta transportadora', (3, 3, 4, 5, 6)), ('parcial-tren-aterrizaje-solucion', 'Parcial 25/26: tren de aterrizaje', (3, 4, 4, 6, 7))]:
     for (tp, n), p in zip([(GP, 'puertos'), (IT, 'interrupciones'), (TM, 'temporizadores'), (ADC, 'conversor A/D'), (FLU, 'diagrama de flujo')], pags):
         pon(sis, f'{t}, {n}', [tp], 'Arduino microcontrolador', f'R {S}{f} {p}')
-pon(sis, 'Ordinario 25/26: nivel de un depósito', [FI, ESP, SEN, SAT, ADC], 'PT1000', f'E {S}final-ordinario-enunciado 1 ; R {S}final-ordinario-solucion 1')
-pon(sis, 'Extraordinario 25/26: sensor óptico de nivel', [FI, ESP, SEN, SAT, ADC], 'depósito', f'E {S}final-extraordinario-enunciado 1')
+pon(sis, 'Ordinario 25/26: nivel de un depósito', [FI, ESP, SEN, SAT, ADC], 'PT1000', f'E {S}final-ordinario-enunciado 1 ; R {S}final-ordinario-solucion 1 ; M {S}ejercicios-clase 9')
+pon(sis, 'Extraordinario 25/26: sensor óptico de nivel', [FI, ESP, SEN, SAT, ADC], 'depósito', f'E {S}final-extraordinario-enunciado 1 ; R {S}ejercicios-clase 11')
 pon(sis, 'Chuleta del problema analógico (de un compañero)', [FI, ESP, SEN, SAT, ADC], 'función de transferencia', f'M {S}companeros-chuleta-problema-analogico 1')
 pon(sis, 'Chuleta: Wheatstone, galgas y amplificador de instrumentación (de un compañero)', [WH, AIN], 'PT100 NTC', f'M {S}companeros-chuleta-problema-analogico 2')
+pon(sis, 'No inversor, inversor y comparador', [SAT], 'termostato operacional', f'R {S}ejercicios-clase 2')
+pon(sis, 'Offset más ganancia: restador y sumador', [SEN], '2,73 V acondicionamiento operacional', f'R {S}ejercicios-clase 3')
+pon(sis, 'Amplificador de instrumentación completo', [AIN], 'restador Rg', f'R {S}ejercicios-clase 4')
+pon(sis, 'Filtros de primer orden, buffer y decibelios', [FI], 'atenuación dB década', f'R {S}ejercicios-clase 5')
+pon(sis, 'Examen 2016: filtro de segundo orden', [FI], 'amortiguamiento pulsación natural', f'R {S}ejercicios-clase 6')
+pon(sis, 'Paso banda con dos etapas', [FI], '1,6 nF', f'R {S}ejercicios-clase 6')
+pon(sis, 'Rechazo de banda en paralelo', [FI], 'sumador notch', f'R {S}ejercicios-clase 7')
+pon(sis, 'Galgas, amplificador y comparador de ventana', [WH, AIN], 'deformación umbrales', f'R {S}ejercicios-clase 7')
+pon(sis, 'Problema de examen: PT1000 con ruido', [FI, ESP], 'lazo de corriente 1 kHz 100 kHz', f'R {S}ejercicios-clase 8')
+pon(sis, 'Enero 2023: repostaje en vuelo', [FI, ESP], 'emisor receptor 70 Hz 700 Hz', f'R {S}ejercicios-clase 13')
+pon(sis, 'Examen 2022: puente de Wheatstone con operacional', [WH], 'divisor de tensión', f'R {S}ejercicios-clase 14')
+pon(sis, 'Examen 2020: divisor con inversor', [SAT], 'ganancia divisor de tensión', f'R {S}ejercicios-clase 14')
+pon(sis, 'Conversión A/D con 4 sensores y multiplexor', [ADC], 'S/H tiempo frecuencia de muestreo', f'R {S}ejercicios-clase 15')
+pon(sis, 'Ganancia, offset y bits para un sensor de temperatura', [ADC, SEN], '20 bits 0,01 V/K', f'R {S}ejercicios-clase 16')
+pon(sis, 'Frecuencia de muestreo con slew rate', [ADC], 'memoria 12 bits', f'R {S}ejercicios-clase 16')
+pon(sis, 'Diapositivas clave por tema', [FI, SEN, ADC, WH], 'resumen teoría', f'M {S}diapositivas-clave 1')
 pon(sis, 'Resumen del test digital (de un compañero)', [FDI, ADC], 'Nyquist muestreo', f'M {S}companeros-resumen-test-digital 1')
 
 # ---------- Comprobar y escribir ----------
