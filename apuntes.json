@@ -1215,9 +1215,9 @@
    "tema": "Sistemas Electrónicos Analógicos",
    "tipo": "problemas",
    "fecha": "2026-12-30",
-   "paginas": 16,
+   "paginas": 21,
    "archivo": "pdf/sistemas-electronicos/ejercicios-clase.pdf",
-   "nota": "No es material oficial. Incluye los dos finales de 25/26 paso a paso. Lo añadido y lo corregido va marcado. Para imprimir, mejor en A3."
+   "nota": "No es material oficial. Cada examen lleva su enunciado delante de la solución; en los antiguos falta lo que no salía en los apuntes. Lo añadido y lo corregido va marcado. Para imprimir, mejor en A3."
   },
   {
    "asignatura": "sistemas-electronicos",
