@@ -1221,6 +1221,15 @@
   },
   {
    "asignatura": "sistemas-electronicos",
+   "titulo": "Hoja de fórmulas y método: amplificadores, puente, filtros, muestreo y A/D",
+   "tipo": "resumen",
+   "fecha": "2026-12-30",
+   "paginas": 2,
+   "archivo": "pdf/sistemas-electronicos/hoja-formulas.pdf",
+   "nota": "No es material oficial. Para repasar antes del final. Lo que no sale en el material de clase va marcado. Para imprimir, mejor en A3."
+  },
+  {
+   "asignatura": "sistemas-electronicos",
    "titulo": "Diapositivas clave: las que caen en el examen y las que puedes dejar para el final",
    "tipo": "resumen",
    "fecha": "2026-12-30",
