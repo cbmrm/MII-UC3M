@@ -146,7 +146,7 @@ svg.e{display:block;width:100%;height:100%}
 .emp{background:var(--card);border:2px solid var(--ac);border-radius:18px;padding:24px;margin-bottom:28px;display:grid;gap:14px}
 .emp h3{font-size:30px}.sub{font-size:30px;margin:44px 0 14px}.sub:first-child{margin-top:0}.sub+p{margin-bottom:18px;color:var(--mut)}
 .emp .baja:hover{background:var(--bg)}
-.emp h4{font:600 21px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}.emp h4.tg{font-size:25px;margin-top:10px}.emp .og{color:var(--mut);font-size:16px;margin-top:-6px}
+.emp h4{font:600 21px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}.emp .og{color:var(--mut);font-size:16px;margin-bottom:12px}
 .quita{background:var(--soft);border-radius:14px;padding:16px 18px;display:grid;gap:8px}.quita small{color:var(--mut);font-size:15px}.quita .est{margin:0}
 .pasos{list-style:none;margin:0;padding:0;display:grid}.pasos li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--line)}.pasos li:first-child{border-top:0}.pasos i{font:700 18px/36px "Barlow Semi Condensed",Barlow,sans-serif;width:36px;height:36px;border-radius:50%;background:var(--btn);color:#fff;text-align:center}.pasos li>div{display:grid;gap:7px;padding-top:5px}
 .irs{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}.irs button{min-height:44px;padding:6px 14px;border:1.5px solid var(--ac);border-radius:12px;color:var(--ac);font-weight:600;font-size:16px;line-height:1.2;text-align:start}.irs small{font-weight:500;font-size:14px;margin-inline-start:7px;white-space:nowrap}.irs button:hover{background:var(--soft)}
@@ -621,22 +621,23 @@ const caja=(t,...k)=>el('section',{className:'caja'},el('h3',{textContent:t}),..
 const enlacesDe=a=>(datos.enlaces||[]).filter(e=>e.asignatura===a.id&&/^https?:\/\//.test(e.url));
 // Guía para estudiar rápido (guia en asignaturas/<id>.json). Al marcar el parcial, se apartan los pasos que quita.
 const parciales=leeJ('parciales');
+let pasosDe=''; // asignatura con los pasos desplegados, para que sigan así al volver de un documento
 function guia(a,g){
   const q=g.quita,l=el('ol',{className:'pasos'}),pon=()=>{let n=0;const si=!!q?.casilla&&!!parciales[a.id];l.replaceChildren(...[...g.pasos].sort((p,r)=>si?!!p.libera-!!r.libera:0).map(p=>{const fuera=si&&p.libera;
     return el('li',{className:fuera?'libre':''},el('i',{textContent:fuera?'✓':++n}),el('div',{},el('h4',{textContent:p.titulo}),par(fuera?'Te lo quitas con el parcial.':p.texto),fuera?'':el('div',{className:'irs'},...p.docs.map(o=>{const d=docDe(o.archivo);if(!d)return '';
       const b=el('button',{onclick:()=>{deGuia=true;location.hash=idDoc(d)+'~'+o.pagina}},o.texto,o.pagina>1?el('small',{textContent:'pág. '+o.pagina}):'');b.setAttribute('aria-label',o.texto+': '+d.titulo+', página '+o.pagina);return b}))))}))};pon();
   const caja=q&&el('div',{className:'quita'},el('h4',{textContent:q.titulo}),...q.texto.map(par),el('small',{textContent:'Fuente: '+q.fuente}));
   if(q?.casilla){const c=el('input',{type:'checkbox',checked:!!parciales[a.id]});c.onchange=()=>{if(c.checked)parciales[a.id]=1;else delete parciales[a.id];guarda('parciales',JSON.stringify(parciales));pon()};caja.append(el('label',{className:'est'},c,q.casilla))}
-  return[el('h4',{className:'tg',textContent:'Cómo estudiarla rápido'}),el('p',{className:'og',textContent:'Es una orientación nuestra, a partir de los exámenes que tenemos. No es obligatoria ni la ha hecho el profesorado.'}),caja||'',l]}
+  return[el('p',{className:'og',textContent:'Es una orientación nuestra, a partir de los exámenes que tenemos. No es obligatoria ni la ha hecho el profesorado.'}),caja||'',l]}
 function vTemas(a,x,ds,ap){
   const e=x.examen?.datos?.length&&x.examen.total>0?x.examen:null,veces=t=>e?.datos.find(d=>norm(d.tema)===norm(t.nombre)),out=[];
   const extra=ds.filter(d=>d.extra),prin=ds.filter(d=>!d.extra&&!d.convocatoria);
   const ts=[...(x.temas||[])],nom=new Set(ts.map(t=>norm(t.nombre)));
   // Empieza por aquí: lo que más cae y los PDF por los que conviene empezar.
-  const emp=(x.empieza||[]).map(f=>ds.find(d=>d.archivo===f)).filter(Boolean),cae=[];
+  const emp=(x.guia?['pdf/'+a.id+'/orden-de-estudio.pdf']:x.empieza||[]).map(f=>ds.find(d=>d.archivo===f)).filter(Boolean),cae=[];
   if(emp.length||e||x.guia){
     if(e){const p=el('ul',{className:'cae'});[...e.datos].sort((p,q)=>q.veces-p.veces).filter((d,i)=>!i||d.veces>1).slice(0,3).forEach(d=>{const u=el('u');u.style.setProperty('--p',100*d.veces/e.total+'%');p.append(el('li',{},el('span',{textContent:d.tema.replace(/^(Tema )?\d+\. /,'')}),el('span',{textContent:d.veces+' de '+e.total}),u))});cae.push(par('Lo que más cae en los exámenes que tenemos:'),p)}
-    out.push(el('section',{className:'emp'},el('h3',{textContent:'Empieza por aquí'}),...cae,...(x.guia?guia(a,x.guia):emp.length?[el('div',{className:'docs'},...emp.map(d=>fila(d)))]:[])))}
+    out.push(el('section',{className:'emp'},el('h3',{textContent:'Empieza por aquí'}),...cae,...(emp.length?[el('div',{className:'docs'},...emp.map(d=>fila(d)))]:[]),...(x.guia?[el('details',{className:'mas',open:pasosDe===a.id,ontoggle:e=>{if(e.target.open)pasosDe=a.id;else if(pasosDe===a.id)pasosDe=''}},el('summary',{textContent:'Ver los pasos aquí, con enlaces'}),...guia(a,x.guia))]:[])))}
   const yaArriba=d=>!d.tema&&emp.includes(d);
   const sueltos=prin.filter(d=>!nom.has(norm(d.tema))&&!yaArriba(d)),bSueltos=sueltos.length?[caja(x.sueltos||'Otros documentos',el('div',{className:'docs'},...sueltos.map(d=>fila(d))))]:[];
   if(x.sueltosAntes)out.push(...bSueltos);

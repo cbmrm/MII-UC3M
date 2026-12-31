@@ -162,6 +162,15 @@
  "documentos": [
   {
    "asignatura": "calor-y-frio",
+   "titulo": "Orden de estudio en una hoja",
+   "tipo": "resumen",
+   "fecha": "2026-12-31",
+   "paginas": 1,
+   "archivo": "pdf/calor-y-frio/orden-de-estudio.pdf",
+   "nota": "Por dónde empezar y qué te quita el parcial. Orientativo."
+  },
+  {
+   "asignatura": "calor-y-frio",
    "titulo": "Hoja rápida: fórmulas y pasos",
    "tipo": "resumen",
    "fecha": "2026-12-25",
@@ -175,6 +184,15 @@
    "fecha": "2026-12-25",
    "paginas": 3,
    "archivo": "pdf/calor-y-frio/errores-tipicos.pdf"
+  },
+  {
+   "asignatura": "gestion-empresas",
+   "titulo": "Orden de estudio en una hoja",
+   "tipo": "resumen",
+   "fecha": "2026-12-31",
+   "paginas": 1,
+   "archivo": "pdf/gestion-empresas/orden-de-estudio.pdf",
+   "nota": "Por dónde empezar y qué te quita el parcial. Orientativo."
   },
   {
    "asignatura": "gestion-empresas",
@@ -194,6 +212,15 @@
   },
   {
    "asignatura": "ingenieria-estructural",
+   "titulo": "Orden de estudio en una hoja",
+   "tipo": "resumen",
+   "fecha": "2026-12-31",
+   "paginas": 1,
+   "archivo": "pdf/ingenieria-estructural/orden-de-estudio.pdf",
+   "nota": "Por dónde empezar y qué te quita el parcial. Orientativo."
+  },
+  {
+   "asignatura": "ingenieria-estructural",
    "titulo": "Hoja rápida: los tres problemas del examen",
    "tipo": "resumen",
    "fecha": "2026-12-25",
@@ -207,6 +234,15 @@
    "fecha": "2026-12-25",
    "paginas": 2,
    "archivo": "pdf/ingenieria-estructural/errores-tipicos.pdf"
+  },
+  {
+   "asignatura": "procesos-quimicos",
+   "titulo": "Orden de estudio en una hoja",
+   "tipo": "resumen",
+   "fecha": "2026-12-31",
+   "paginas": 1,
+   "archivo": "pdf/procesos-quimicos/orden-de-estudio.pdf",
+   "nota": "Por dónde empezar y qué te quita el parcial. Orientativo."
   },
   {
    "asignatura": "procesos-quimicos",
@@ -334,6 +370,15 @@
    "paginas": 10,
    "archivo": "pdf/calor-y-frio/frio-enunciados-sin-resolver.pdf",
    "solucion": "pdf/calor-y-frio/frio-problemas.pdf"
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Orden de estudio en una hoja",
+   "tipo": "resumen",
+   "fecha": "2026-12-31",
+   "paginas": 1,
+   "archivo": "pdf/maquinas-hidraulicas/orden-de-estudio.pdf",
+   "nota": "Por dónde empezar y qué te quita el parcial. Orientativo."
   },
   {
    "asignatura": "maquinas-hidraulicas",
@@ -553,6 +598,15 @@
    "fecha": "2026-12-14",
    "paginas": 5,
    "archivo": "pdf/procesos-quimicos/tema5-formulario.pdf"
+  },
+  {
+   "asignatura": "sistemas-electronicos",
+   "titulo": "Orden de estudio en una hoja",
+   "tipo": "resumen",
+   "fecha": "2026-12-31",
+   "paginas": 1,
+   "archivo": "pdf/sistemas-electronicos/orden-de-estudio.pdf",
+   "nota": "Por dónde empezar y qué te quita el parcial. Orientativo."
   },
   {
    "asignatura": "sistemas-electronicos",
