@@ -147,13 +147,13 @@
  },
  "guia": {
   "quita": {
-   "estado": "duda",
-   "titulo": "No está confirmado que los parciales quiten temas",
+   "estado": "nada",
+   "titulo": "Los parciales no te quitan temas",
    "texto": [
-    "La presentación da el 12,5 % al parcial de los temas 1 a 3, otro 12,5 % al de los temas 4 y 5 y el 55 % al final, con un mínimo de 4. No dice que aprobar un parcial quite esos temas.",
-    "Mientras no lo confirmes con tu profesor, estudia los cinco. El tema 0 no se evalúa."
+    "Aunque los apruebes, en el final entran los temas 1 a 5. Cada parcial suma un 12,5 % y el final vale el 55 %, con un mínimo de 4.",
+    "El tema 0 no se evalúa."
    ],
-   "fuente": "Presentación del grupo 4, curso 2026/27."
+   "fuente": "Pesos: presentación del grupo 4, curso 2026/27. Que no quitan temas nos lo ha confirmado un alumno del curso."
   },
   "pasos": [
    {

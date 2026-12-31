@@ -145,14 +145,14 @@
  "guia": {
   "quita": {
    "estado": "si",
-   "titulo": "El parcial elimina materia: microprocesadores",
+   "titulo": "Con un 5 en el parcial, te quitas microprocesadores",
    "texto": [
     "El parcial es del bloque de microprocesadores y vale el 20 % de la nota. El final vale el 60 %, con un mínimo de 4.",
     "En la extraordinaria eliges: hacer solo la segunda parte, con los mismos pesos, o todo el examen, que entonces cuenta el 100 %.",
-    "No consta qué nota hace falta en el parcial para eliminar la materia, ni cómo se recupera en enero si lo suspendes. Pregúntalo en clase."
+    "No consta cómo se recupera en enero si lo suspendes. Pregúntalo en clase."
    ],
-   "fuente": "Presentación del curso 2026/27, diapositivas 11 y 13.",
-   "casilla": "He eliminado la materia del parcial"
+   "fuente": "Presentación del curso 2026/27, diapositivas 11 y 13. El 5 nos lo ha confirmado un alumno del curso.",
+   "casilla": "He sacado un 5 o más en el parcial"
   },
   "pasos": [
    {

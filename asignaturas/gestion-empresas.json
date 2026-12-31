@@ -149,13 +149,12 @@
  "tituloTemas": "Temas desarrollados",
  "guia": {
   "quita": {
-   "estado": "duda",
-   "titulo": "No nos consta que nada te quite temas",
+   "estado": "nada",
+   "titulo": "Nada te quita temas del final",
    "texto": [
-    "No hay parcial. El trabajo en grupo vale el 35 %, los minitest el 5 % y el final el 60 %, con un mínimo de 4.",
-    "No tenemos ningún documento que diga que el trabajo o los minitest quiten temas del final. Mientras no lo confirmes, cuenta con los 11."
+    "No hay parcial. El trabajo en grupo vale el 35 %, los minitest el 5 % y el final el 60 %, con un mínimo de 4. Aunque los apruebes, entran los 11 temas."
    ],
-   "fuente": "Ficha oficial 2026/27 y lo explicado en clase."
+   "fuente": "Ficha oficial 2026/27 y lo explicado en clase. Que nada quita temas nos lo ha confirmado un alumno del curso."
   },
   "pasos": [
    {
