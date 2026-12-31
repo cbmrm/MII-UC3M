@@ -21,3 +21,5 @@ Calendario: `calendario.json`. `entregas` es una lista de `{"asignatura": "<id>"
 «Me ha servido»: el total de cada documento lo guarda el script de `buzon/` en la hoja «Valoraciones web MII» y llega junto con los mensajes del foro (`votos`). Si el script publicado es anterior, los botones no salen. El problema del día sale de `problemas.json` (los que tienen enunciado sin resolver) y de los documentos con `solucion`. El cronómetro, las notas de los problemas y el plan no salen del navegador.
 
 `calendario` y `problemaDia` en `apuntes.json` enseñan (`true`) o esconden (`false`) el calendario con su plan y el problema del día. Con el calendario apagado, el tiempo de estudio sale en el inicio. Lo que cada uno tuviera guardado no se pierde.
+
+Visitas: `index.html` carga al final el contador de GoatCounter (sitio `cbmrm`). Para quitarlo, borra esa línea.
