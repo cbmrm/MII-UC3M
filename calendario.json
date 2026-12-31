@@ -1,0 +1,177 @@
+{
+ "dificultad": {
+  "ingenieria-estructural": [
+   {
+    "tema": "Tema 3. Estructuras reticuladas",
+    "nivel": 3
+   },
+   {
+    "tema": "Tema 4. Cálculo matricial",
+    "nivel": 3
+   },
+   {
+    "tema": "Tema 1. Procedimientos de análisis",
+    "nivel": 2
+   },
+   {
+    "tema": "Tema 2. Estructuras articuladas",
+    "nivel": 2
+   },
+   {
+    "tema": "Tema 0. Conceptos fundamentales previos",
+    "nivel": 1
+   }
+  ],
+  "calor-y-frio": [
+   {
+    "tema": "Intercambiadores y torres de refrigeración",
+    "nivel": 3
+   },
+   {
+    "tema": "Refrigeración por compresión mecánica",
+    "nivel": 2
+   },
+   {
+    "tema": "Calderas",
+    "nivel": 2
+   },
+   {
+    "tema": "Cargas térmicas",
+    "nivel": 1
+   }
+  ],
+  "maquinas-hidraulicas": [
+   {
+    "tema": "4. Flujo real en bombas",
+    "nivel": 3
+   },
+   {
+    "tema": "3. Teoría ideal de máquinas hidráulicas",
+    "nivel": 3
+   },
+   {
+    "tema": "8. Máquinas e instalaciones hidráulicas reales",
+    "nivel": 3
+   },
+   {
+    "tema": "7. Cavitación",
+    "nivel": 2
+   },
+   {
+    "tema": "5. Turbinas hidráulicas",
+    "nivel": 2
+   },
+   {
+    "tema": "6. Semejanza en máquinas hidráulicas",
+    "nivel": 2
+   },
+   {
+    "tema": "2. Repaso de mecánica de fluidos",
+    "nivel": 1
+   },
+   {
+    "tema": "1. Introducción a las máquinas hidráulicas",
+    "nivel": 1
+   }
+  ],
+  "sistemas-electronicos": [
+   {
+    "tema": "Sistemas Electrónicos Analógicos",
+    "nivel": 3
+   },
+   {
+    "tema": "Sistemas basados en microprocesadores",
+    "nivel": 3
+   },
+   {
+    "tema": "Sistemas Electrónicos Digitales",
+    "nivel": 2
+   },
+   {
+    "tema": "Sistemas de Instrumentación Industrial",
+    "nivel": 2
+   }
+  ],
+  "procesos-quimicos": [
+   {
+    "tema": "Tema 5. Ingeniería de reacción",
+    "nivel": 3
+   },
+   {
+    "tema": "Tema 3. Operaciones básicas",
+    "nivel": 3
+   },
+   {
+    "tema": "Tema 2. Balances de materia",
+    "nivel": 2
+   },
+   {
+    "tema": "Tema 4. Cinética química",
+    "nivel": 2
+   },
+   {
+    "tema": "Tema 1. Introducción a la Ingeniería Química",
+    "nivel": 1
+   },
+   {
+    "tema": "Tema 0. Conceptos generales de química",
+    "nivel": 1
+   }
+  ],
+  "gestion-empresas": [
+   {
+    "tema": "3. Objetivos, valores y resultados",
+    "nivel": 3
+   },
+   {
+    "tema": "9. Estrategias corporativas",
+    "nivel": 2
+   },
+   {
+    "tema": "6. Fuentes de ventajas competitivas",
+    "nivel": 2
+   },
+   {
+    "tema": "7. Estrategias competitivas",
+    "nivel": 2
+   },
+   {
+    "tema": "10. Formas de crecimiento empresarial",
+    "nivel": 2
+   },
+   {
+    "tema": "4. Análisis externo: el entorno empresarial",
+    "nivel": 2
+   },
+   {
+    "tema": "5. Análisis interno: recursos y capacidades",
+    "nivel": 2
+   },
+   {
+    "tema": "11. Diseño organizativo y recursos humanos",
+    "nivel": 1
+   },
+   {
+    "tema": "8. Gestión de la tecnología",
+    "nivel": 1
+   },
+   {
+    "tema": "1. Creación de ventajas competitivas",
+    "nivel": 1
+   },
+   {
+    "tema": "2. El gobierno corporativo de la empresa",
+    "nivel": 1
+   }
+  ]
+ },
+ "cortos": {
+  "ingenieria-estructural": "Estructural",
+  "calor-y-frio": "Calor y Frío",
+  "maquinas-hidraulicas": "Hidráulicas",
+  "sistemas-electronicos": "Electrónicos",
+  "procesos-quimicos": "Procesos",
+  "gestion-empresas": "Gestión"
+ },
+ "entregas": []
+}
