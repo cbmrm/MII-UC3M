@@ -248,6 +248,11 @@ dd b{font-size:18px}
 .sal{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sal span{font-weight:600;font-size:16px;margin-right:4px}.sal button{border:1px solid var(--mut);border-radius:22px;padding:0 16px;font-weight:600;font-size:16px}.sal [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
 .util{grid-column:2;display:flex;align-items:center;justify-content:center;gap:4px;min-width:44px;padding:0 6px;font-weight:600;font-size:15px;color:var(--mut)}.util svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}.util span:empty{display:none}.util[aria-pressed=true]{color:var(--blue)}.util[aria-pressed=true] svg{fill:var(--tira)}.fila:has(>.util:not([hidden]))>.doc{grid-row:1/3}
 
+/* Cada asignatura toma el color de su dibujo (--k). En el inicio, el paisaje va al atardecer. */
+#ficha{--blue:color-mix(in oklab,var(--k),#000 8%);--btn:color-mix(in oklab,var(--k),#fff 14%);--tira:color-mix(in oklab,var(--k),#fbfaf6 85%);--soft:color-mix(in oklab,var(--k),#fbfaf6 91%);--cielo:linear-gradient(#f8f7f3,color-mix(in oklab,var(--k),#fbfaf6 90%) 50%,color-mix(in oklab,var(--k),#fbfaf6 74%))}
+#port{--d3:#ff9a76;--dm:#cfe3d3;--d2:#7fb0b5;--d4:#f6dccb;--d1:#4f7f95;--cielo:linear-gradient(#f8f7f3,#fdeee2 45%,#f9d9c4)}
+#prox b,.dia b,.dia:first-child b{color:var(--k,var(--blue))}
+
 /* Visor de PDF, al estilo del de Chrome: barra oscura, páginas en pequeño a la izquierda y fondo gris. */
 #lector{position:fixed;inset:0;background:#323639;color:#f1f3f4;display:flex;flex-direction:column;z-index:5}
 #lector:not(.dentro){padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
@@ -369,8 +374,8 @@ const par=t=>el('p',{textContent:t});
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const TIPOS=['resumen','apuntes','problemas','examen','practica'],NOMBRE={resumen:'Resumen',apuntes:'Apuntes',problemas:'Problemas',examen:'Exámenes',practica:'Práctica'};
 const COLORES=['#000e78','#a8321f','#00616b','#6b2a86','#9a4a00','#1b57b0','#8a1c4a','#3d4660'];
-// La página va en un solo azul (AZUL); los colores de COLORES son solo para el dibujo de cada asignatura.
-const AZUL='#46679b';
+// Cada asignatura lleva un color (COLORES): el de su dibujo y, en su ficha, el de toda la página. El inicio va en azul.
+const suave=a=>'color-mix(in oklab,'+color(a)+',#fff 10%)';
 // Dibujo de cada asignatura, por id. Sin dibujo también funciona.
 const DIBUJOS={
 'ingenieria-estructural':'<path d="M10 46 32 14h44l22 32zM32 14l22 32 22-32M10 46l-6 9h12zM98 46l-6 9h12z"/>',
@@ -445,7 +450,7 @@ function cuaderno(a){
   if(!nd){const l=el('button',{className:'lin',onclick:ir(a.id)},el('span',{className:'ico'}),el('b',{textContent:a.nombre}),el('i',{textContent:a.ects+' ECTS'}));l.style.setProperty('--k',color(a));dibujo(l.firstChild,a.id);return l}
   const im=el('span',{className:'img'}),b=el('button',{className:'cua',onclick:ir(a.id)},im,el('b',{textContent:a.nombre.replace(/ (I+)$/,'\u00a0$1')}),el('span',{className:'m',textContent:[cuenta(nd),q].filter(Boolean).join('. ')}));
   if(n&&h.total)b.append(el('span',{className:'m',textContent:n+' de '+h.total+' temas estudiados'}),barraProg(n,h.total,a.nombre));
-  b.style.setProperty('--c',AZUL);b.style.setProperty('--k',color(a));if(Object.hasOwn(ESCENAS,a.id))im.innerHTML=escena(a.id);else dibujo(im,a.id);return b}
+  b.style.setProperty('--c',suave(a));b.style.setProperty('--k',color(a));if(Object.hasOwn(ESCENAS,a.id))im.innerHTML=escena(a.id);else dibujo(im,a.id);return b}
 // Las que tienen apuntes van con su escena; las demás, en una lista corta.
 const reja=as=>{const con=as.filter(a=>docsDe(a).length),sin=as.filter(a=>!docsDe(a).length);return [con.length?el('div',{className:'grid'},...con.map(cuaderno)):'',sin.length?el('div',{className:'lins'},...sin.map(cuaderno)):''].filter(Boolean)};
 const portada=d=>{const c=el('span',{className:'pt',textContent:'PDF'}),i=el('img',{alt:'',loading:'lazy',decoding:'async'});i.onload=()=>c.replaceChildren(i);i.src='portadas/'+d.archivo.slice(4,-4)+'.jpg';c.append(i);i.style.cssText='';return c};
@@ -453,7 +458,7 @@ function fila(d,conAsig){
   const t=norm(d.tipo),a=datos.asignaturas.find(x=>x.id===d.asignatura);
   const b=el('button',{className:'doc',onclick:ir(idDoc(d))},portada(d),
     el('span',{},el('b',{textContent:d.titulo}),el('small',{textContent:[conAsig&&a?.nombre,d.aportacion&&(d.autor?'De '+d.autor:'De un compañero'),NOMBRE[t]||d.tipo,d.paginas&&d.paginas+(d.paginas===1?' página':' páginas'),fecha(d.fecha)].filter(Boolean).join(' · ')}),d.nota&&!d.convocatoria?el('small',{textContent:d.nota}):''),el('em',{textContent:'Ver'}));
-  if(a)b.style.setProperty('--c',AZUL);b.dataset.doc=idDoc(d);b.addEventListener('click',()=>{clic=b});
+  if(a)b.style.setProperty('--c',suave(a));b.dataset.doc=idDoc(d);b.addEventListener('click',()=>{clic=b});
   const g=el('a',{className:'baja',href:d.archivo,download:nombreFich(d),title:'Descargar'});g.innerHTML=FLECHA;g.setAttribute('aria-label','Descargar '+d.titulo);
   return el('div',{className:'fila'},b,g,conAsig||d.resuelve||!datos.foro?'':botonVoto(d))}
 const CUATRI=['','Primer cuatrimestre','Segundo cuatrimestre'];
@@ -464,9 +469,9 @@ function pintaExamenes(){
   const res=()=>{const m=as.filter(a=>fechaDe(a)&&dias(fechaDe(a))>=0).sort((x,y)=>fechaDe(x).localeCompare(fechaDe(y)))[0],n=dias(sig.desde);
     return m?m.nombre+': '+faltan(dias(fechaDe(m))).toLowerCase():n>0?'Exámenes: '+faltan(n).toLowerCase()+' para que empiecen (del '+corta(sig.desde)+' al '+corta(sig.hasta)+')':'Periodo de exámenes hasta el '+corta(sig.hasta)};
   const pon=()=>{const ms=as.filter(a=>fechaDe(a)&&dias(fechaDe(a))>=0).sort((x,y)=>fechaDe(x).localeCompare(fechaDe(y))),m=ms[0],b=$('prox');
-    if(m){const n=dias(fechaDe(m));b.replaceChildren(n?el('b',{textContent:n}):'',el('span',{},(n?(n===1?'día':'días')+' para el examen de ':'Hoy es el examen de '),el('strong',{textContent:m.nombre})));b.onclick=ir(m.id)}
+    if(m){const n=dias(fechaDe(m));b.replaceChildren(n?el('b',{textContent:n}):'',el('span',{},(n?(n===1?'día':'días')+' para el examen de ':'Hoy es el examen de '),el('strong',{textContent:m.nombre})));b.style.setProperty('--k',color(m));b.onclick=ir(m.id)}
     else{b.replaceChildren(el('span',{textContent:res()}));b.onclick=()=>{d.open=true;d.scrollIntoView()}}
-    $('dias').hidden=!ms.length;$('dias').replaceChildren(...ms.map(a=>{const f=new Date(fechaDe(a)+'T12:00');return el('button',{className:'dia',onclick:ir(a.id)},el('b',{},String(f.getDate()),el('small',{textContent:f.toLocaleDateString('es-ES',{month:'short'}).replace('.','')})),el('span',{textContent:a.nombre}),el('i',{textContent:faltan(dias(fechaDe(a)))}))}))};pon();
+    $('dias').hidden=!ms.length;$('dias').replaceChildren(...ms.map(a=>{const f=new Date(fechaDe(a)+'T12:00');const q=el('button',{className:'dia',onclick:ir(a.id)},el('b',{},String(f.getDate()),el('small',{textContent:f.toLocaleDateString('es-ES',{month:'short'}).replace('.','')})),el('span',{textContent:a.nombre}),el('i',{textContent:faltan(dias(fechaDe(a)))}));q.style.setProperty('--k',color(a));return q}))};pon();
   const t=el('span',{textContent:as.some(a=>a.examen)?'Horas, aulas y cambiar fechas':'Poner mis fechas de examen'}),ab=d.open;
   d.replaceChildren(el('summary',{},t),par(as.some(a=>a.examen)?'Fechas, horas y aulas del grupo 4. Comprueba las tuyas en Aula Global: si alguna cambia, puedes corregir el día aquí y solo lo verás tú.':'La universidad no publica en abierto el día de cada examen. Mira el tuyo en Aula Global y ponlo aquí: verás cuántos días faltan.'),
     ...[...as].sort((x,y)=>(fechaDe(x)||'9').localeCompare(fechaDe(y)||'9')).map(a=>{const i=el('input',{type:'date',value:fechaDe(a)}),q=el('span',{textContent:fechaDe(a)?faltan(dias(fechaDe(a))):'Sin fecha'});i.setAttribute('aria-label','Fecha del examen de '+a.nombre);
@@ -593,7 +598,7 @@ async function abreFicha(a){
   await traeInfo(a);
   if(activa===a){const x=info.get(a.id);if(hechos[a.id]&&x.temas){hechos[a.id].total=x.temas.length;hechos[a.id].lista=hechos[a.id].lista.filter(t=>x.temas.some(y=>y.nombre===t))}pintaFicha()}}
 function pintaFicha(){
-  const a=activa,ds=docsDe(a),hay={foro:datos.foro,examenes:ds.some(d=>d.convocatoria),examen:ds.some(d=>d.solucion&&!d.convocatoria),practicas:ds.some(d=>norm(d.tipo)==='practica'),companeros:!!datos.buzon||ds.some(d=>d.aportacion)||(datos.enlaces||[]).some(e=>e.asignatura===a.id)},pest=PEST.filter(([k])=>hay[k]??true),x=info.get(a.id)||{},c=x.profesorado?.coordinacion;$('ficha').style.setProperty('--c',AZUL);$('ficha').style.setProperty('--k',color(a));
+  const a=activa,ds=docsDe(a),hay={foro:datos.foro,examenes:ds.some(d=>d.convocatoria),examen:ds.some(d=>d.solucion&&!d.convocatoria),practicas:ds.some(d=>norm(d.tipo)==='practica'),companeros:!!datos.buzon||ds.some(d=>d.aportacion)||(datos.enlaces||[]).some(e=>e.asignatura===a.id)},pest=PEST.filter(([k])=>hay[k]??true),x=info.get(a.id)||{},c=x.profesorado?.coordinacion;$('ficha').style.setProperty('--c',suave(a));$('ficha').style.setProperty('--k',color(a));
   const w=el('div',{className:'w'},el('button',{className:'vol',textContent:'Asignaturas',onclick:ir('inicio')}),el('h1',{textContent:a.nombre}),
     par([(a.curso===2?'Segundo':'Primer')+' año, '+(CUATRI[a.cuatrimestre]||'').toLowerCase(),a.ects+' ECTS',fechaDe(a)&&dias(fechaDe(a))>=0&&'examen: '+faltan(dias(fechaDe(a))).toLowerCase()].filter(Boolean).join(' · ')));
   if(c?.nombre){const b=c.correo&&el('button',{textContent:'Copiar correo'});if(b)b.onclick=()=>copia(b,c.correo);w.append(el('div',{className:'prof'},el('b',{textContent:c.nombre}),c.correo?enlace(c.correo):'',b||''))}
