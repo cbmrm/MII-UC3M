@@ -1144,6 +1144,78 @@
    "nota": "No es oficial ni del profesor: el enunciado se generó con una IA."
   },
   {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Final de enero 2025, parte 2: central de bombeo",
+   "tema": "8. Máquinas e instalaciones hidráulicas reales",
+   "tipo": "examen",
+   "convocatoria": "2025-01",
+   "archivo": "pdf/maquinas-hidraulicas/final-2025-01-parte2-enunciado.pdf",
+   "solucion": "pdf/maquinas-hidraulicas/final-2025-01-parte2-resuelto.pdf",
+   "paginas": 2,
+   "paginasSolucion": 5,
+   "nota": "Es solo la segunda parte del final (temas 6 a 8). La resolución no es oficial."
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Final de enero 2024, parte 2: circuito de refrigeración",
+   "tema": "8. Máquinas e instalaciones hidráulicas reales",
+   "tipo": "examen",
+   "convocatoria": "2024-01",
+   "archivo": "pdf/maquinas-hidraulicas/final-2024-01-parte2-enunciado.pdf",
+   "solucion": "pdf/maquinas-hidraulicas/final-2024-01-parte2-resuelto.pdf",
+   "paginas": 2,
+   "paginasSolucion": 5,
+   "nota": "Es solo la segunda parte del final (temas 6 a 8). La resolución no es oficial."
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Final de enero 2023, parte 2: filtrado de salmuera",
+   "tema": "8. Máquinas e instalaciones hidráulicas reales",
+   "tipo": "examen",
+   "convocatoria": "2023-01",
+   "archivo": "pdf/maquinas-hidraulicas/final-2023-01-parte2-enunciado.pdf",
+   "solucion": "pdf/maquinas-hidraulicas/final-2023-01-parte2-resuelto.pdf",
+   "paginas": 2,
+   "paginasSolucion": 5,
+   "nota": "Es solo la segunda parte del final (temas 6 a 8). La resolución no es oficial."
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Final de junio 2022, parte 2: agua de un lago a un pueblo",
+   "tema": "8. Máquinas e instalaciones hidráulicas reales",
+   "tipo": "examen",
+   "convocatoria": "2022-06",
+   "archivo": "pdf/maquinas-hidraulicas/final-2022-06-parte2-enunciado.pdf",
+   "solucion": "pdf/maquinas-hidraulicas/final-2022-06-parte2-resuelto.pdf",
+   "paginas": 2,
+   "paginasSolucion": 4,
+   "nota": "Es solo la segunda parte del final (temas 6 a 8). La resolución no es oficial."
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Final de enero 2022, parte 2: flyboard",
+   "tema": "8. Máquinas e instalaciones hidráulicas reales",
+   "tipo": "examen",
+   "convocatoria": "2022-01",
+   "archivo": "pdf/maquinas-hidraulicas/final-2022-01-parte2-enunciado.pdf",
+   "solucion": "pdf/maquinas-hidraulicas/final-2022-01-parte2-resuelto.pdf",
+   "paginas": 2,
+   "paginasSolucion": 5,
+   "nota": "Es solo la segunda parte del final (temas 6 a 8). La resolución no es oficial."
+  },
+  {
+   "asignatura": "maquinas-hidraulicas",
+   "titulo": "Final de enero 2020 (adaptado), parte 2: dos tanques que se vacían",
+   "tema": "8. Máquinas e instalaciones hidráulicas reales",
+   "tipo": "examen",
+   "convocatoria": "2020-01",
+   "archivo": "pdf/maquinas-hidraulicas/final-2020-01-parte2-enunciado.pdf",
+   "solucion": "pdf/maquinas-hidraulicas/final-2020-01-parte2-resuelto.pdf",
+   "paginas": 2,
+   "paginasSolucion": 5,
+   "nota": "Es solo la segunda parte del final (temas 6 a 8). La resolución no es oficial."
+  },
+  {
    "asignatura": "sistemas-electronicos",
    "tipo": "resumen",
    "fecha": "2026-12-25",

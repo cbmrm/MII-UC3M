@@ -258,7 +258,8 @@ for n, tit, tp, w in [
   (1, 'Final de enero de 2025, parte 2: central de bombeo', [PF, SP, NG, CA, LL, SE], 'embalse turbina'), (2, 'Final de enero de 2024, parte 2: circuito de refrigeración', [PF, NG, SP, LL, CA], 'circuito cerrado'),
   (3, 'Final de enero de 2023, parte 2: filtrado de salmuera', [PF, NG, SP, RA], 'sales filtro'), (4, 'Final de junio de 2022, parte 2: agua de un lago a un pueblo', [PF, NG, RA], 'gravedad'),
   (5, 'Final de enero de 2022, parte 2: flyboard', [PF, NG, SP, CA], 'moto de agua'), (6, 'Final de enero de 2020 (adaptado), parte 2: dos tanques', [PF, LL, NG, CA, RA], 'vaciado simultáneo')]:
-    pon(maq, tit, tp, w, f'R maquinas-hidraulicas/finales-parte2-resueltos ={n}. ')
+    fin = 'maquinas-hidraulicas/final-' + ['2025-01', '2024-01', '2023-01', '2022-06', '2022-01', '2020-01'][n - 1] + '-parte2-'
+    pon(maq, tit, tp, w, f'E {fin}enunciado 1 ; R {fin}resuelto 1')
 pon(maq, 'Práctica de laboratorio: curvas de una bomba centrífuga', [SE, HQ, PE, BCE], 'ensayo', 'M maquinas-hidraulicas/practica1-guia 1')
 
 # ---------- Procesos Químicos ----------
