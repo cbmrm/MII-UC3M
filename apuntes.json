@@ -1441,6 +1441,8 @@
    }
   ]
  },
+ "calendario": false,
+ "problemaDia": false,
  "foro": true,
  "buzon": "https://script.google.com/macros/s/AKfycbx1ubqbKgfOWkzUxsXxLkNrKcQ3B4oG3bEeOqh7qHZkerpaSZFBLezH-gbIPrsrbk2N2Q/exec",
  "enlaces": [
