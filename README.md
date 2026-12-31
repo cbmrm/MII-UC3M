@@ -12,4 +12,6 @@ Aportaciones: un documento con `aportacion: true` sale en la pestaña Compañero
 
 Tras añadir o cambiar un PDF, ejecuta `python3 herramientas/portadas.py` para crear la miniatura de su primera página en `portadas/`. Si el PDF trae problemas o cambia de páginas, añade sus líneas en `herramientas/problemas.py` y ejecútalo: crea `problemas.json`, el índice de la búsqueda por tipo de problema. Un enlace a una página concreta se escribe `#documento~página`.
 
+Foro: `"foro": true` en `apuntes.json` enseña la pestaña Foro en cada asignatura. Los mensajes salen al momento y se guardan en la hoja de Google «Foro web MII», en la carpeta privada del buzón. Para quitar uno, borra su fila o escribe algo en su columna «oculto»; desde aquí se puede esconder poniendo su id en `foroOcultos`. Los límites y la lista de insultos están en `buzon/codigo.gs`. `herramientas/prueba-foro.js` prueba ese código sin tocar Google (`node herramientas/prueba-foro.js`).
+
 Exámenes: un documento con `convocatoria` (texto que ordena la lista, como `2025-06`) sale en la pestaña Exámenes en vez de en Temas. `archivo` es el enunciado y `solucion` el PDF resuelto, que no hace falta dar de alta aparte (`paginasSolucion` es su número de páginas). `minutos` es la duración que da el enunciado; sin ella, el simulacro propone 2 horas. `nota` es una advertencia que se ve junto al examen.

@@ -195,6 +195,10 @@ p+.par{margin-top:20px}.par>.docs>.ver{justify-self:start}
 .subir svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pri{background:var(--btn);color:#fff;font-weight:600;padding:0 24px;min-height:50px;justify-self:start}.pri:disabled{opacity:.6}
 .env>.msj{color:var(--ink);font-weight:500}.msj:empty,.env .peso:empty{display:none}.env .peso{color:var(--mut);margin-top:-8px}.msj span{display:block}.elige{min-height:52px;padding:0 20px;border:1.5px dashed var(--btn);border-radius:12px;color:var(--btn);font-weight:600;background:var(--card)}.elige:disabled{opacity:.5}.enlp{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px}.enlp a{font-weight:600;overflow-wrap:anywhere;min-height:44px;display:flex;align-items:center}.enlp small{color:var(--mut)}.firma{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 26px}.firma legend{font-weight:600;font-size:16px;padding:0;margin-bottom:4px}.firma>label{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.firma [type=radio]{width:22px;height:22px;margin:0;accent-color:var(--btn)}.nom{flex-basis:100%;display:grid;gap:6px}.nom small{color:var(--mut)}
+.foro{margin-top:0;max-width:820px}.escr{display:grid;gap:14px}.escr .msj{font-weight:500}.fest{color:var(--mut)}.fest:empty{display:none}.hilos{display:grid;gap:16px;max-width:820px;margin-top:14px}.hilos>.ver{min-height:48px}
+.hilo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px 10px}.men{min-width:0}.mcab{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0}.mcab b{overflow-wrap:anywhere}.mcab span{color:var(--mut);font-size:15px}.mtx{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;max-width:68ch}.quitado{color:var(--mut)}
+.mpie{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}.mini2{min-height:44px;color:var(--mut);font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:0}.mini2.resp{color:var(--btn);font-weight:600}.mya{color:var(--mut);font-size:15px;min-height:44px;display:flex;align-items:center}
+.resps{border-top:1px solid var(--line);margin:4px 0 0 18px;padding:14px 0 0;display:grid;gap:10px}.hilo>.escr{border-top:1px solid var(--line);margin-top:4px;padding:16px 0 12px}
 .enl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end}.enl small{grid-column:1/-1;color:var(--mut)}.enl .ver{min-height:50px}.cola small{overflow-wrap:anywhere}.cola{list-style:none;margin:0;padding:0;display:grid;gap:12px}.cola:empty{display:none}.cola li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.cola small{grid-column:1/-1;color:var(--mut)}.cola .mal small{color:#a3262a;font-weight:600}.cola .ok small{color:#1d6b43;font-weight:600}.cola .qui{min-height:48px;padding:0 12px;text-decoration:underline;text-underline-offset:3px}.msj progress{width:100%;height:10px;margin-top:12px;accent-color:var(--btn)}
 .miel{position:absolute;left:-9999px;width:1px;height:1px}
 .nada{color:var(--mut);font-size:16px;align-self:center}
@@ -548,14 +552,14 @@ function todoZip(a){
   };
   return c}
 const enlace=c=>/^[\w.+-]+@[\w.-]+$/.test(c)?el('a',{href:'mailto:'+c,textContent:c}):el('span',{textContent:c});
-const PEST=[['temas','Temas'],['examenes','Exámenes'],['examen','Ejercicios'],['practicas','Prácticas'],['nota','Nota'],['companeros','Compañeros'],['info','Info']];
+const PEST=[['temas','Temas'],['examenes','Exámenes'],['examen','Ejercicios'],['practicas','Prácticas'],['nota','Nota'],['companeros','Compañeros'],['foro','Foro'],['info','Info']];
 async function abreFicha(a){
   if(activa!==a){pestana='temas';orden='temario'}
   activa=a;
   if(!info.has(a.id)){let x={};try{x=await pide('asignaturas/'+a.id+'.json')}catch(e){console.error(a.id,e)}info.set(a.id,x)}
   if(activa===a){const x=info.get(a.id);if(hechos[a.id]&&x.temas){hechos[a.id].total=x.temas.length;hechos[a.id].lista=hechos[a.id].lista.filter(t=>x.temas.some(y=>y.nombre===t))}pintaFicha()}}
 function pintaFicha(){
-  const a=activa,ds=docsDe(a),hay={examenes:ds.some(d=>d.convocatoria),examen:ds.some(d=>d.solucion&&!d.convocatoria),practicas:ds.some(d=>norm(d.tipo)==='practica'),companeros:!!datos.buzon||ds.some(d=>d.aportacion)||(datos.enlaces||[]).some(e=>e.asignatura===a.id)},pest=PEST.filter(([k])=>hay[k]??true),x=info.get(a.id)||{},c=x.profesorado?.coordinacion;$('ficha').style.setProperty('--c',AZUL);$('ficha').style.setProperty('--k',color(a));
+  const a=activa,ds=docsDe(a),hay={foro:datos.foro,examenes:ds.some(d=>d.convocatoria),examen:ds.some(d=>d.solucion&&!d.convocatoria),practicas:ds.some(d=>norm(d.tipo)==='practica'),companeros:!!datos.buzon||ds.some(d=>d.aportacion)||(datos.enlaces||[]).some(e=>e.asignatura===a.id)},pest=PEST.filter(([k])=>hay[k]??true),x=info.get(a.id)||{},c=x.profesorado?.coordinacion;$('ficha').style.setProperty('--c',AZUL);$('ficha').style.setProperty('--k',color(a));
   const w=el('div',{className:'w'},el('button',{className:'vol',textContent:'Asignaturas',onclick:ir('inicio')}),el('h1',{textContent:a.nombre}),
     par([(a.curso===2?'Segundo':'Primer')+' año, '+(CUATRI[a.cuatrimestre]||'').toLowerCase(),a.ects+' ECTS',fechaDe(a)&&dias(fechaDe(a))>=0&&'examen: '+faltan(dias(fechaDe(a))).toLowerCase()].filter(Boolean).join(' · ')));
   if(c?.nombre){const b=c.correo&&el('button',{textContent:'Copiar correo'});if(b)b.onclick=()=>copia(b,c.correo);w.append(el('div',{className:'prof'},el('b',{textContent:c.nombre}),c.correo?enlace(c.correo):'',b||''))}
@@ -566,7 +570,7 @@ function pintaFicha(){
 function panel(){
   const a=activa,x=info.get(a.id)||{},todos=docsDe(a),ds=todos.filter(d=>!d.aportacion),pr=ds.filter(d=>norm(d.tipo)==='practica'),te=ds.filter(d=>norm(d.tipo)!=='practica'),ap=todos.filter(d=>d.aportacion);
   guardaLector();const p=$('panel');p.setAttribute('aria-labelledby','t-'+pestana);
-  p.replaceChildren(...({temas:()=>vTemas(a,x,te,ap),companeros:()=>vCompaneros(a,ap,ds),examenes:()=>vExamenes(a,ds),examen:()=>vExamen(ds),practicas:()=>vPracticas(pr),nota:()=>vNota(a,x),info:()=>vInfo(a,x)})[pestana]());
+  p.replaceChildren(...({temas:()=>vTemas(a,x,te,ap),companeros:()=>vCompaneros(a,ap,ds),foro:()=>vForo(a),examenes:()=>vExamenes(a,ds),examen:()=>vExamen(ds),practicas:()=>vPracticas(pr),nota:()=>vNota(a,x),info:()=>vInfo(a,x)})[pestana]());
   if(x.aviso&&pestana!=='info')p.prepend(el('p',{className:'aviso',textContent:x.aviso}))}
 // Una sección: recuadro con el título en su franja.
 const caja=(t,...k)=>el('section',{className:'caja'},el('h3',{textContent:t}),...k),titulo=t=>el('h3',{className:'sub',textContent:t});
@@ -630,7 +634,7 @@ function irTema(out){
   b.append(nada);return b}
 // Compañeros: lo aportado y ya revisado, y el envío al buzón privado (un script de Google; ver buzon/).
 const MAXMB=15,MAXDOCS=20,MAXURL=680;
-async function envia(o){const r=await fetch(datos.buzon,{method:'POST',body:JSON.stringify(o)}),j=await r.json();if(!j.ok)throw Error(j.error||'')}
+async function envia(o){const r=await fetch(datos.buzon,{method:'POST',body:JSON.stringify(o)}),j=await r.json();if(!j.ok)throw Error(j.error||'');return j}
 // El navegador no deja saber cuánto lleva subido a Google sin una petición previa que Google rechaza. Al elegir
 // el archivo se mide la conexión con dos envíos que el buzón descarta (campo trampa), y el avance se estima.
 let ritmo=null,midiendo=null; // segundos por MB enviado
@@ -724,6 +728,54 @@ function vCompaneros(a,ap,ds){
   const cu=el('select',{},el('option',{value:'',textContent:'La página en general'}),...ds.map(d=>el('option',{value:d.archivo,textContent:d.titulo}))),er=el('textarea',{maxLength:1500,rows:4});
   out.push(formulario('Avisar de un error','Di en qué página está y qué debería poner.',[rotulo('Dónde está',cu),rotulo('Qué está mal',er)],'Enviar aviso',async()=>er.value.trim()?{tipo:'error',asignatura:a.id,titulo:cu.value,nota:er.value.trim()}:'Escribe qué está mal.'));
   return out}
+// Foro: los mensajes se guardan en una hoja de Google (ver buzon/codigo.gs) y salen al momento. Todo se pinta como texto, nunca como HTML.
+const MAXFORO=1500,mios=new Set(Object.keys(leeJ('foroMios'))),avisados=new Set(Object.keys(leeJ('foroAvisos')));
+const apuntaId=(k,c,id)=>{c.add(id);guarda(k,JSON.stringify(Object.fromEntries([...c].slice(-500).map(x=>[x,1]))))};
+const foroYo=()=>{let q=lee('foroQuien');if(!q){q=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');guarda('foroQuien',q)}return q};
+const cuando=f=>{const d=new Date(f),m=(Date.now()-d)/6e4;if(isNaN(d))return '';if(m<1.5)return 'ahora mismo';if(m<60)return 'hace '+Math.round(m)+' min';if(m<1440)return 'hace '+Math.round(m/60)+' h';if(m<2880)return 'ayer';return d.toLocaleDateString('es-ES',{day:'numeric',month:'short',...(d.getFullYear()!==new Date().getFullYear()&&{year:'numeric'})})};
+const foros=new Map();let relojForo=0;
+const porque=x=>x.message&&!/fetch|load|JSON|abort/i.test(x.message)?x.message:'Comprueba tu conexión y prueba otra vez.';
+function vForo(a){
+  const lista=el('div',{className:'hilos'}),est=el('p',{className:'fest'});est.setAttribute('role','status');let caben=20,abierto=null;
+  const pide1=async()=>{const r=await fetch(datos.buzon+'?foro='+encodeURIComponent(a.id),{cache:'no-store',signal:AbortSignal.timeout?.(25000)}),j=await r.json();if(!j.ok||!Array.isArray(j.mensajes))throw Error(j.error||'');return j.mensajes};
+  // Escribir: sirve para un mensaje nuevo y para responder.
+  const escribe=(hilo,boton,alAcabar)=>{
+    const t=el('textarea',{maxLength:MAXFORO,rows:hilo?3:4}),n=el('input',{maxLength:40,autocomplete:'off',placeholder:'Si lo dejas vacío, sale «Anónimo»',value:lee('foroNombre')||''}),m=el('p',{className:'msj'}),b=el('button',{className:'pri',textContent:boton}),miel=el('input',{name:'web',tabIndex:-1,autocomplete:'off',className:'miel'});
+    m.setAttribute('role','status');miel.setAttribute('aria-hidden','true');t.oninput=()=>{m.textContent=''};
+    const f=el('form',{className:'escr',noValidate:true},rotulo(hilo?'Tu respuesta':'Tu duda o comentario',t),rotulo('Nombre (opcional)',n),miel,el('div',{className:'dos'},b,hilo?el('button',{type:'button',className:'ver',textContent:'Cancelar',onclick:()=>alAcabar()}):''),m);
+    f.onsubmit=async e=>{e.preventDefault();const texto=t.value.trim(),nombre=n.value.replace(/\s+/g,' ').trim();if(texto.length<2){m.textContent='Escribe un mensaje.';t.focus();return}
+      b.disabled=true;m.textContent='Publicando…';
+      try{const j=await envia({tipo:'foro',asignatura:a.id,hilo:hilo||'',nombre,texto,quien:foroYo(),web:miel.value});guarda('foroNombre',nombre);
+        if(j.id){apuntaId('foroMios',mios,j.id);foros.set(a.id,[...(foros.get(a.id)||[]),{id:j.id,fecha:new Date().toISOString(),hilo:hilo||'',nombre,texto}])}
+        t.value='';m.textContent=hilo?'':'Publicado.';alAcabar?.();pinta()}
+      catch(x){console.warn(x);m.textContent='No se ha publicado. '+porque(x)}finally{b.disabled=false}};
+    return f};
+  // Avisar y borrar piden confirmación con una segunda pulsación, sin ventanas.
+  const doble=(t,seguro,f)=>{let v=0;const b=el('button',{type:'button',className:'mini2',textContent:t,onclick:async()=>{if(Date.now()-v>5000){v=Date.now();b.textContent=seguro;setTimeout(()=>{if(b.isConnected&&!b.disabled&&Date.now()-v>4900)b.textContent=t},5000);return}
+    b.disabled=true;b.textContent='Enviando…';try{await f(b)}catch(x){est.textContent='No se ha podido. '+porque(x);b.disabled=false;b.textContent=t;v=0}}});return b};
+  const uno=(x,raiz)=>{
+    if(x.quitado)return el('div',{className:'men'},el('p',{className:'mtx quitado',textContent:'Este mensaje se ha quitado.'}));
+    const pie=el('div',{className:'mpie'});
+    const c=el('div',{className:'men'},el('p',{className:'mcab'},el('b',{textContent:x.nombre||'Anónimo'}),el('span',{textContent:cuando(x.fecha)+(mios.has(x.id)?' · tuyo':'')})),el('p',{className:'mtx',textContent:x.texto}),pie);
+    if(raiz)pie.append(el('button',{type:'button',className:'mini2 resp',textContent:'Responder',onclick:()=>{abierto?.();const f=escribe(x.id,'Publicar respuesta',()=>{f.remove();abierto=null});abierto=()=>{f.remove();abierto=null};c.parentNode.append(f);f.querySelector('textarea').focus()}}));
+    if(mios.has(x.id))pie.append(doble('Borrar','¿Borrar? Pulsa otra vez',async()=>{await envia({tipo:'foro',accion:'borrar',asignatura:a.id,id:x.id,quien:foroYo()});const l=foros.get(a.id)||[];foros.set(a.id,l.some(y=>y.hilo===x.id)?l.map(y=>y.id===x.id?{...y,quitado:true}:y):l.filter(y=>y.id!==x.id));pinta()}));
+    else if(avisados.has(x.id))pie.append(el('span',{className:'mya',textContent:'Avisado'}));
+    else pie.append(doble('Avisar','¿Insulta o tiene datos personales? Pulsa otra vez',async b=>{await envia({tipo:'foro',accion:'avisar',asignatura:a.id,id:x.id,quien:foroYo()});apuntaId('foroAvisos',avisados,x.id);b.replaceWith(el('span',{className:'mya',textContent:'Avisado. Gracias.'}))}));
+    return c};
+  const pinta=()=>{
+    const l=(foros.get(a.id)||[]).filter(x=>!datos.foroOcultos.has(x.id)),de=new Map();for(const x of l)if(x.hilo){if(!de.has(x.hilo))de.set(x.hilo,[]);de.get(x.hilo).push(x)}
+    const ult=x=>[x,...(de.get(x.id)||[])].reduce((m,y)=>y.fecha>m?y.fecha:m,''),raices=l.filter(x=>!x.hilo&&(!x.quitado||de.has(x.id))).sort((p,q)=>ult(q).localeCompare(ult(p)));
+    est.textContent=raices.length?'':'Todavía no hay mensajes. El primero puede ser el tuyo.';
+    lista.replaceChildren(...raices.slice(0,caben).map(x=>{const rs=(de.get(x.id)||[]).sort((p,q)=>p.fecha.localeCompare(q.fecha));return el('article',{className:'hilo'},uno(x,true),...(rs.length?[el('div',{className:'resps'},...rs.map(y=>uno(y,false)))]:[]))}),...(raices.length>caben?[el('button',{type:'button',className:'ver',textContent:'Ver más mensajes',onclick:()=>{caben+=20;pinta()}})]:[]))};
+  const carga=async primera=>{
+    if(primera){if(foros.has(a.id))pinta();else est.textContent='Cargando mensajes…'}
+    try{const l=await pide1(),ids=new Set(l.map(x=>x.id)),tardan=(foros.get(a.id)||[]).filter(x=>!ids.has(x.id)&&mios.has(x.id)&&Date.now()-new Date(x.fecha)<9e4);foros.set(a.id,[...l,...tardan]);
+      // No se repinta mientras se está respondiendo, para no borrar lo escrito.
+      if(lista.isConnected&&!abierto&&!lista.contains(document.activeElement))pinta()}
+    catch(x){console.warn(x);if(primera&&!foros.has(a.id)&&lista.isConnected){est.replaceChildren('No se han podido cargar los mensajes. ',el('button',{type:'button',className:'mini2',textContent:'Repetir',onclick:()=>carga(true)}))}}};
+  clearInterval(relojForo);relojForo=setInterval(()=>{if(!lista.isConnected){clearInterval(relojForo);return}if(!document.hidden)carga(false)},45000);
+  setTimeout(()=>carga(true));
+  return [el('section',{className:'env foro'},el('h3',{textContent:'Pregunta o comenta'}),par('Se publica al momento y lo puede leer cualquiera. No pongas correos, teléfonos ni nombres completos.'),escribe('','Publicar')),titulo('Mensajes'),est,lista]}
 // Exámenes: simulacro con cronómetro y lista por tema. sim = {doc, fin, resto, min}; resto solo si está en pausa.
 let sim=lee('simulacro')?leeJ('simulacro'):null,saco=null,tac=null,seguro=0;
 const simHechos=leeJ('simulacros'),SINTIEMPO=120;
@@ -1116,7 +1168,7 @@ let scrollFicha=0;addEventListener('scroll',()=>{if(!$('ficha').hidden&&$('lecto
 (async()=>{
   try{
     const j=await pide('apuntes.json');
-    datos={fechas:j.fechas,enlaces:(j.enlaces||[]).filter(e=>e&&e.titulo&&e.url),buzon:/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(j.buzon||'')||location.hostname==='localhost'?j.buzon:'',asignaturas:j.asignaturas||[],documentos:(j.documentos||[]).filter(d=>d&&d.titulo&&/^pdf\/.+\.pdf$/i.test(d.archivo||''))};
+    datos={fechas:j.fechas,foro:j.foro===true&&!!j.buzon,foroOcultos:new Set(j.foroOcultos||[]),enlaces:(j.enlaces||[]).filter(e=>e&&e.titulo&&e.url),buzon:/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(j.buzon||'')||location.hostname==='localhost'?j.buzon:'',asignaturas:j.asignaturas||[],documentos:(j.documentos||[]).filter(d=>d&&d.titulo&&/^pdf\/.+\.pdf$/i.test(d.archivo||''))};
     // La resolución de cada examen se abre en el visor, pero no sale en las listas hasta que se pide.
     const hay=new Set(datos.documentos.map(d=>d.archivo));
     datos.documentos.push(...datos.documentos.filter(d=>d.convocatoria&&d.solucion&&!hay.has(d.solucion)).map(d=>({asignatura:d.asignatura,titulo:d.titulo+', resuelto',tema:d.tema,tipo:'examen',fecha:d.fecha,paginas:d.paginasSolucion,archivo:d.solucion,convocatoria:d.convocatoria,resuelve:true})));
