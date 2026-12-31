@@ -108,7 +108,7 @@ svg.e{display:block;width:100%;height:100%}
 .prof button{padding:0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 #hero .esc{aspect-ratio:8/5;max-height:280px;margin:18px max(18px,4vw) 22px;border-radius:16px;overflow:hidden;background:linear-gradient(color-mix(in oklab,var(--k),#000 12%),color-mix(in oklab,var(--k),#fff 26%));color:#fff}
 #hero .esc .d{height:80%;margin:auto;stroke-width:1.4}
-@media(min-width:700px){#hero .w{padding-bottom:30px;min-height:300px}#hero .esc{position:absolute;right:max(4vw,calc(50% - 540px));top:50%;translate:0 -50%;width:min(43%,480px);max-height:none;margin:0}#hero .esc .d{height:100%;width:70%}#hero h1{max-width:12ch}#hero .prof,#hero h1+p,#hero .falta{max-width:min(500px,46vw)}}
+@media(min-width:700px){#hero .w{padding-bottom:30px;min-height:300px}#hero .esc{position:absolute;right:max(4vw,calc(50% - 540px));top:50%;translate:0 -50%;z-index:2;width:min(43%,480px);max-height:none;margin:0}#hero .esc .d{height:100%;width:70%}#hero h1{max-width:12ch}#hero .prof,#hero h1+p,#hero .falta{max-width:min(500px,46vw)}}
 #tabs{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
 #tabs .w{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:10px}
 #tabs button{flex:none;min-height:44px;padding:0 17px;font-weight:600;font-size:17px;color:var(--ink);border-radius:22px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
@@ -202,7 +202,8 @@ p+.par{margin-top:20px}.par>.docs>.ver{justify-self:start}
 /* El foro va en verde, como un chat, para distinguirlo del resto de secciones. */
 #t-foro[aria-selected=true]{background:#1f7a4d;border-color:#1f7a4d;color:#fff}.foro .pri,.hilo .pri{background:#1f7a4d;border-color:#1f7a4d;color:#fff}.foro{padding-top:0;overflow:hidden;background:#fff;border:1.5px solid #b4dec5}.foro>h3{background:#1f7a4d;color:#fff;margin:0 -24px 16px;padding:14px 24px}.foro+.sub{color:#1a6640}
 .hilos{gap:26px}.hilo{background:none;border:0;border-radius:0;padding:0}.men{border-radius:22px 4px 22px 22px;padding:16px 20px 6px;background:#def3e5}.hilo>.men{background:#1f7a4d;color:#fff;border-radius:4px 22px 22px 22px;margin-right:9%}.mcab{align-items:center}.men .mcab span:not(.av),.men .mini2,.men .mya,.men .quitado{color:#3f5a4a}.hilo>.men .mcab span:not(.av),.hilo>.men .mini2,.hilo>.men .mya,.hilo>.men .quitado{color:#e3f6ea}.hilo>.men .mini2.resp{color:#fff;font-weight:700}.hilo>.men :focus-visible{outline-color:#fff}.men .quitado{margin:0 0 10px}
-.resps{border:0;margin:12px 0 0 9%;padding:0;gap:12px}.hilo>.escr{background:#fff;border:1.5px solid #b4dec5;border-radius:18px;margin:12px 0 0 9%;padding:16px 20px}.men .mcab .av{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;font-weight:700;font-size:17px;background:#ffd45c;color:#123d27}.resps .men .mcab .av{background:#fff;color:#1a6640}
+.resps{border:0;margin:12px 0 0 9%;padding:0;gap:12px}.hilo>.escr{background:#fff;border:1.5px solid #b4dec5;border-radius:18px;margin:12px 0 0 9%;padding:16px 20px}.men .mcab .av{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;font-weight:700;font-size:17px;background:#ffd45c;color:#123d27}.resps .men .mcab .av{background:#fff;color:#1a6640}.mtema{margin:8px 0 0;width:fit-content;max-width:100%;background:#fff;color:#1a6640;border-radius:12px;padding:2px 11px;font-size:15px;font-weight:600}.mcab .nue{background:#ffd45c;color:#123d27!important;border-radius:10px;padding:0 9px;font-weight:600}.ftema{max-width:420px;margin:12px 0 0}.ftema[hidden]{display:none}
+#t-foro .nm{display:inline-block;min-width:24px;margin-left:8px;padding:0 7px;border-radius:12px;background:#1f7a4d;color:#fff;font-size:15px;line-height:24px;text-align:center}.avf{position:absolute;left:12px;bottom:12px;min-height:44px;padding:0 17px;border-radius:22px;background:#1f7a4d;color:#fff;border:2px solid #fff;font-weight:600;font-size:16px}@media(max-width:699.9px){#hero .esc{position:relative}}
 .enl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end}.enl small{grid-column:1/-1;color:var(--mut)}.enl .ver{min-height:50px}.cola small{overflow-wrap:anywhere}.cola{list-style:none;margin:0;padding:0;display:grid;gap:12px}.cola:empty{display:none}.cola li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.cola small{grid-column:1/-1;color:var(--mut)}.cola .mal small{color:#a3262a;font-weight:600}.cola .ok small{color:#1d6b43;font-weight:600}.cola .qui{min-height:48px;padding:0 12px;text-decoration:underline;text-underline-offset:3px}.msj progress{width:100%;height:10px;margin-top:12px;accent-color:var(--btn)}
 .miel{position:absolute;left:-9999px;width:1px;height:1px}
 .nada{color:var(--mut);font-size:16px;align-self:center}
@@ -569,8 +570,8 @@ function pintaFicha(){
   if(c?.nombre){const b=c.correo&&el('button',{textContent:'Copiar correo'});if(b)b.onclick=()=>copia(b,c.correo);w.append(el('div',{className:'prof'},el('b',{textContent:c.nombre}),c.correo?enlace(c.correo):'',b||''))}
   if(datos.buzon){const b=el('button',{className:'subir',onclick:alFormulario});b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></svg>Subir apuntes';w.append(el('div',{className:'falta'},b,par('¿Ves que falta algo o tienes apuntes que pueden ayudar? Súbelos.')))}
   if(ds.length)w.append(todoZip(a));
-  const tabs=el('div',{className:'w',role:'tablist'},...pest.map(([k,t])=>{const b=el('button',{textContent:t,role:'tab',id:'t-'+k,onclick:()=>{suelta();pestana=k;for(const o of tabs.children)o.setAttribute('aria-selected',o===b);panel()}});b.setAttribute('aria-selected',k===pestana);return b}));
-  guardaLector();const esc=el('div',{className:'esc'});if(Object.hasOwn(ESCENAS,a.id))esc.innerHTML=escena(a.id);else dibujo(esc,a.id);$('ficha').replaceChildren(el('div',{id:'hero'},w,esc),el('div',{id:'tabs'},tabs),el('div',{className:'w',id:'panel',role:'tabpanel'}));panel()}
+  const tabs=el('div',{className:'w',role:'tablist'},...pest.map(([k,t])=>{const b=el('button',{textContent:t,role:'tab',id:'t-'+k,onclick:()=>{suelta();pestana=k;for(const o of tabs.children)o.setAttribute('aria-selected',o===b);panel();pintaAviso(a)}});b.setAttribute('aria-selected',k===pestana);return b}));
+  guardaLector();const esc=el('div',{className:'esc'});if(Object.hasOwn(ESCENAS,a.id))esc.innerHTML=escena(a.id);else dibujo(esc,a.id);$('ficha').replaceChildren(el('div',{id:'hero'},w,esc),el('div',{id:'tabs'},tabs),el('div',{className:'w',id:'panel',role:'tabpanel'}));panel();miraForo(a)}
 function panel(){
   const a=activa,x=info.get(a.id)||{},todos=docsDe(a),ds=todos.filter(d=>!d.aportacion),pr=ds.filter(d=>norm(d.tipo)==='practica'),te=ds.filter(d=>norm(d.tipo)!=='practica'),ap=todos.filter(d=>d.aportacion);
   guardaLector();const p=$('panel');p.setAttribute('aria-labelledby','t-'+pestana);
@@ -739,19 +740,37 @@ const foroYo=()=>{let q=lee('foroQuien');if(!q){q=[...crypto.getRandomValues(new
 const cuando=f=>{const d=new Date(f),m=(Date.now()-d)/6e4;if(isNaN(d))return '';if(m<1.5)return 'ahora mismo';if(m<60)return 'hace '+Math.round(m)+' min';if(m<1440)return 'hace '+Math.round(m/60)+' h';if(m<2880)return 'ayer';return d.toLocaleDateString('es-ES',{day:'numeric',month:'short',...(d.getFullYear()!==new Date().getFullYear()&&{year:'numeric'})})};
 const foros=new Map();let relojForo=0;
 const porque=x=>x.message&&!/fetch|load|JSON|abort/i.test(x.message)?x.message:'Comprueba tu conexión y prueba otra vez.';
+const pideForo=async a=>{const r=await fetch(datos.buzon+'?foro='+encodeURIComponent(a.id),{cache:'no-store',signal:AbortSignal.timeout?.(25000)}),j=await r.json();if(!j.ok||!Array.isArray(j.mensajes))throw Error(j.error||'');return j.mensajes};
+// El tema va en la primera línea del mensaje, entre corchetes: así la hoja y el script no cambian.
+const temaDe=(a,x)=>{const m=/^\[([^\]\n]+)\]\n/.exec(x.texto||'');return m&&!x.hilo&&(info.get(a.id)?.temas||[]).some(t=>t.nombre===m[1])?m[1]:''};
+// Mensajes nuevos: los de otros, posteriores a la última vez que se abrió ese foro en este navegador.
+const foroVisto=leeJ('foroVisto'),foroMirado=new Map();
+const veForo=(a,l)=>{const f=l.reduce((m,x)=>x.fecha>m?x.fecha:m,foroVisto[a.id]||'0');if(f!==foroVisto[a.id]){foroVisto[a.id]=f;guarda('foroVisto',JSON.stringify(foroVisto))}pintaAviso(a)};
+function pintaAviso(a){
+  const t=$('t-foro'),esc=document.querySelector('#hero .esc');if(!t||activa!==a)return;
+  const n=pestana==='foro'?0:(foros.get(a.id)||[]).filter(x=>!x.quitado&&!mios.has(x.id)&&!datos.foroOcultos.has(x.id)&&x.fecha>(foroVisto[a.id]||'')).length;
+  t.querySelector('.nm')?.remove();esc?.querySelector('.avf')?.remove();if(!n)return;
+  const s=n===1?'1 mensaje nuevo':n+' mensajes nuevos',b=el('span',{className:'nm',textContent:n>99?'99+':n});b.setAttribute('aria-label',s);t.append(b);
+  esc?.append(el('button',{type:'button',className:'avf',textContent:s+' en el foro',onclick:()=>{$('t-foro').click();$('t-foro').scrollIntoView({block:'nearest',inline:'center'});$('panel').scrollIntoView({block:'start'});scrollBy(0,-70)}}))}
+async function miraForo(a){
+  if(!datos.foro)return;pintaAviso(a);if(pestana==='foro'||Date.now()-(foroMirado.get(a.id)||0)<12e4)return;
+  foroMirado.set(a.id,Date.now());
+  try{const l=await pideForo(a);if(activa===a&&pestana==='foro')return;foros.set(a.id,l);pintaAviso(a)}catch(x){foroMirado.delete(a.id);console.warn(x)}}
 function vForo(a){
+  const temas=(info.get(a.id)?.temas||[]).map(t=>t.nombre),antes=foroVisto[a.id];let ver='';
+  const opcTemas=(v,l)=>[el('option',{value:'',textContent:v}),...l.map(t=>el('option',{value:t,textContent:t}))];
+  const filtro=el('select',{onchange:()=>{ver=filtro.value;caben=20;pinta()}}),cajaF=rotulo('Ver las dudas de',filtro);cajaF.classList.add('ftema');cajaF.hidden=true;
   const lista=el('div',{className:'hilos'}),est=el('p',{className:'fest'});est.setAttribute('role','status');let caben=20,abierto=null;
-  const pide1=async()=>{const r=await fetch(datos.buzon+'?foro='+encodeURIComponent(a.id),{cache:'no-store',signal:AbortSignal.timeout?.(25000)}),j=await r.json();if(!j.ok||!Array.isArray(j.mensajes))throw Error(j.error||'');return j.mensajes};
   // Escribir: sirve para un mensaje nuevo y para responder.
   const escribe=(hilo,boton,alAcabar)=>{
-    const t=el('textarea',{maxLength:MAXFORO,rows:hilo?3:4}),n=el('input',{maxLength:40,autocomplete:'off',placeholder:'Si lo dejas vacío, sale «Anónimo»',value:lee('foroNombre')||''}),m=el('p',{className:'msj'}),b=el('button',{className:'pri',textContent:boton}),miel=el('input',{name:'web',tabIndex:-1,autocomplete:'off',className:'miel'});
+    const t=el('textarea',{maxLength:hilo||!temas.length?MAXFORO:MAXFORO-90,rows:hilo?3:4}),te=!hilo&&temas.length?el('select',{},...opcTemas('Ninguno en concreto',temas)):null,n=el('input',{maxLength:40,autocomplete:'off',placeholder:'Si lo dejas vacío, sale «Anónimo»',value:lee('foroNombre')||''}),m=el('p',{className:'msj'}),b=el('button',{className:'pri',textContent:boton}),miel=el('input',{name:'web',tabIndex:-1,autocomplete:'off',className:'miel'});
     m.setAttribute('role','status');miel.setAttribute('aria-hidden','true');t.oninput=()=>{m.textContent=''};
-    const f=el('form',{className:'escr',noValidate:true},rotulo(hilo?'Tu respuesta':'Tu duda o comentario',t),rotulo('Nombre (opcional)',n),miel,el('div',{className:'dos'},b,hilo?el('button',{type:'button',className:'ver',textContent:'Cancelar',onclick:()=>alAcabar()}):''),m);
-    f.onsubmit=async e=>{e.preventDefault();const texto=t.value.trim(),nombre=n.value.replace(/\s+/g,' ').trim();if(texto.length<2){m.textContent='Escribe un mensaje.';t.focus();return}
+    const f=el('form',{className:'escr',noValidate:true},rotulo(hilo?'Tu respuesta':'Tu duda o comentario',t),te?rotulo('Tema (opcional)',te):'',rotulo('Nombre (opcional)',n),miel,el('div',{className:'dos'},b,hilo?el('button',{type:'button',className:'ver',textContent:'Cancelar',onclick:()=>alAcabar()}):''),m);
+    f.onsubmit=async e=>{e.preventDefault();const suyo=t.value.trim(),texto=(te?.value?'['+te.value+']\n':'')+suyo,nombre=n.value.replace(/\s+/g,' ').trim();if(suyo.length<2){m.textContent='Escribe un mensaje.';t.focus();return}
       b.disabled=true;m.textContent='Publicando…';
       try{const j=await envia({tipo:'foro',asignatura:a.id,hilo:hilo||'',nombre,texto,quien:foroYo(),web:miel.value});guarda('foroNombre',nombre);
         if(j.id){apuntaId('foroMios',mios,j.id);foros.set(a.id,[...(foros.get(a.id)||[]),{id:j.id,fecha:new Date().toISOString(),hilo:hilo||'',nombre,texto}])}
-        t.value='';m.textContent=hilo?'':'Publicado.';alAcabar?.();pinta()}
+        t.value='';if(!hilo)ver='';m.textContent=hilo?'':'Publicado.';alAcabar?.();pinta()}
       catch(x){console.warn(x);m.textContent='No se ha publicado. '+porque(x)}finally{b.disabled=false}};
     return f};
   // Avisar y borrar piden confirmación con una segunda pulsación, sin ventanas.
@@ -759,8 +778,8 @@ function vForo(a){
     b.disabled=true;b.textContent='Enviando…';try{await f(b)}catch(x){est.textContent='No se ha podido. '+porque(x);b.disabled=false;b.textContent=t;v=0}}});return b};
   const uno=(x,raiz)=>{
     if(x.quitado)return el('div',{className:'men'},el('p',{className:'mtx quitado',textContent:'Este mensaje se ha quitado.'}));
-    const pie=el('div',{className:'mpie'});
-    const c=el('div',{className:'men'},el('p',{className:'mcab'},el('span',{className:'av',ariaHidden:'true',textContent:x.nombre?[...x.nombre.trim()][0].toUpperCase():'?'}),el('b',{textContent:x.nombre||'Anónimo'}),el('span',{textContent:cuando(x.fecha)+(mios.has(x.id)?' · tuyo':'')})),el('p',{className:'mtx',textContent:x.texto}),pie);
+    const pie=el('div',{className:'mpie'}),tem=temaDe(a,x);
+    const c=el('div',{className:'men'},el('p',{className:'mcab'},el('span',{className:'av',ariaHidden:'true',textContent:x.nombre?[...x.nombre.trim()][0].toUpperCase():'?'}),el('b',{textContent:x.nombre||'Anónimo'}),el('span',{textContent:cuando(x.fecha)+(mios.has(x.id)?' · tuyo':'')}),antes&&x.fecha>antes&&!mios.has(x.id)?el('span',{className:'nue',textContent:'Nuevo'}):''),tem?el('p',{className:'mtema',textContent:tem}):'',el('p',{className:'mtx',textContent:tem?x.texto.slice(tem.length+3):x.texto}),pie);
     if(raiz)pie.append(el('button',{type:'button',className:'mini2 resp',textContent:'Responder',onclick:()=>{abierto?.();const f=escribe(x.id,'Publicar respuesta',()=>{f.remove();abierto=null});abierto=()=>{f.remove();abierto=null};c.parentNode.append(f);f.querySelector('textarea').focus()}}));
     if(mios.has(x.id))pie.append(doble('Borrar','¿Borrar? Pulsa otra vez',async()=>{await envia({tipo:'foro',accion:'borrar',asignatura:a.id,id:x.id,quien:foroYo()});const l=foros.get(a.id)||[];foros.set(a.id,l.some(y=>y.hilo===x.id)?l.map(y=>y.id===x.id?{...y,quitado:true}:y):l.filter(y=>y.id!==x.id));pinta()}));
     else if(avisados.has(x.id))pie.append(el('span',{className:'mya',textContent:'Avisado'}));
@@ -768,18 +787,23 @@ function vForo(a){
     return c};
   const pinta=()=>{
     const l=(foros.get(a.id)||[]).filter(x=>!datos.foroOcultos.has(x.id)),de=new Map();for(const x of l)if(x.hilo){if(!de.has(x.hilo))de.set(x.hilo,[]);de.get(x.hilo).push(x)}
-    const ult=x=>[x,...(de.get(x.id)||[])].reduce((m,y)=>y.fecha>m?y.fecha:m,''),raices=l.filter(x=>!x.hilo&&(!x.quitado||de.has(x.id))).sort((p,q)=>ult(q).localeCompare(ult(p)));
+    const ult=x=>[x,...(de.get(x.id)||[])].reduce((m,y)=>y.fecha>m?y.fecha:m,''),todas=l.filter(x=>!x.hilo&&(!x.quitado||de.has(x.id))).sort((p,q)=>ult(q).localeCompare(ult(p)));
+    // El filtro solo ofrece los temas que ya tienen dudas.
+    const cu=new Map();for(const x of todas){const t=temaDe(a,x);if(t)cu.set(t,(cu.get(t)||0)+1)}if(!cu.has(ver))ver='';
+    const op=[['','Todos los temas ('+todas.length+')'],...temas.filter(t=>cu.has(t)).map(t=>[t,t+' ('+cu.get(t)+')'])],firma=JSON.stringify(op);
+    if(filtro.dataset.f!==firma){filtro.dataset.f=firma;filtro.replaceChildren(...op.map(([v,t])=>el('option',{value:v,textContent:t})))}filtro.value=ver;cajaF.hidden=!cu.size;
+    const raices=ver?todas.filter(x=>temaDe(a,x)===ver):todas;
     est.textContent=raices.length?'':'Todavía no hay mensajes. El primero puede ser el tuyo.';
     lista.replaceChildren(...raices.slice(0,caben).map(x=>{const rs=(de.get(x.id)||[]).sort((p,q)=>p.fecha.localeCompare(q.fecha));return el('article',{className:'hilo'},uno(x,true),...(rs.length?[el('div',{className:'resps'},...rs.map(y=>uno(y,false)))]:[]))}),...(raices.length>caben?[el('button',{type:'button',className:'ver',textContent:'Ver más mensajes',onclick:()=>{caben+=20;pinta()}})]:[]))};
   const carga=async primera=>{
     if(primera){if(foros.has(a.id))pinta();else est.textContent='Cargando mensajes…'}
-    try{const l=await pide1(),ids=new Set(l.map(x=>x.id)),tardan=(foros.get(a.id)||[]).filter(x=>!ids.has(x.id)&&mios.has(x.id)&&Date.now()-new Date(x.fecha)<9e4);foros.set(a.id,[...l,...tardan]);
+    try{const l=await pideForo(a),ids=new Set(l.map(x=>x.id)),tardan=(foros.get(a.id)||[]).filter(x=>!ids.has(x.id)&&mios.has(x.id)&&Date.now()-new Date(x.fecha)<9e4);foros.set(a.id,[...l,...tardan]);foroMirado.set(a.id,Date.now());if(lista.isConnected)veForo(a,l);
       // No se repinta mientras se está respondiendo, para no borrar lo escrito.
       if(lista.isConnected&&!abierto&&!lista.contains(document.activeElement))pinta()}
     catch(x){console.warn(x);if(primera&&!foros.has(a.id)&&lista.isConnected){est.replaceChildren('No se han podido cargar los mensajes. ',el('button',{type:'button',className:'mini2',textContent:'Repetir',onclick:()=>carga(true)}))}}};
   clearInterval(relojForo);relojForo=setInterval(()=>{if(!lista.isConnected){clearInterval(relojForo);return}if(!document.hidden)carga(false)},45000);
   setTimeout(()=>carga(true));
-  return [el('section',{className:'env foro'},el('h3',{textContent:'Pregunta o comenta'}),par('Se publica al momento y lo puede leer cualquiera. No pongas correos, teléfonos ni nombres completos.'),escribe('','Publicar')),titulo('Mensajes'),est,lista]}
+  return [el('section',{className:'env foro'},el('h3',{textContent:'Pregunta o comenta'}),par('Se publica al momento y lo puede leer cualquiera. No pongas correos, teléfonos ni nombres completos.'),escribe('','Publicar')),titulo('Mensajes'),cajaF,est,lista]}
 // Exámenes: simulacro con cronómetro y lista por tema. sim = {doc, fin, resto, min}; resto solo si está en pausa.
 let sim=lee('simulacro')?leeJ('simulacro'):null,saco=null,tac=null,seguro=0;
 const simHechos=leeJ('simulacros'),SINTIEMPO=120;
