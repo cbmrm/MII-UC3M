@@ -241,7 +241,12 @@ dd b{font-size:18px}
 .sem{display:flex;gap:6px}.sem button{width:44px;max-width:44px;flex:1;padding:0;border:1px solid var(--mut);border-radius:50%;font-weight:600}.sem [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}.pf .tres{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.pf .msj{font-weight:500}.pf .dos{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .ords{display:grid;gap:12px;margin-top:14px}.ords details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:4px 18px}.ords summary{min-height:48px;display:flex;align-items:center;font-weight:600;font-size:18px;cursor:pointer}.ords summary::after{content:"";margin-left:auto;width:9px;height:9px;flex:none;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg)}.ords [open]>summary::after{transform:rotate(-135deg)}.ords summary::-webkit-details-marker{display:none}.ords ol{list-style:none;margin:0;padding:0 0 10px}.ords li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 8px;align-items:center;border-top:1px solid var(--line);padding:8px 0;line-height:1.25}.ords li small{display:block;color:var(--mut);font-size:15px;margin-top:2px}.ords li>span:last-child{display:flex}.ords li button{width:44px;font-size:20px;padding:0}.ords li button:disabled{opacity:.25}
 #hoy{margin-top:18px}.irc{display:flex;width:100%;align-items:center;gap:16px;text-align:start;border:1.5px solid var(--btn);border-radius:16px;background:var(--card);padding:14px 18px;line-height:1.3}.irc svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.irc b{display:block;font-size:19px}.irc span span{display:block;color:var(--mut);font-size:16px}
-@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.cel{min-height:96px;align-items:stretch;text-align:start;padding:7px 8px}.cel .n{align-self:flex-start}.cel .pts{display:none}.cel .tx{display:grid;gap:2px;font-size:13.5px;font-weight:500;line-height:1.2}.cel .tx i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cel .tx .ju{white-space:normal;overflow-wrap:anywhere}.cel.exa .ju:first-child{font-weight:700;font-size:15px}.cel .tx .ent{background:#ffe9b3;color:#4a3500;border-radius:5px;padding:1px 5px}}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.cel{min-height:96px;align-items:stretch;text-align:start;padding:7px 8px}.cel .n{align-self:flex-start}.cel .pts{display:none}.cel .tx{display:grid;gap:2px;font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:14px;font-weight:500;line-height:1.2}.cel .tx i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cel .tx .ju{white-space:normal}.cel.exa .ju:first-child{font-weight:700}.cel.exa{padding-inline:6px}.cel .tx .ent{background:#ffe9b3;color:#4a3500;border-radius:5px;padding:1px 5px}}
+#crono{position:fixed;z-index:6;left:max(10px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;background:#2b3a55;color:#fff;border-radius:16px;padding:5px 6px 5px 14px;box-shadow:0 0 0 1px #ffffff38,0 10px 28px -8px #000a}#crono b{font:700 22px/1 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}#crono button{padding:0 10px;font-weight:600;font-size:16px}#cpar{background:#ffffff2b}#crono :focus-visible{outline-color:#fff}.conReloj #crono{display:none}.conCrono footer{padding-bottom:90px}
+#cal .emp.pf{margin-top:26px}.tms{list-style:none;margin:0;padding:0;display:grid;gap:14px}.tms li{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:3px}.tms b{font-weight:600;font-size:18px}.tms small{color:var(--mut);font-size:15px}.cmp{display:grid;grid-template-columns:100px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:15px}.cmp u{height:8px;border-radius:4px;background:linear-gradient(to right,var(--btn) var(--p),var(--tira) var(--p))}.cmp+.cmp u{background:linear-gradient(to right,#7e9bc6 var(--p),var(--tira) var(--p))}.cmp span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#pdia{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px;display:grid;gap:12px}#pdia h3{font-size:22px}#pdia b{display:block;font-weight:600;font-size:18px;line-height:1.25}#pdia small{display:block;color:var(--mut);font-size:15px;margin-top:3px}#pdia .msj:empty{display:none}#pdia .ver,#cal .ver{border:1px solid var(--mut);border-radius:12px;padding:0 18px;font-weight:600;min-height:50px}#cal .dos{align-items:end}
+.sal{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sal span{font-weight:600;font-size:16px;margin-right:4px}.sal button{border:1px solid var(--mut);border-radius:22px;padding:0 16px;font-weight:600;font-size:16px}.sal [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+.util{grid-column:2;display:flex;align-items:center;justify-content:center;gap:4px;min-width:44px;padding:0 6px;font-weight:600;font-size:15px;color:var(--mut)}.util svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}.util span:empty{display:none}.util[aria-pressed=true]{color:var(--blue)}.util[aria-pressed=true] svg{fill:var(--tira)}.fila:has(>.util:not([hidden]))>.doc{grid-row:1/3}
 
 /* Visor de PDF, al estilo del de Chrome: barra oscura, páginas en pequeño a la izquierda y fondo gris. */
 #lector{position:fixed;inset:0;background:#323639;color:#f1f3f4;display:flex;flex-direction:column;z-index:5}
@@ -314,13 +319,14 @@ footer.w{padding-block:28px max(36px,env(safe-area-inset-bottom));margin-top:48p
 <p class="ej" id="ej">Busca problemas por tipo: <button>torre húmeda</button> <button>pórtico traslacional</button> <button>McCabe-Thiele</button> <button>turbina Francis</button></p>
 <div id="dias"></div>
 <div id="hoy"></div>
+<section id="pdia" hidden></section>
 <details id="exam" class="mas" hidden></details>
 <section id="sube" class="sube" hidden></section>
 <div id="lista" aria-live="polite"><p class="vac">Cargando…</p></div></div>
 </div>
 <div id="ficha" hidden></div>
 <div id="cal" hidden></div>
-<footer class="w">Página hecha por un alumno para compartir apuntes. No es una web oficial de la UC3M. Las notas que escribes en la calculadora, los temas que marcas, tu plan de estudio y las fechas que pones se guardan solo en tu navegador: nadie más los ve, y no pasan de un dispositivo a otro. Para tenerla como una app en el iPhone, ábrela en Safari y elige Compartir y Añadir a pantalla de inicio.</footer>
+<footer class="w">Página hecha por un alumno para compartir apuntes. No es una web oficial de la UC3M. Las notas que escribes en la calculadora, los temas que marcas, tu plan y tu tiempo de estudio, cómo te salen los problemas y las fechas que pones se guardan solo en tu navegador: nadie más los ve, y no pasan de un dispositivo a otro. Para tenerla como una app en el iPhone, ábrela en Safari y elige Compartir y Añadir a pantalla de inicio.</footer>
 </main>
 <div id="lector" hidden>
 <div id="barra" role="toolbar" aria-label="Visor de documentos">
@@ -342,6 +348,7 @@ footer.w{padding-block:28px max(36px,env(safe-area-inset-bottom));margin-top:48p
 <p id="sinred" role="status" hidden>Se ha cortado la conexión. Se seguirá cargando solo cuando vuelva.</p>
 <form id="halla" role="search" hidden><input id="que" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Buscar" aria-label="Buscar en el documento"><span id="cuantos" role="status"></span><button type="button" id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" id="sig" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" id="noHalla" aria-label="Cerrar la búsqueda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p id="mano" hidden>Lo escrito a mano no se puede buscar.</p></form></div>
 </div>
+<div id="crono" role="group" aria-label="Tiempo de estudio" hidden><b id="ctie"></b><button id="cnom"></button><button id="cpar">Parar</button></div>
 <div id="reloj" role="group" aria-label="Simulacro" hidden><b id="rhora"></b><button id="rtit"></button><button id="rpausa"></button><button id="rfin"></button></div>
 <script>
 {
@@ -448,7 +455,7 @@ function fila(d,conAsig){
     el('span',{},el('b',{textContent:d.titulo}),el('small',{textContent:[conAsig&&a?.nombre,d.aportacion&&(d.autor?'De '+d.autor:'De un compañero'),NOMBRE[t]||d.tipo,d.paginas&&d.paginas+(d.paginas===1?' página':' páginas'),fecha(d.fecha)].filter(Boolean).join(' · ')}),d.nota&&!d.convocatoria?el('small',{textContent:d.nota}):''),el('em',{textContent:'Ver'}));
   if(a)b.style.setProperty('--c',AZUL);b.dataset.doc=idDoc(d);b.addEventListener('click',()=>{clic=b});
   const g=el('a',{className:'baja',href:d.archivo,download:nombreFich(d),title:'Descargar'});g.innerHTML=FLECHA;g.setAttribute('aria-label','Descargar '+d.titulo);
-  return el('div',{className:'fila'},b,g)}
+  return el('div',{className:'fila'},b,g,conAsig||d.resuelve||!datos.foro?'':botonVoto(d))}
 const CUATRI=['','Primer cuatrimestre','Segundo cuatrimestre'];
 // Fechas: periodos oficiales y, para cada asignatura, la que ponga cada uno.
 function pintaExamenes(){
@@ -499,7 +506,7 @@ function pintaInicio(){
   const pal=norm($('q').value).split(/\s+/).filter(Boolean),out=[];$('inicio').classList.toggle('busca',!!pal.length);
   for(const b of $('anios').children)b.setAttribute('aria-pressed',!pal.length&&+b.dataset.n===anio);
   if(document.activeElement?.type!=='date')pintaExamenes();
-  pintaHoy();
+  pintaHoy();pintaProb();
   if(pal.length){
     const va=s=>pal.every(p=>norm(s).includes(p)),nom=new Map(datos.asignaturas.map(a=>[a.id,a.nombre]));
     const ds=datos.documentos.filter(d=>!d.resuelve&&va([d.titulo,d.tema,NOMBRE[norm(d.tipo)],nom.get(d.asignatura)].join(' '))),as=datos.asignaturas.filter(a=>va(a.nombre));
@@ -762,7 +769,7 @@ const foroYo=()=>{let q=lee('foroQuien');if(!q){q=[...crypto.getRandomValues(new
 const cuando=f=>{const d=new Date(f),m=(Date.now()-d)/6e4;if(isNaN(d))return '';if(m<1.5)return 'ahora mismo';if(m<60)return 'hace '+Math.round(m)+' min';if(m<1440)return 'hace '+Math.round(m/60)+' h';if(m<2880)return 'ayer';return d.toLocaleDateString('es-ES',{day:'numeric',month:'short',...(d.getFullYear()!==new Date().getFullYear()&&{year:'numeric'})})};
 const foros=new Map();let relojForo=0;
 const porque=x=>x.message&&!/fetch|load|JSON|abort/i.test(x.message)?x.message:'Comprueba tu conexión y prueba otra vez.';
-const pideForo=async a=>{const r=await fetch(datos.buzon+'?foro='+encodeURIComponent(a.id),{cache:'no-store',signal:AbortSignal.timeout?.(25000)}),j=await r.json();if(!j.ok||!Array.isArray(j.mensajes))throw Error(j.error||'');return j.mensajes};
+const pideForo=async a=>{const r=await fetch(datos.buzon+'?foro='+encodeURIComponent(a.id),{cache:'no-store',signal:AbortSignal.timeout?.(25000)}),j=await r.json();if(!j.ok||!Array.isArray(j.mensajes))throw Error(j.error||'');if(j.votos){votos.set(a.id,j.votos);pintaVotos()}return j.mensajes};
 // El tema va en la primera línea del mensaje, entre corchetes: así la hoja y el script no cambian.
 const temaDe=(a,x)=>{const m=/^\[([^\]\n]+)\]\n/.exec(x.texto||'');return m&&!x.hilo&&(info.get(a.id)?.temas||[]).some(t=>t.nombre===m[1])?m[1]:''};
 // Mensajes nuevos: los de otros, posteriores a la última vez que se abrió ese foro en este navegador.
@@ -914,6 +921,7 @@ function pintaCal(foco){
   const out=[...cab,caja,el('div',{className:'cols'},izq,pintaDia(m.get(diaSel)||[]))];
   const as=conExamen().filter(a=>info.get(a.id)?.temas?.length);
   if(as.length){out.push(titulo('Orden de los temas'),par('Van de más difícil a más fácil. La dificultad es una estimación nuestra a partir del contenido de cada tema: no es un dato oficial ni del profesorado. Cambia el orden con las flechas o quita del plan los temas que no quieras.'),el('div',{className:'ords'},...as.map(ordena)))}
+  out.push(pintaTiempo(),pintaIcs());
   out.push(titulo('Entregas'),par(agenda.entregas?.length?'Las fechas de entrega salen en el calendario. Comprueba cada una en Aula Global, porque pueden cambiar.':'Todavía no hay fechas de entrega. Las del segundo cuatrimestre se irán añadiendo aquí.'));
   const w=el('div',{className:'w'},...out);for(const d of w.querySelectorAll('details'))if(abiertos.has(d.dataset.k))d.open=true;
   $('cal').replaceChildren(w);scrollTo(0,y);if(foco)w.querySelector('[data-k="'+CSS.escape(foco)+'"]')?.focus({preventScroll:true})}
@@ -927,7 +935,7 @@ function pintaDia(l){
     else{const fin=x.tipo==='hecho',k=claveT(x.a.id,x.t),i=el('input',{type:'checkbox',checked:fin,onchange:()=>{marcaT(x.a,x.t,i.checked,diaSel);pintaCal('ok'+k)}});i.dataset.k='ok'+k;const nv=nivel(x.a,x.t);
       const g=el('div',{className:'cosa'+(fin?' fin':'')},el('label',{className:'ok'},i,el('span',{},el('b',{textContent:x.t}),el('small',{style:'display:block',textContent:x.a.nombre+(nv?'. Dificultad estimada: '+NIVEL[nv].toLowerCase():'')}))));
       if(!fin){const f=el('input',{type:'date',value:diaSel,min:hoy,max:masDias(fechaDe(x.a),-1)});f.onchange=()=>{if(!f.value||f.value===diaSel||f.value<hoy||f.value>=fechaDe(x.a))return;(plan.fijos??={})[k]=f.value;guardaPlan();diaSel=f.value;mesVe=mesDe(diaSel);pintaCal('ok'+k)};
-        g.append(el('div',{className:'acc'},el('label',{},'Pasar al',f),x.fijo?el('button',{textContent:'Dejar que lo coloque el plan',onclick:()=>{delete plan.fijos[k];guardaPlan();pintaCal()}}):'',el('button',{textContent:'Apuntes',onclick:ir(x.a.id)})))}
+        g.append(el('div',{className:'acc'},el('label',{},'Pasar al',f),x.fijo?el('button',{textContent:'Dejar que lo coloque el plan',onclick:()=>{delete plan.fijos[k];guardaPlan();pintaCal()}}):'',el('button',{textContent:'Apuntes',onclick:ir(x.a.id)}),crono?.a===x.a.id?'':el('button',{textContent:'Cronómetro',onclick:()=>empiezaC(x.a.id)})))}
       c.append(g)}}
   return c}
 function ordena(a){
@@ -953,6 +961,85 @@ function formPlan(){
   f.append(el('div',{className:'dos'},el('button',{className:'pri',textContent:v?'Guardar cambios':'Crear mi plan'}),v?borra:''));
   f.onsubmit=e=>{e.preventDefault();mira();if(!c.as.length||!c.dias.length)return;if(plan?.orden!==c.orden)delete c.mio;plan={...c};guardaPlan();diaSel=hoyF();mesVe=mesDe(diaSel);const d=document.querySelector('#cal details[data-k=plan]');if(d)d.open=false;pintaCal();document.querySelector('.cols').scrollIntoView({block:'start'})};
   mira();return f}
+// ---------- Pasar al calendario del móvil ----------
+// Archivo .ics: exámenes y entregas con su hora de Madrid y, si se quiere, el plan de cada día con un aviso.
+function aIcs(conPlan){
+  const esc=t=>String(t).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),utc=(f,h)=>{const g=new Date(f+'T'+h+':00Z'),m=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',hourCycle:'h23'}).format(g)-g.getUTCHours();return new Date(g-((m+24)%24)*36e5).toISOString().replace(/[-:]|\.\d+/g,'')};
+  const dobla=l=>{const e=new TextEncoder();let o='',n=0;for(const c of l){const k=e.encode(c).length;if(n+k>73){o+='\r\n ';n=1}o+=c;n+=k}return o},sello=new Date().toISOString().replace(/[-:]|\.\d+/g,''),pl=f=>f.replace(/-/g,''),out=[];
+  const ev=(id,f,h1,h2,tit,des,avisos)=>out.push('BEGIN:VEVENT','UID:'+id.normalize('NFD').replace(/[^\w-]+/g,'-')+'@mii-uc3m','DTSTAMP:'+sello,...(h1?['DTSTART:'+utc(f,h1),'DTEND:'+utc(f,h2)]:['DTSTART;VALUE=DATE:'+pl(f),'DTEND;VALUE=DATE:'+pl(masDias(f,1)),'TRANSP:TRANSPARENT']),'SUMMARY:'+esc(tit),...(des?['DESCRIPTION:'+esc(des)]:[]),...avisos.flatMap(a=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(tit),'TRIGGER:'+a,'END:VALARM']),'END:VEVENT');
+  const hoy=hoyF();
+  for(const a of datos.asignaturas){const f=fechaDe(a);if(!f||f<hoy)continue;const h=f===a.examen&&/^(\d\d:\d\d) a (\d\d:\d\d)$/.exec(a.examenHora||'');ev('examen-'+a.id,f,h&&h[1],h&&h[2],'Examen de '+a.nombre,h?'Aulas del grupo 4: '+(a.examenAulas||'')+'. Comprueba las tuyas en Aula Global.':'Mira la hora en Aula Global.',h?['-P1D','-PT2H']:['-PT15H'])}
+  for(const e of agenda.entregas||[]){const a=asigDe(e.asignatura);if(!a||!(e.fecha>=hoy))continue;const h=/^\d\d:\d\d$/.test(e.hora||'')?e.hora:'';ev('entrega-'+a.id+'-'+e.titulo,e.fecha,h,h,'Entrega: '+e.titulo,a.nombre+(e.nota?'. '+e.nota:''),h?['-P1D','-PT3H']:['-PT15H'])}
+  if(conPlan&&haPlan())for(const[d,l]of reparte(plan).por)ev('plan-'+d,d,'','','Estudiar: '+[...new Set(l.map(x=>corto(x.a)))].join(', '),l.map(x=>corto(x.a)+': '+(x.rep?'repaso':x.t)).join('\n'),['PT9H']);
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Apuntes MII//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Máster MII',...out,'END:VCALENDAR'].map(dobla).join('\r\n')+'\r\n'}
+let icsPlan=true;
+function pintaIcs(){
+  const hp=haPlan(),c=el('input',{type:'checkbox',checked:icsPlan,onchange:()=>{icsPlan=c.checked}}),m=el('p',{className:'msj'});m.setAttribute('role','status');
+  return el('section',{className:'emp pf'},el('h3',{textContent:'Pasarlo al calendario del móvil'}),par('Se descarga un archivo con tus exámenes y entregas. Ábrelo y elige añadirlo a tu calendario.'),hp?el('div',{className:'chs'},el('label',{},c,'Incluir también mi plan de cada día')):'',
+    el('button',{className:'pri',textContent:'Descargar para mi calendario',onclick:()=>{const u=URL.createObjectURL(new Blob([aIcs(c.checked)],{type:'text/calendar;charset=utf-8'})),a=el('a',{href:u,download:'master-mii.ics'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);m.textContent='Descargado. En el iPhone suele quedar en Archivos, en la carpeta Descargas.'}}),m,
+    par('Es una foto de hoy: si luego cambias el plan, vuelve a descargarlo y borra antes el anterior. Los avisos dependen de la aplicación de calendario que uses.'))}
+// ---------- Tiempo de estudio ----------
+// crono: asignatura y momento en que se puso en marcha. tiempos: minutos por día y asignatura.
+let crono=lee('crono')?leeJ('crono'):null,ticC=0;const tiempos=leeJ('tiempos');
+const durac=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
+const apuntaT=(id,f,m)=>{const d=tiempos[f]??={};d[id]=Math.max(0,(d[id]||0)+m);if(!d[id])delete d[id];if(!Object.keys(d).length)delete tiempos[f];guarda('tiempos',JSON.stringify(tiempos))};
+const sumaT=(id,desde='')=>Object.entries(tiempos).reduce((s,[f,d])=>s+(f>=desde?d[id]||0:0),0);
+let avisoT='';
+function paraC(){if(!crono)return;const m=Math.min(720,Math.round((Date.now()-crono.ini)/6e4));if(m)apuntaT(crono.a,crono.f,m);avisoT=!m?'Ha sido menos de un minuto: no se ha apuntado.':'Apuntado: '+durac(m)+' de '+corto(asigDe(crono.a))+'.'+(m>180?' Si te lo dejaste puesto, corrígelo aquí con un número negativo.':'');crono=null;try{localStorage.removeItem('crono')}catch{}pintaCrono();if(!$('cal').hidden&&$('cal').querySelector('.cols'))pintaCal()}
+function empiezaC(id){if(crono)paraC();crono={a:id,ini:Date.now(),f:hoyF()};avisoT='';guarda('crono',JSON.stringify(crono));pintaCrono();if(!$('cal').hidden)pintaCal()}
+function pintaCrono(){
+  clearInterval(ticC);if(crono&&!asigDe(crono.a))crono=null;const c=$('crono');c.hidden=!crono;document.body.classList.toggle('conCrono',!!crono);if(!crono)return;
+  $('cnom').textContent=corto(asigDe(crono.a));const p=()=>{$('ctie').textContent=horas(Date.now()-crono.ini)};p();ticC=setInterval(p,1000)}
+$('cnom').onclick=()=>{location.hash='calendario'};$('cpar').onclick=paraC;
+function pintaTiempo(){
+  const as=[...new Map([...conExamen(),...datos.asignaturas.filter(a=>sumaT(a.id))].map(a=>[a.id,a])).values()];if(!as.length)return'';
+  const lunes=masDias(hoyF(),-diaSem(hoyF())),op=()=>el('select',{},...as.map(a=>el('option',{value:a.id,textContent:a.nombre}))),s=op(),mi=el('input',{type:'number',inputMode:'numeric',placeholder:'30',min:-600,max:600,step:1}),m=el('p',{className:'msj',textContent:avisoT});m.setAttribute('role','status');if(tiempoSel)s.value=tiempoSel;s.onchange=()=>{tiempoSel=s.value};
+  const tot=as.reduce((n,a)=>n+sumaT(a.id),0),enPlan=a=>haPlan()&&plan.as.includes(a.id)?(info.get(a.id)?.temas||[]).filter(t=>!plan.fuera?.[claveT(a.id,t.nombre)]):[],totP=as.reduce((n,a)=>n+enPlan(a).length,0),pc=(x,t)=>t?Math.round(100*x/t):0;
+  const barra=(t,v)=>{const u=el('u');u.style.setProperty('--p',v+'%');return el('div',{className:'cmp'},el('span',{textContent:t}),u,el('span',{textContent:v+' %'}))};
+  const filas=as.filter(a=>sumaT(a.id)||enPlan(a).length).map(a=>{const ts=enPlan(a),h=ts.filter(t=>hechos[a.id]?.lista.includes(t.nombre)).length;
+    return el('li',{},el('b',{textContent:a.nombre}),el('small',{textContent:durac(sumaT(a.id))+' en total, '+durac(sumaT(a.id,lunes))+' esta semana'+(ts.length?'. '+h+' de '+ts.length+' temas del plan':'')}),...(tot&&totP?[barra('De tu tiempo',pc(sumaT(a.id),tot)),barra('De tu plan',pc(ts.length,totP))]:[]))});
+  return el('section',{className:'emp pf'},el('h3',{textContent:'Tiempo de estudio'}),par(crono?'El cronómetro está en marcha con '+asigDe(crono.a).nombre+'. Sigue contando aunque cierres la página.':'Pon el cronómetro al empezar y páralo al acabar. Solo lo ves tú, en este navegador.'),
+    el('div',{className:'tres'},rotulo('Asignatura',s)),el('div',{className:'dos'},crono?el('button',{className:'pri',textContent:'Parar',onclick:paraC}):el('button',{className:'pri',textContent:'Empezar',onclick:()=>empiezaC(s.value)})),m,
+    el('details',{className:'mas'},el('summary',{textContent:'Apuntar minutos a mano'}),par('Se suman hoy a la asignatura elegida arriba. Con un número negativo se restan.'),el('div',{className:'dos'},rotulo('Minutos',mi),el('button',{className:'ver',textContent:'Apuntar',onclick:()=>{const v=Math.round(+mi.value);if(!v||Math.abs(v)>600){m.textContent='Escribe un número de minutos, hasta 600.';return}apuntaT(s.value,hoyF(),v);avisoT=(v>0?'Sumados ':'Restados ')+durac(Math.abs(v))+' en '+corto(asigDe(s.value))+'.';pintaCal()}}))),
+    filas.length?el('ul',{className:'tms'},...filas):'',tot&&totP?par('«De tu plan» es la parte de los temas que son de esa asignatura. Si dedicas mucho menos tiempo que esa parte, puede que se te esté quedando atrás.'):'')}
+let tiempoSel='';
+// ---------- Problema del día ----------
+// Sale de los problemas con enunciado sin resolver. Pesan más los temas que han salido mal y los más difíciles.
+const probNotas=leeJ('probNotas');let probDia=leeJ('probDia');
+const claveP=p=>[p.a,p.n,p.e[0],p.e[1]].join('|');
+function bolsa(){
+  const l=[],vistos=new Set(),as=new Set((haPlan()?plan.as.map(asigDe).filter(a=>a&&fechaDe(a)>=hoyF()):conExamen()).map(a=>a.id));
+  for(const p of probs||[]){const e=p.f.find(x=>x[0]==='E'),r=p.f.find(x=>x[0]==='R');if(!e||!as.has(p.a)||!docDe(e[1]))continue;vistos.add(e[1]);l.push({a:p.a,n:p.n,t:docDe(e[1]).tema||'',e:e.slice(1),r:r&&docDe(r[1])?r.slice(1):null})}
+  for(const d of datos.documentos)if(as.has(d.asignatura)&&d.solucion&&d.solucion!==d.archivo&&!d.resuelve&&!vistos.has(d.archivo)&&docDe(d.solucion))l.push({a:d.asignatura,n:d.titulo,t:d.tema||'',e:[d.archivo,1],r:[d.solucion,1]});
+  return l}
+function eligeProb(no){
+  const l=bolsa(),g=new Map();for(const p of l){const k=claveP(p);if(k===no||probNotas[k]?.r==='bien')continue;const t=p.a+'|'+p.t;if(!g.has(t))g.set(t,[]);g.get(t).push(p)}
+  if(!g.size)return null;
+  const notasT=t=>Object.values(probNotas).filter(x=>x.t===t),peso=t=>{const i=t.indexOf('|'),ns=notasT(t).slice(-5),m=ns.reduce((s,x)=>s+({mal:3,regular:1.5,bien:-.5}[x.r]||0),0);return Math.max(.3,1+.5*nivel({id:t.slice(0,i)},t.slice(i+1))+m)};
+  const ks=[...g.keys()],ps=ks.map(peso);let x=Math.random()*ps.reduce((a,b)=>a+b,0),i=0;while(i<ks.length-1&&(x-=ps[i])>0)i++;
+  const q=g.get(ks[i]);return q[Math.floor(Math.random()*q.length)]}
+async function pintaProb(){
+  const c=$('pdia');if($('q').value.trim()||!conExamen().length){c.hidden=true;return}
+  await Promise.all([cargaProbs(),traeAgenda()]);if(!probs)return;
+  let p=probDia.f===hoyF()&&bolsa().find(x=>claveP(x)===probDia.k);
+  const guardaP=x=>{p=x;probDia=x?{f:hoyF(),k:claveP(x)}:{};guarda('probDia',JSON.stringify(probDia))};
+  if(!p)guardaP(eligeProb());c.hidden=!p;if(!p)return;
+  const a=asigDe(p.a),k=claveP(p),t=p.a+'|'+p.t,no=probNotas[k]?.r,m=el('p',{className:'msj'});m.setAttribute('role','status');
+  if(no)m.textContent={mal:'Apuntado. Te saldrán más de este tema.',regular:'Apuntado. Te saldrá alguno más de este tema.',bien:'Apuntado. Este ya no te saldrá.'}[no];
+  c.replaceChildren(el('h3',{textContent:'Problema del día'}),el('p',{},el('b',{textContent:p.n}),el('small',{textContent:a.nombre+(p.t?'. '+p.t:'')})),
+    el('div',{className:'dos'},el('button',{className:'pri',textContent:'Ver el enunciado',onclick:ir(idDoc(docDe(p.e[0]))+'~'+p.e[1])}),p.r?el('button',{className:'ver',textContent:'Ver la solución',onclick:ir(idDoc(docDe(p.r[0]))+'~'+p.r[1])}):'',el('button',{className:'ver',textContent:'Otro',onclick:()=>{const x=eligeProb(k);if(x){guardaP(x);pintaProb()}}})),
+    el('div',{className:'sal'},el('span',{textContent:'¿Cómo te ha salido?'}),...['mal','regular','bien'].map(r=>{const b=el('button',{textContent:r[0].toUpperCase()+r.slice(1),onclick:()=>{delete probNotas[k];probNotas[k]={r,t,d:hoyF()};guarda('probNotas',JSON.stringify(probNotas));pintaProb().then(()=>c.querySelectorAll('.sal button')[['mal','regular','bien'].indexOf(r)]?.focus())}});b.setAttribute('aria-pressed',no===r);return b})),m)}
+// ---------- «Me ha servido» ----------
+// El total lo da el script de Google junto con el foro. Si el script no lo tiene, los botones no salen.
+const votos=new Map(),votados=leeJ('votados');
+const PULGAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.600 0 2.600 1.200 2.300 2.800L12.700 9H18a2 2 0 0 1 2 2.400l-1.300 6.900A2 2 0 0 1 16.700 20H7"/></svg>';
+function ponVoto(b){const d=docDe(b.dataset.v),v=votos.get(d.asignatura);b.hidden=!v;if(!v)return;const n=v[d.archivo]||0,mio=!!votados[d.archivo];b.querySelector('span').textContent=n||'';b.setAttribute('aria-pressed',mio);b.setAttribute('aria-label','Me ha servido: '+d.titulo+(n?'. '+(n===1?'1 persona':n+' personas'):''))}
+const pintaVotos=()=>document.querySelectorAll('.util').forEach(ponVoto);
+function botonVoto(d){
+  const b=el('button',{type:'button',className:'util',title:'Me ha servido'});b.innerHTML=PULGAR+'<span></span>';b.dataset.v=d.archivo;ponVoto(b);
+  b.onclick=async()=>{const v=votos.get(d.asignatura),si=!votados[d.archivo],pon=s=>{if(s)votados[d.archivo]=1;else delete votados[d.archivo];guarda('votados',JSON.stringify(votados));v[d.archivo]=Math.max(0,(v[d.archivo]||0)+(s?1:-1));pintaVotos()};
+    if(b.dataset.o)return;b.dataset.o=1;pon(si);try{const j=await envia({tipo:'voto',asignatura:d.asignatura,archivo:d.archivo,si,quien:foroYo()});if(j.total>=0){v[d.archivo]=j.total;pintaVotos()}}catch(x){console.warn(x);pon(!si);b.title='No se ha podido. '+porque(x)}delete b.dataset.o};
+  return b}
 // Exámenes: simulacro con cronómetro y lista por tema. sim = {doc, fin, resto, min}; resto solo si está en pausa.
 let sim=lee('simulacro')?leeJ('simulacro'):null,saco=null,tac=null,seguro=0;
 const simHechos=leeJ('simulacros'),SINTIEMPO=120;
@@ -1351,7 +1438,7 @@ let scrollFicha=0;addEventListener('scroll',()=>{if(!$('ficha').hidden&&$('lecto
     // La resolución de cada examen se abre en el visor, pero no sale en las listas hasta que se pide.
     const hay=new Set(datos.documentos.map(d=>d.archivo));
     datos.documentos.push(...datos.documentos.filter(d=>d.convocatoria&&d.solucion&&!hay.has(d.solucion)).map(d=>({asignatura:d.asignatura,titulo:d.titulo+', resuelto',tema:d.tema,tipo:'examen',fecha:d.fecha,paginas:d.paginasSolucion,archivo:d.solucion,convocatoria:d.convocatoria,resuelve:true})));
-    pintaSube();pintaInicio();ruta();pintaReloj();addEventListener('hashchange',ruta);
+    pintaSube();pintaInicio();ruta();pintaReloj();pintaCrono();traeAgenda().then(pintaCrono);addEventListener('hashchange',ruta);
     const tras=()=>setTimeout(calienta,300);document.readyState==='complete'?tras():addEventListener('load',tras);
   }catch(e){console.error(e);$('lista').replaceChildren(vacio('No se ha podido leer la lista','Falla apuntes.json. Recarga la página.'))}
 })();

@@ -5,6 +5,8 @@
  * Foro: guarda los mensajes en la hoja «Foro web MII» de esa misma carpeta y los
  * enseña en la web al momento. Para quitar un mensaje, borra su fila en la hoja o
  * escribe algo en la columna «oculto». Tarda como mucho un minuto en verse.
+ * «Me ha servido»: guarda en la hoja «Valoraciones web MII» qué documentos marcan,
+ * sin nombres. Para quitar una valoración, borra su fila.
  * Con el permiso drive.file (ver appsscript.json) solo alcanza los archivos que
  * ha creado este mismo script, no el resto de tu Drive.
  */
@@ -38,14 +40,15 @@ const ASIGNATURAS = [
 function preparar() {
   Logger.log('Listo. Carpeta: ' + carpeta_() + '. Hoja del foro: ' + hoja_());
   Logger.log('Mensajes en el foro: ' + filas_().length);
+  Logger.log('Valoraciones: ' + filasVotos_().length + '. Hoja: ' + hojaVotos_());
 }
 
 function doGet(e) {
   const a = e && e.parameter && e.parameter.foro;
-  if (!a) return responde_({ ok: true, mensaje: 'Buzón en marcha', foro: 1 });
+  if (!a) return responde_({ ok: true, mensaje: 'Buzón en marcha', foro: 1, votos: 1 });
   if (ASIGNATURAS.indexOf(a) < 0) return falla_('Asignatura desconocida.');
   try {
-    return responde_({ ok: true, mensajes: lista_(a) });
+    return responde_({ ok: true, mensajes: lista_(a), votos: votos_(a) });
   } catch (x) {
     console.error(x);
     return falla_('No se ha podido leer el foro.');
@@ -59,6 +62,7 @@ function doPost(e) {
     if (d.web) return responde_({ ok: true }); // campo trampa: lo rellenan los robots
     if (ASIGNATURAS.indexOf(d.asignatura) < 0) return falla_('Asignatura desconocida.');
     if (d.tipo === 'foro') return foro_(d, turno);
+    if (d.tipo === 'voto') return voto_(d, turno);
     const titulo = limpia_(d.titulo, 100), nota = String(d.nota || '').slice(0, 1500);
     let blob, tipo;
     if (d.tipo === 'documento') {
@@ -212,4 +216,62 @@ function filas_() {
 }
 function resumen_(t) {
   return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, t).slice(0, 12).map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
+}
+
+// ---------- «Me ha servido» ----------
+const HOJA_VOTOS = 'Valoraciones web MII';
+const MAX_VOTOS_DIA = 600; // entre todos
+const MAX_VOTOS_PERSONA_DIA = 80; // por navegador
+
+function voto_(d, turno) {
+  const quien = String(d.quien || '').replace(/[^\w-]/g, '').slice(0, 40), archivo = String(d.archivo || '');
+  if (quien.length < 8) return falla_('Recarga la página y prueba otra vez.');
+  if (archivo.length > 160 || !/^pdf\/[\w.\/-]+\.pdf$/.test(archivo) || archivo.indexOf('pdf/' + d.asignatura + '/') !== 0) return falla_('Documento desconocido.');
+  turno.waitLock(20000);
+  const cache = CacheService.getScriptCache(), ahora = new Date(), dia = Utilities.formatDate(ahora, 'Europe/Madrid', 'yyyy-MM-dd');
+  const p = PropertiesService.getScriptProperties(), n = p.getProperty('votosDia') === dia ? Number(p.getProperty('votosCuenta')) : 0;
+  const kYo = 'vo' + dia + quien, mios = Number(cache.get(kYo) || 0);
+  if (n >= MAX_VOTOS_DIA || mios >= MAX_VOTOS_PERSONA_DIA) return falla_('Hoy ya hay demasiadas valoraciones. Prueba mañana.');
+  const clave = resumen_(quien + archivo), f = filasVotos_(), k = f.findIndex(function (x) { return x[2] === archivo && x[3] === clave; });
+  const fila = [ahora.toISOString(), d.asignatura, archivo, clave, d.si ? 'sí' : 'no'];
+  if (k >= 0) {
+    Sheets.Spreadsheets.Values.update({ values: [fila] }, hojaVotos_(), 'A' + (k + 2) + ':E' + (k + 2), { valueInputOption: 'RAW' });
+    f[k] = fila;
+  } else if (d.si) {
+    Sheets.Spreadsheets.Values.append({ values: [fila] }, hojaVotos_(), 'A:E', { valueInputOption: 'RAW', insertDataOption: 'INSERT_ROWS' });
+    f.push(fila);
+  }
+  p.setProperties({ votosDia: dia, votosCuenta: String(n + 1) });
+  cache.put(kYo, String(mios + 1), 21600);
+  cache.remove('votos-' + d.asignatura);
+  return responde_({ ok: true, total: cuentaVotos_(f, d.asignatura)[archivo] || 0 });
+}
+function cuentaVotos_(f, a) {
+  const n = {};
+  f.forEach(function (x) { if (x[1] === a && x[4] === 'sí') n[x[2]] = (n[x[2]] || 0) + 1; });
+  return n;
+}
+/** Cuántas personas han marcado cada documento. Si falla, el foro tiene que seguir funcionando. */
+function votos_(a) {
+  try {
+    // Sin hoja todavía no hay valoraciones: la crea la primera, con el turno cogido.
+    if (!PropertiesService.getScriptProperties().getProperty('hojaVotos')) return {};
+    const cache = CacheService.getScriptCache(), g = cache.get('votos-' + a);
+    if (g) return JSON.parse(g);
+    const n = cuentaVotos_(filasVotos_(), a);
+    cache.put('votos-' + a, JSON.stringify(n), 300);
+    return n;
+  } catch (x) { console.error(x); return {}; }
+}
+function hojaVotos_() {
+  const p = PropertiesService.getScriptProperties(), id = p.getProperty('hojaVotos');
+  if (id) return id;
+  const c = Drive.Files.create({ name: HOJA_VOTOS, mimeType: 'application/vnd.google-apps.spreadsheet', parents: [carpeta_()] });
+  Sheets.Spreadsheets.Values.update({ values: [['fecha', 'asignatura', 'documento', 'clave', 'le ha servido']] }, c.id, 'A1:E1', { valueInputOption: 'RAW' });
+  p.setProperty('hojaVotos', c.id);
+  return c.id;
+}
+function filasVotos_() {
+  const v = Sheets.Spreadsheets.Values.get(hojaVotos_(), 'A2:E', { valueRenderOption: 'UNFORMATTED_VALUE' }).values || [];
+  return v.map(function (x) { const y = x.slice(); while (y.length < 5) y.push(''); return y; });
 }

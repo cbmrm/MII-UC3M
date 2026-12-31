@@ -31,4 +31,7 @@ if(require.main===module){
   const c=m('lo quita Carlos');s.hoja().find(x=>x[0]===c.id)[7]='x';s.pasa(61);A(!s.get(G).mensajes.some(x=>x.id===c.id));
   let u;for(let i=0;i<60;i++)u=m('mensaje '+i);A(/máximo/.test(u.error));let k=0;for(let i=0;i<400;i++){if(m('otro '+i,{quien:'persona-'+String(i).padStart(4,'0')}).ok)k++}A(k<300&&/demasiados/.test(m('más',{quien:'persona-9999'}).error));
   A(s.post({tipo:'error',asignatura:G,nota:'aviso normal'}).ok,'el buzón sigue igual');
+  const z=crea(),D='pdf/gestion-empresas/tema-1.pdf',v=(si,quien=q,o={})=>z.post({tipo:'voto',asignatura:G,archivo:D,si,quien,...o});
+  A.deepEqual(z.get(G).votos,{});A.equal(v(true).total,1);A.equal(v(true).total,1,'no cuenta dos veces');A.equal(v(true,'navegador-2').total,2);A.equal(z.get(G).votos[D],2);A.equal(v(false).total,1);A.equal(v(true).total,2);
+  A(!v(true,q,{archivo:'pdf/calor-y-frio/x.pdf'}).ok);A(!v(true,q,{archivo:'=1+1'}).ok);A(!v(true,'x').ok);A.deepEqual(z.get('calor-y-frio').votos,{});let w;for(let i=0;i<90;i++)w=v(i%2===0);A(!w.ok,'tope por persona');
   console.log('Todo bien')}
