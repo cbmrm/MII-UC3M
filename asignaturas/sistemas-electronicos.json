@@ -142,11 +142,151 @@
    "En la extraordinaria eliges: hacer solo la segunda parte, con los mismos pesos y el mismo mínimo, o hacer todo el examen, que entonces cuenta el 100 %."
   ]
  },
- "empieza": [
-  "pdf/sistemas-electronicos/diapositivas-clave.pdf",
-  "pdf/sistemas-electronicos/ejercicios-clase.pdf",
-  "pdf/sistemas-electronicos/hoja-formulas.pdf",
-  "pdf/sistemas-electronicos/parcial-tren-aterrizaje-solucion.pdf",
-  "pdf/sistemas-electronicos/final-ordinario-solucion.pdf"
- ]
+ "guia": {
+  "quita": {
+   "estado": "si",
+   "titulo": "El parcial elimina materia: microprocesadores",
+   "texto": [
+    "El parcial es del bloque de microprocesadores y vale el 20 % de la nota. El final vale el 60 %, con un mínimo de 4.",
+    "En la extraordinaria eliges: hacer solo la segunda parte, con los mismos pesos, o todo el examen, que entonces cuenta el 100 %.",
+    "No consta qué nota hace falta en el parcial para eliminar la materia, ni cómo se recupera en enero si lo suspendes. Pregúntalo en clase."
+   ],
+   "fuente": "Presentación del curso 2026/27, diapositivas 11 y 13.",
+   "casilla": "He eliminado la materia del parcial"
+  },
+  "pasos": [
+   {
+    "titulo": "Mira qué cae",
+    "texto": "Los dos finales de 25/26 que tenemos piden casi lo mismo: filtros, espectro, calibración del sensor, saturación y resolución.",
+    "docs": [
+     {
+      "archivo": "pdf/sistemas-electronicos/diapositivas-clave.pdf",
+      "texto": "Qué ha caído",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/sistemas-electronicos/hoja-formulas.pdf",
+      "texto": "Hoja de fórmulas",
+      "pagina": 1
+     }
+    ]
+   },
+   {
+    "titulo": "Operacionales y filtros",
+    "texto": "Saca la función de transferencia de cada etapa, el orden y la frecuencia de corte.",
+    "docs": [
+     {
+      "archivo": "pdf/sistemas-electronicos/ejercicios-clase.pdf",
+      "texto": "El operacional",
+      "pagina": 2
+     },
+     {
+      "archivo": "pdf/sistemas-electronicos/ejercicios-clase.pdf",
+      "texto": "Filtros de primer orden",
+      "pagina": 5
+     },
+     {
+      "archivo": "pdf/sistemas-electronicos/diapositivas-clave.pdf",
+      "texto": "Señales y filtros",
+      "pagina": 2
+     }
+    ]
+   },
+   {
+    "titulo": "Sensor y conversión A/D",
+    "texto": "Sensibilidad, offset y error de linealidad. Después, el rango de salida, la saturación y la resolución.",
+    "docs": [
+     {
+      "archivo": "pdf/sistemas-electronicos/diapositivas-clave.pdf",
+      "texto": "Calibración",
+      "pagina": 3
+     },
+     {
+      "archivo": "pdf/sistemas-electronicos/diapositivas-clave.pdf",
+      "texto": "Muestreo y conversión",
+      "pagina": 4
+     },
+     {
+      "archivo": "pdf/sistemas-electronicos/ejercicios-clase.pdf",
+      "texto": "Conversión A/D",
+      "pagina": 19
+     }
+    ]
+   },
+   {
+    "titulo": "Los dos finales de 25/26, con reloj",
+    "texto": "Una hora para cada uno, que es el tiempo que estima el enunciado del ordinario.",
+    "docs": [
+     {
+      "archivo": "pdf/sistemas-electronicos/ejercicios-clase.pdf",
+      "texto": "Ordinario, enunciado",
+      "pagina": 10
+     },
+     {
+      "archivo": "pdf/sistemas-electronicos/ejercicios-clase.pdf",
+      "texto": "Ordinario, resuelto",
+      "pagina": 11
+     },
+     {
+      "archivo": "pdf/sistemas-electronicos/ejercicios-clase.pdf",
+      "texto": "Extraordinario, enunciado",
+      "pagina": 13
+     },
+     {
+      "archivo": "pdf/sistemas-electronicos/ejercicios-clase.pdf",
+      "texto": "Extraordinario, resuelto",
+      "pagina": 14
+     }
+    ]
+   },
+   {
+    "titulo": "Puente, test y prácticas",
+    "texto": "El puente de Wheatstone cayó en 2022. En otros años hubo test de teoría corta, y suele haber preguntas del laboratorio en el final, según la presentación.",
+    "docs": [
+     {
+      "archivo": "pdf/sistemas-electronicos/ejercicios-clase.pdf",
+      "texto": "Puente y galgas",
+      "pagina": 7
+     },
+     {
+      "archivo": "pdf/sistemas-electronicos/companeros-resumen-test-digital.pdf",
+      "texto": "Test digital",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/sistemas-electronicos/practica3-guion.pdf",
+      "texto": "Práctica con LM324",
+      "pagina": 1
+     }
+    ]
+   },
+   {
+    "titulo": "Microprocesadores",
+    "texto": "GPIO, interrupciones, temporizadores, ADC y diagrama de flujo: los cinco salen en los tres parciales que tenemos.",
+    "docs": [
+     {
+      "archivo": "pdf/sistemas-electronicos/diapositivas-clave.pdf",
+      "texto": "Lo que cae",
+      "pagina": 5
+     },
+     {
+      "archivo": "pdf/sistemas-electronicos/bloque1-interrupciones-registros-resumen.pdf",
+      "texto": "Registros",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/sistemas-electronicos/parcial-tren-aterrizaje-solucion.pdf",
+      "texto": "Parcial 25/26",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/sistemas-electronicos/parcial-cinta-transportadora-solucion.pdf",
+      "texto": "Parcial 24/25",
+      "pagina": 1
+     }
+    ],
+    "libera": true
+   }
+  ]
+ }
 }

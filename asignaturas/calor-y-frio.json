@@ -100,11 +100,123 @@
    "Asistir a las prácticas no es obligatorio: se pueden hacer por cuenta propia y entregar los resultados. Se convalida la nota de prácticas del curso anterior."
   ]
  },
- "empieza": [
-  "pdf/calor-y-frio/hoja-rapida.pdf",
-  "pdf/calor-y-frio/errores-tipicos.pdf",
-  "pdf/calor-y-frio/intercambiadores-problemas.pdf",
-  "pdf/calor-y-frio/calderas-problemas.pdf",
-  "pdf/calor-y-frio/frio-problemas.pdf"
- ]
+ "guia": {
+  "quita": {
+   "estado": "todos",
+   "titulo": "Cargas térmicas no entra en el final",
+   "texto": [
+    "No hay parcial. El final lleva todo el temario menos cargas térmicas, hayas aprobado o no sus pruebas: ese tema se evalúa con una práctica (15 %) y un cuestionario (10 %).",
+    "Los exámenes de 2014, 2018 y 2019 que lo incluyen son anteriores: puedes saltarte esos apartados."
+   ],
+   "fuente": "Presentación del curso 2026/27."
+  },
+  "pasos": [
+   {
+    "titulo": "Mira cómo es el examen",
+    "texto": "Suele ser un problema encadenado: una caldera, un intercambiador y a veces una bomba de calor que se compara con la caldera.",
+    "docs": [
+     {
+      "archivo": "pdf/calor-y-frio/hoja-rapida.pdf",
+      "texto": "Hoja rápida",
+      "pagina": 1
+     }
+    ]
+   },
+   {
+    "titulo": "Intercambiadores",
+    "texto": "Sale en los 17 exámenes que tenemos, casi siempre como un apartado. Aprende a sacar el área y las temperaturas de salida.",
+    "docs": [
+     {
+      "archivo": "pdf/calor-y-frio/intercambiadores-problemas.pdf",
+      "texto": "Boletín 1, área",
+      "pagina": 23
+     },
+     {
+      "archivo": "pdf/calor-y-frio/intercambiadores-problemas.pdf",
+      "texto": "Boletín 3, temperaturas",
+      "pagina": 31
+     },
+     {
+      "archivo": "pdf/calor-y-frio/intercambiadores-problemas.pdf",
+      "texto": "Junio de 2023",
+      "pagina": 9
+     }
+    ]
+   },
+   {
+    "titulo": "Calderas",
+    "texto": "Sale en 14 de 17 y suele abrir el problema: combustión, rendimiento y consumo.",
+    "docs": [
+     {
+      "archivo": "pdf/calor-y-frio/calderas-problemas.pdf",
+      "texto": "Junio de 2025",
+      "pagina": 18
+     },
+     {
+      "archivo": "pdf/calor-y-frio/calderas-problemas.pdf",
+      "texto": "Junio de 2026",
+      "pagina": 9
+     },
+     {
+      "archivo": "pdf/calor-y-frio/calderas-problemas.pdf",
+      "texto": "Enero de 2024",
+      "pagina": 26
+     }
+    ]
+   },
+   {
+    "titulo": "Refrigeración y bomba de calor",
+    "texto": "Sale en 12 de 17. Empieza por el ciclo simple y sigue con la doble compresión.",
+    "docs": [
+     {
+      "archivo": "pdf/calor-y-frio/frio-problemas.pdf",
+      "texto": "Ciclo simple, junio de 2023",
+      "pagina": 9
+     },
+     {
+      "archivo": "pdf/calor-y-frio/frio-problemas.pdf",
+      "texto": "Doble compresión, junio de 2019",
+      "pagina": 20
+     }
+    ]
+   },
+   {
+    "titulo": "Torres de refrigeración",
+    "texto": "Solo ha caído en 2 de 17, enero y junio de 2023. Déjalo para el final si vas justo de tiempo.",
+    "docs": [
+     {
+      "archivo": "pdf/calor-y-frio/torres-problemas.pdf",
+      "texto": "Junio de 2023",
+      "pagina": 9
+     }
+    ]
+   },
+   {
+    "titulo": "Exámenes con tiempo",
+    "texto": "Haz enteros los más recientes sin mirar la solución. En la pestaña Exámenes tienes el simulacro con cronómetro.",
+    "docs": [
+     {
+      "archivo": "pdf/calor-y-frio/examen-2026-06-enunciado.pdf",
+      "texto": "Junio de 2026",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/calor-y-frio/examen-2025-06-enunciado.pdf",
+      "texto": "Junio de 2025",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/calor-y-frio/examen-2024-01-enunciado.pdf",
+      "texto": "Enero de 2024",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/calor-y-frio/errores-tipicos.pdf",
+      "texto": "Errores típicos",
+      "pagina": 1
+     }
+    ]
+   }
+  ]
+ }
 }

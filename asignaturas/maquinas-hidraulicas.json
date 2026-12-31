@@ -135,10 +135,154 @@
   ],
   "avisoMinimo": "El mínimo de 4 es una suposición nuestra. Compruébalo en Aula Global."
  },
- "empieza": [
-  "pdf/maquinas-hidraulicas/guia-formulas-enunciados.pdf",
-  "pdf/maquinas-hidraulicas/problemas-resueltos.pdf",
-  "pdf/maquinas-hidraulicas/finales-parte2-resueltos.pdf"
- ],
- "sueltos": "Problemas de varios temas"
+ "sueltos": "Problemas de varios temas",
+ "guia": {
+  "quita": {
+   "estado": "si",
+   "titulo": "Si apruebas el parcial, te quitas los temas 1 a 5",
+   "texto": [
+    "En el final harías solo los temas 6 a 8 y las preguntas del laboratorio. El parcial vale el 45 % de la nota y esa parte del final, otro 45 %.",
+    "Si repites en el final los temas del parcial, te cuenta la mejor de las dos notas.",
+    "Hay una nota mínima en el parcial, pero no consta cuál es. Aquí suponemos un 4: compruébalo en Aula Global."
+   ],
+   "fuente": "Texto de evaluación de la asignatura.",
+   "casilla": "He aprobado el parcial"
+  },
+  "pasos": [
+   {
+    "titulo": "Triángulos de velocidades y rodete",
+    "texto": "Es el problema del parcial: velocidades, altura de Euler y grado de reacción. Lee la guía y sigue los tres ejemplos.",
+    "docs": [
+     {
+      "archivo": "pdf/maquinas-hidraulicas/guia-formulas-enunciados.pdf",
+      "texto": "Guía de fórmulas",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/maquinas-hidraulicas/problemas-resueltos.pdf",
+      "texto": "Bomba centrífuga",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/maquinas-hidraulicas/problemas-resueltos.pdf",
+      "texto": "Turbina axial",
+      "pagina": 3
+     },
+     {
+      "archivo": "pdf/maquinas-hidraulicas/problemas-resueltos.pdf",
+      "texto": "Turbina Francis",
+      "pagina": 5
+     }
+    ],
+    "libera": true
+   },
+   {
+    "titulo": "Parciales de otros años",
+    "texto": "Haz los tres últimos: una Kaplan, una Francis y una bomba mixta.",
+    "docs": [
+     {
+      "archivo": "pdf/maquinas-hidraulicas/problemas-resueltos.pdf",
+      "texto": "Noviembre de 2024, A",
+      "pagina": 55
+     },
+     {
+      "archivo": "pdf/maquinas-hidraulicas/problemas-resueltos.pdf",
+      "texto": "Noviembre de 2025, A",
+      "pagina": 58
+     },
+     {
+      "archivo": "pdf/maquinas-hidraulicas/problemas-resueltos.pdf",
+      "texto": "Noviembre de 2025, B",
+      "pagina": 62
+     }
+    ],
+    "libera": true
+   },
+   {
+    "titulo": "Instalaciones (tema 8)",
+    "texto": "Es la base de los seis finales, parte 2, que tenemos. Aprende a sacar el punto de funcionamiento. Aunque tengas aprobado el parcial, aquí vuelven las pérdidas en tuberías y la curva, el rendimiento y las potencias de la bomba.",
+    "docs": [
+     {
+      "archivo": "pdf/maquinas-hidraulicas/tema8-apuntes.pdf",
+      "texto": "Lo que hay que saber",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/maquinas-hidraulicas/tema8-apuntes.pdf",
+      "texto": "Llenar un depósito",
+      "pagina": 3
+     },
+     {
+      "archivo": "pdf/maquinas-hidraulicas/tema8-apuntes.pdf",
+      "texto": "Bombas en paralelo",
+      "pagina": 9
+     }
+    ]
+   },
+   {
+    "titulo": "Semejanza (tema 6)",
+    "texto": "En los seis finales, parte 2, piden una nueva velocidad de giro.",
+    "docs": [
+     {
+      "archivo": "pdf/maquinas-hidraulicas/tema6-apuntes.pdf",
+      "texto": "Lo que hay que saber",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/maquinas-hidraulicas/tema6-apuntes.pdf",
+      "texto": "Problemas resueltos",
+      "pagina": 3
+     }
+    ]
+   },
+   {
+    "titulo": "Cavitación (tema 7)",
+    "texto": "Sale en cuatro de esos seis finales, como un apartado.",
+    "docs": [
+     {
+      "archivo": "pdf/maquinas-hidraulicas/tema7-apuntes.pdf",
+      "texto": "Lo que hay que saber",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/maquinas-hidraulicas/tema7-apuntes.pdf",
+      "texto": "Problemas resueltos",
+      "pagina": 3
+     }
+    ]
+   },
+   {
+    "titulo": "Repasa el laboratorio",
+    "texto": "Vale 0,675 puntos del total y se pregunta en el final. Solo puntúa si asististe a la sesión.",
+    "docs": [
+     {
+      "archivo": "pdf/maquinas-hidraulicas/practica1-guia.pdf",
+      "texto": "Guía de la práctica",
+      "pagina": 1
+     }
+    ]
+   },
+   {
+    "titulo": "Finales con tiempo",
+    "texto": "Haz primero los dos más recientes. Las soluciones están en el mismo documento, por orden.",
+    "docs": [
+     {
+      "archivo": "pdf/maquinas-hidraulicas/final-2025-01-parte2-enunciado.pdf",
+      "texto": "Enero de 2025",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/maquinas-hidraulicas/final-2024-01-parte2-enunciado.pdf",
+      "texto": "Enero de 2024",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/maquinas-hidraulicas/finales-parte2-resueltos.pdf",
+      "texto": "Resueltos",
+      "pagina": 2
+     }
+    ]
+   }
+  ]
+ }
 }

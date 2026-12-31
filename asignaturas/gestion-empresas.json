@@ -144,12 +144,141 @@
    "La ficha oficial da el 40 % a la evaluación continua, sin repartirlo. El 35 % del trabajo y el 5 % de los minitest salen de lo explicado en clase este curso."
   ]
  },
- "empieza": [
-  "pdf/gestion-empresas/hoja-rapida.pdf",
-  "pdf/gestion-empresas/errores-tipicos.pdf",
-  "pdf/gestion-empresas/tema3-apuntes.pdf"
- ],
  "sueltos": "Guion con todos los temas",
  "sueltosAntes": true,
- "tituloTemas": "Temas desarrollados"
+ "tituloTemas": "Temas desarrollados",
+ "guia": {
+  "quita": {
+   "estado": "duda",
+   "titulo": "No nos consta que nada te quite temas",
+   "texto": [
+    "No hay parcial. El trabajo en grupo vale el 35 %, los minitest el 5 % y el final el 60 %, con un mínimo de 4.",
+    "No tenemos ningún documento que diga que el trabajo o los minitest quiten temas del final. Mientras no lo confirmes, cuenta con los 11."
+   ],
+   "fuente": "Ficha oficial 2026/27 y lo explicado en clase."
+  },
+  "pasos": [
+   {
+    "titulo": "Mira cómo fue el último examen",
+    "texto": "Enero de 2026: un caso y cuatro verdadero o falso de ratios. Es una reconstrucción de memoria de un alumno, y el formato puede cambiar.",
+    "docs": [
+     {
+      "archivo": "pdf/gestion-empresas/hoja-rapida.pdf",
+      "texto": "Hoja rápida",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/gestion-empresas/examen-2026-01-enunciado.pdf",
+      "texto": "Enero de 2026",
+      "pagina": 1
+     }
+    ]
+   },
+   {
+    "titulo": "Ratios y resultados (tema 3)",
+    "texto": "Es lo único que sale en los cuatro exámenes. Aprende a calcular y a explicar ROE, ROCE, margen y liquidez. En 2022 pidieron también el cierre contable.",
+    "docs": [
+     {
+      "archivo": "pdf/gestion-empresas/tema3-apuntes.pdf",
+      "texto": "Ratios",
+      "pagina": 3
+     },
+     {
+      "archivo": "pdf/gestion-empresas/tema3-apuntes.pdf",
+      "texto": "Ejemplos resueltos",
+      "pagina": 4
+     },
+     {
+      "archivo": "pdf/gestion-empresas/tema3-apuntes.pdf",
+      "texto": "Ejercicios",
+      "pagina": 6
+     }
+    ]
+   },
+   {
+    "titulo": "Aprende a responder un caso",
+    "texto": "Los siete pasos y qué modelo usar según la pregunta.",
+    "docs": [
+     {
+      "archivo": "pdf/gestion-empresas/tema11-apuntes.pdf",
+      "texto": "Cómo analizar un caso",
+      "pagina": 7
+     },
+     {
+      "archivo": "pdf/gestion-empresas/hoja-rapida.pdf",
+      "texto": "Modelos para el caso",
+      "pagina": 2
+     }
+    ]
+   },
+   {
+    "titulo": "Los temas del último caso",
+    "texto": "Estrategia corporativa e internacionalización (9), modelo de negocio (1), estructura (11), palancas y estrategia (6 y 7) y formas de crecer (10).",
+    "docs": [
+     {
+      "archivo": "pdf/gestion-empresas/tema9-apuntes.pdf",
+      "texto": "Tema 9",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/gestion-empresas/tema1-apuntes.pdf",
+      "texto": "Tema 1",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/gestion-empresas/tema11-apuntes.pdf",
+      "texto": "Tema 11",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/gestion-empresas/tema6-apuntes.pdf",
+      "texto": "Tema 6",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/gestion-empresas/tema7-apuntes.pdf",
+      "texto": "Tema 7",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/gestion-empresas/tema10-apuntes.pdf",
+      "texto": "Tema 10",
+      "pagina": 1
+     }
+    ]
+   },
+   {
+    "titulo": "El resto, con los esquemas",
+    "texto": "Los temas 2, 4, 5 y 8 no aparecen en nuestro recuento, pero entran. Dales al menos una lectura.",
+    "docs": [
+     {
+      "archivo": "pdf/gestion-empresas/esquemas-completos.pdf",
+      "texto": "Esquemas de los 11 temas",
+      "pagina": 1
+     }
+    ]
+   },
+   {
+    "titulo": "Haz el examen de 2026",
+    "texto": "Contesta sin mirar y compara. Termina con los errores típicos.",
+    "docs": [
+     {
+      "archivo": "pdf/gestion-empresas/examen-2026-01-enunciado.pdf",
+      "texto": "Enunciado",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/gestion-empresas/examen-2026-01-resuelto.pdf",
+      "texto": "Resuelto",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/gestion-empresas/errores-tipicos.pdf",
+      "texto": "Errores típicos",
+      "pagina": 1
+     }
+    ]
+   }
+  ]
+ }
 }

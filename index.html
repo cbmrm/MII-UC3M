@@ -146,6 +146,11 @@ svg.e{display:block;width:100%;height:100%}
 .emp{background:var(--card);border:2px solid var(--ac);border-radius:18px;padding:24px;margin-bottom:28px;display:grid;gap:14px}
 .emp h3{font-size:30px}.sub{font-size:30px;margin:44px 0 14px}.sub:first-child{margin-top:0}.sub+p{margin-bottom:18px;color:var(--mut)}
 .emp .baja:hover{background:var(--bg)}
+.emp h4{font:600 21px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}.emp h4.tg{font-size:25px;margin-top:10px}.emp .og{color:var(--mut);font-size:16px;margin-top:-6px}
+.quita{background:var(--soft);border-radius:14px;padding:16px 18px;display:grid;gap:8px}.quita small{color:var(--mut);font-size:15px}.quita .est{margin:0}
+.pasos{list-style:none;margin:0;padding:0;display:grid}.pasos li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--line)}.pasos li:first-child{border-top:0}.pasos i{font:700 18px/36px "Barlow Semi Condensed",Barlow,sans-serif;width:36px;height:36px;border-radius:50%;background:var(--btn);color:#fff;text-align:center}.pasos li>div{display:grid;gap:7px;padding-top:5px}
+.irs{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}.irs button{min-height:44px;padding:6px 14px;border:1.5px solid var(--ac);border-radius:12px;color:var(--ac);font-weight:600;font-size:16px;line-height:1.2;text-align:start}.irs small{font-weight:500;font-size:14px;margin-inline-start:7px;white-space:nowrap}.irs button:hover{background:var(--soft)}
+.libre h4{text-decoration:line-through;color:var(--mut)}.libre p{color:var(--mut)}.pasos .libre i{background:none;color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}
 .cae{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .cae li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;font-weight:600;line-height:1.25}
 .cae u{grid-column:1/-1;height:10px;border-radius:5px;background:var(--tira);overflow:hidden}
@@ -614,15 +619,24 @@ function panel(){
 // Una sección: recuadro con el título en su franja.
 const caja=(t,...k)=>el('section',{className:'caja'},el('h3',{textContent:t}),...k),titulo=t=>el('h3',{className:'sub',textContent:t});
 const enlacesDe=a=>(datos.enlaces||[]).filter(e=>e.asignatura===a.id&&/^https?:\/\//.test(e.url));
+// Guía para estudiar rápido (guia en asignaturas/<id>.json). Al marcar el parcial, se apartan los pasos que quita.
+const parciales=leeJ('parciales');
+function guia(a,g){
+  const q=g.quita,l=el('ol',{className:'pasos'}),pon=()=>{let n=0;const si=!!q?.casilla&&!!parciales[a.id];l.replaceChildren(...[...g.pasos].sort((p,r)=>si?!!p.libera-!!r.libera:0).map(p=>{const fuera=si&&p.libera;
+    return el('li',{className:fuera?'libre':''},el('i',{textContent:fuera?'✓':++n}),el('div',{},el('h4',{textContent:p.titulo}),par(fuera?'Te lo quitas con el parcial.':p.texto),fuera?'':el('div',{className:'irs'},...p.docs.map(o=>{const d=docDe(o.archivo);if(!d)return '';
+      const b=el('button',{onclick:()=>{deGuia=true;location.hash=idDoc(d)+'~'+o.pagina}},o.texto,o.pagina>1?el('small',{textContent:'pág. '+o.pagina}):'');b.setAttribute('aria-label',o.texto+': '+d.titulo+', página '+o.pagina);return b}))))}))};pon();
+  const caja=q&&el('div',{className:'quita'},el('h4',{textContent:q.titulo}),...q.texto.map(par),el('small',{textContent:'Fuente: '+q.fuente}));
+  if(q?.casilla){const c=el('input',{type:'checkbox',checked:!!parciales[a.id]});c.onchange=()=>{if(c.checked)parciales[a.id]=1;else delete parciales[a.id];guarda('parciales',JSON.stringify(parciales));pon()};caja.append(el('label',{className:'est'},c,q.casilla))}
+  return[el('h4',{className:'tg',textContent:'Cómo estudiarla rápido'}),el('p',{className:'og',textContent:'Es una orientación nuestra, a partir de los exámenes que tenemos. No es obligatoria ni la ha hecho el profesorado.'}),caja||'',l]}
 function vTemas(a,x,ds,ap){
   const e=x.examen?.datos?.length&&x.examen.total>0?x.examen:null,veces=t=>e?.datos.find(d=>norm(d.tema)===norm(t.nombre)),out=[];
   const extra=ds.filter(d=>d.extra),prin=ds.filter(d=>!d.extra&&!d.convocatoria);
   const ts=[...(x.temas||[])],nom=new Set(ts.map(t=>norm(t.nombre)));
   // Empieza por aquí: lo que más cae y los PDF por los que conviene empezar.
   const emp=(x.empieza||[]).map(f=>ds.find(d=>d.archivo===f)).filter(Boolean),cae=[];
-  if(emp.length||e){
+  if(emp.length||e||x.guia){
     if(e){const p=el('ul',{className:'cae'});[...e.datos].sort((p,q)=>q.veces-p.veces).filter((d,i)=>!i||d.veces>1).slice(0,3).forEach(d=>{const u=el('u');u.style.setProperty('--p',100*d.veces/e.total+'%');p.append(el('li',{},el('span',{textContent:d.tema.replace(/^(Tema )?\d+\. /,'')}),el('span',{textContent:d.veces+' de '+e.total}),u))});cae.push(par('Lo que más cae en los exámenes que tenemos:'),p)}
-    out.push(el('section',{className:'emp'},el('h3',{textContent:'Empieza por aquí'}),...cae,...(emp.length?[el('div',{className:'docs'},...emp.map(d=>fila(d)))]:[])))}
+    out.push(el('section',{className:'emp'},el('h3',{textContent:'Empieza por aquí'}),...cae,...(x.guia?guia(a,x.guia):emp.length?[el('div',{className:'docs'},...emp.map(d=>fila(d)))]:[])))}
   const yaArriba=d=>!d.tema&&emp.includes(d);
   const sueltos=prin.filter(d=>!nom.has(norm(d.tema))&&!yaArriba(d)),bSueltos=sueltos.length?[caja(x.sueltos||'Otros documentos',el('div',{className:'docs'},...sueltos.map(d=>fila(d))))]:[];
   if(x.sueltosAntes)out.push(...bSueltos);
@@ -1205,7 +1219,7 @@ async function fuente(url,sig){
 const motorNuevo=()=>{if(!motor)return;try{motor.destroy()}catch{}motor=new pdfjsLib.PDFWorker()};
 // Lector de PDF: solo dibuja las páginas cercanas a la pantalla, para no llenar la memoria del móvil.
 // destino: página pedida en la dirección (#documento~página), al venir de la búsqueda por tipo de problema.
-let paraRed=null,destino=0,turno=0,pdf=null,actual=null,ojo=null,base=[];
+let deGuia=false,paraRed=null,destino=0,turno=0,pdf=null,actual=null,ojo=null,base=[];
 // Medidas: modo auto (ancho cómodo), ancho, pagina o fijo (en tanto por uno, como en Chrome). giro en grados. dos: dos páginas por fila.
 let modo='auto',fijo=1,giro=0,dos=false,nAct=1,anchoVisto=0,ocupado=0;
 const L=$('lector'),ancha=matchMedia('(min-width:761px)'),hojas=$('hojas'),pags=$('pags'),lado=$('lado'),PASOS=[.25,.33,.5,.67,.75,.8,.9,1,1.1,1.25,1.5,1.75,2,2.5,3,4,5];
@@ -1394,7 +1408,7 @@ $('imprime').onclick=async()=>{
     document.querySelectorAll('iframe.imp').forEach(x=>{URL.revokeObjectURL(x.src);x.remove()});f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch{open(u,'_blank')}};document.body.append(f)}
   catch(e){console.warn(e);open(d.archivo,'_blank')}finally{b.disabled=false;nombra(b,'Imprimir')}};
 
-const sal=()=>{location.hash=destino?'inicio':activa?.id||'inicio'};
+const sal=()=>{location.hash=destino&&!deGuia?'inicio':activa?.id||'inicio'};
 $('volver').onclick=sal;
 addEventListener('keydown',e=>{
   if($('lector').hidden)return;const c=e.ctrlKey||e.metaKey,en=$('lector').contains(document.activeElement),escribe=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
@@ -1429,7 +1443,7 @@ function pantalla(d){guardaLector();L.classList.remove('reduce');L.hidden=false;
 function ruta(){
   const[h,pg]=location.hash.slice(1).split('~');destino=Math.max(0,parseInt(pg)||0);
   const d=datos.documentos.find(x=>idDoc(x)===h),a=datos.asignaturas.find(x=>x.id===(d?d.asignatura:h));
-  if(!$('inicio').hidden)scrollIndice=scrollY;
+  if(!$('inicio').hidden)scrollIndice=scrollY;if(!d)deGuia=false;
   $('indice').inert=false;
   $('cal').hidden=true;
   if(d){$('inicio').hidden=true;$('ficha').hidden=!a;

@@ -145,11 +145,148 @@
    "La práctica de simulación es optativa y puede subir hasta 2 puntos la media del laboratorio, sin pasar de 10."
   ]
  },
- "empieza": [
-  "pdf/procesos-quimicos/hoja-rapida.pdf",
-  "pdf/procesos-quimicos/errores-tipicos.pdf",
-  "pdf/procesos-quimicos/tema2-resumen.pdf",
-  "pdf/procesos-quimicos/tema3-resumen.pdf",
-  "pdf/procesos-quimicos/tema5-formulario.pdf"
- ]
+ "guia": {
+  "quita": {
+   "estado": "duda",
+   "titulo": "No está confirmado que los parciales quiten temas",
+   "texto": [
+    "La presentación da el 12,5 % al parcial de los temas 1 a 3, otro 12,5 % al de los temas 4 y 5 y el 55 % al final, con un mínimo de 4. No dice que aprobar un parcial quite esos temas.",
+    "Mientras no lo confirmes con tu profesor, estudia los cinco. El tema 0 no se evalúa."
+   ],
+   "fuente": "Presentación del grupo 4, curso 2026/27."
+  },
+  "pasos": [
+   {
+    "titulo": "Mira cómo es el examen",
+    "texto": "Muchos ejercicios cortos, de todos los temas. En los dos ordinarios más recientes que tenemos, los reactores valieron alrededor de 3 puntos.",
+    "docs": [
+     {
+      "archivo": "pdf/procesos-quimicos/hoja-rapida.pdf",
+      "texto": "Hoja rápida",
+      "pagina": 1
+     }
+    ]
+   },
+   {
+    "titulo": "Análisis dimensional (tema 1)",
+    "texto": "Es lo más rápido de preparar y sale en 8 de los 10 finales, con 0,5 a 1 punto.",
+    "docs": [
+     {
+      "archivo": "pdf/procesos-quimicos/tema1-resumen.pdf",
+      "texto": "Guía",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/procesos-quimicos/tema1-problemas.pdf",
+      "texto": "Problemas de examen",
+      "pagina": 9
+     }
+    ]
+   },
+   {
+    "titulo": "Balances de materia (tema 2)",
+    "texto": "Suele valer de 1 a 3 puntos y la forma de trabajar te sirve para el resto. Practica recirculación, purga y combustión.",
+    "docs": [
+     {
+      "archivo": "pdf/procesos-quimicos/tema2-resumen.pdf",
+      "texto": "Guía",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/procesos-quimicos/tema2-problemas.pdf",
+      "texto": "Recirculación y purga",
+      "pagina": 17
+     },
+     {
+      "archivo": "pdf/procesos-quimicos/tema2-problemas.pdf",
+      "texto": "Caldera de gas natural",
+      "pagina": 19
+     }
+    ]
+   },
+   {
+    "titulo": "Reactores y cinética (temas 5 y 4)",
+    "texto": "Los reactores salen en los 10 finales. Lee antes la guía de cinética, que es de una página y la necesitas para diseñarlos.",
+    "docs": [
+     {
+      "archivo": "pdf/procesos-quimicos/tema4-resumen.pdf",
+      "texto": "Guía de cinética",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/procesos-quimicos/tema5-resumen.pdf",
+      "texto": "Guía de reactores",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/procesos-quimicos/tema5-problemas.pdf",
+      "texto": "Ordinario 24/25",
+      "pagina": 29
+     },
+     {
+      "archivo": "pdf/procesos-quimicos/tema5-problemas.pdf",
+      "texto": "Ordinario 23/24",
+      "pagina": 31
+     },
+     {
+      "archivo": "pdf/procesos-quimicos/tema4-problemas.pdf",
+      "texto": "Cinética de examen",
+      "pagina": 21
+     }
+    ]
+   },
+   {
+    "titulo": "Operaciones básicas (tema 3)",
+    "texto": "Empieza por la rectificación con cálculo de etapas, que cayó en los dos ordinarios más recientes que tenemos y vale de 2 a 3 puntos. Después secado, absorción y extracción.",
+    "docs": [
+     {
+      "archivo": "pdf/procesos-quimicos/tema3-resumen.pdf",
+      "texto": "Guía",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/procesos-quimicos/tema3-problemas.pdf",
+      "texto": "Rectificación, ordinario 2024",
+      "pagina": 24
+     },
+     {
+      "archivo": "pdf/procesos-quimicos/tema3-problemas.pdf",
+      "texto": "Examen 24/25",
+      "pagina": 27
+     },
+     {
+      "archivo": "pdf/procesos-quimicos/tema3-problemas.pdf",
+      "texto": "Test",
+      "pagina": 34
+     }
+    ]
+   },
+   {
+    "titulo": "Repaso final",
+    "texto": "Haz los problemas de examen sin mirar la solución y lee los errores típicos.",
+    "docs": [
+     {
+      "archivo": "pdf/procesos-quimicos/tema2-enunciados.pdf",
+      "texto": "Balances",
+      "pagina": 6
+     },
+     {
+      "archivo": "pdf/procesos-quimicos/tema3-enunciados.pdf",
+      "texto": "Operaciones",
+      "pagina": 7
+     },
+     {
+      "archivo": "pdf/procesos-quimicos/tema5-enunciados.pdf",
+      "texto": "Reactores",
+      "pagina": 12
+     },
+     {
+      "archivo": "pdf/procesos-quimicos/errores-tipicos.pdf",
+      "texto": "Errores típicos",
+      "pagina": 1
+     }
+    ]
+   }
+  ]
+ }
 }

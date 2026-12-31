@@ -105,11 +105,158 @@
    "El reparto 25 % parcial, 15 % prácticas y 60 % final sale de la presentación del curso 2026/27, diapositiva 6, y coincide con la ficha oficial."
   ]
  },
- "empieza": [
-  "pdf/ingenieria-estructural/hoja-rapida.pdf",
-  "pdf/ingenieria-estructural/errores-tipicos.pdf",
-  "pdf/ingenieria-estructural/tema2-apuntes.pdf",
-  "pdf/ingenieria-estructural/tema3-apuntes.pdf",
-  "pdf/ingenieria-estructural/tema4-resumen.pdf"
- ]
+ "guia": {
+  "quita": {
+   "estado": "nada",
+   "titulo": "El parcial no te quita temas",
+   "texto": [
+    "Aunque lo apruebes, el final evalúa toda la asignatura. El parcial suma su 25 % y las prácticas, su 15 %.",
+    "En la extraordinaria cuenta la mejor de dos notas: solo el examen, o el examen al 60 % con tu parcial y tus prácticas."
+   ],
+   "fuente": "Presentación del curso 2026/27."
+  },
+  "pasos": [
+   {
+    "titulo": "Mira cómo es el examen",
+    "texto": "Los tres finales completos que tenemos llevan un ejercicio de articuladas, uno de reticuladas y uno de matricial, con 10 puntos cada uno. No dejes ninguno sin estudiar.",
+    "docs": [
+     {
+      "archivo": "pdf/ingenieria-estructural/hoja-rapida.pdf",
+      "texto": "Hoja rápida",
+      "pagina": 1
+     }
+    ]
+   },
+   {
+    "titulo": "Repasa la base",
+    "texto": "Grado de hiperestatismo y desplazamientos con Mohr. No tiene ejercicio propio, pero lo usas en articuladas y reticuladas, y el grado se ha preguntado como apartado.",
+    "docs": [
+     {
+      "archivo": "pdf/ingenieria-estructural/tema1-apuntes.pdf",
+      "texto": "Apuntes del tema 1",
+      "pagina": 1
+     }
+    ]
+   },
+   {
+    "titulo": "Articuladas",
+    "texto": "Lee el método, sigue los dos ejemplos y haz después el ejercicio de junio de 2025.",
+    "docs": [
+     {
+      "archivo": "pdf/ingenieria-estructural/tema2-apuntes.pdf",
+      "texto": "Método",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema2-apuntes.pdf",
+      "texto": "Ejemplo 1",
+      "pagina": 3
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema2-apuntes.pdf",
+      "texto": "Ejemplo 2, temperatura",
+      "pagina": 6
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema2-enunciados.pdf",
+      "texto": "Junio de 2025, enunciado",
+      "pagina": 19
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema2-apuntes.pdf",
+      "texto": "Junio de 2025, resuelto",
+      "pagina": 147
+     }
+    ]
+   },
+   {
+    "titulo": "Reticuladas",
+    "texto": "Aprende a elegir el método con la hoja de decisión. Luego los dos ejemplos y los cuatro ejercicios de examen.",
+    "docs": [
+     {
+      "archivo": "pdf/ingenieria-estructural/tema3-apuntes.pdf",
+      "texto": "Hoja de decisión",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema3-apuntes.pdf",
+      "texto": "Ejemplo 1, simetría",
+      "pagina": 14
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema3-apuntes.pdf",
+      "texto": "Ejemplo 2, arcos",
+      "pagina": 19
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema3-enunciados.pdf",
+      "texto": "Exámenes, enunciados",
+      "pagina": 19
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema3-apuntes.pdf",
+      "texto": "Exámenes, resueltos",
+      "pagina": 108
+     }
+    ]
+   },
+   {
+    "titulo": "Cálculo matricial",
+    "texto": "El método es siempre el mismo. Sigue los ejemplos A y B y haz los cuatro ejercicios de examen.",
+    "docs": [
+     {
+      "archivo": "pdf/ingenieria-estructural/tema4-resumen.pdf",
+      "texto": "Método",
+      "pagina": 2
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema4-resumen.pdf",
+      "texto": "Ejemplo A, cercha",
+      "pagina": 7
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema4-resumen.pdf",
+      "texto": "Ejemplo B, viga",
+      "pagina": 10
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema4-enunciados.pdf",
+      "texto": "Exámenes, enunciados",
+      "pagina": 16
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema4-problemas.pdf",
+      "texto": "Exámenes, resueltos",
+      "pagina": 76
+     }
+    ]
+   },
+   {
+    "titulo": "Repaso final",
+    "texto": "Lee los errores típicos y haz seguidos los tres ejercicios de un mismo examen, sin mirar. El de junio de 2025 está en las tres guías.",
+    "docs": [
+     {
+      "archivo": "pdf/ingenieria-estructural/errores-tipicos.pdf",
+      "texto": "Errores típicos",
+      "pagina": 1
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema2-enunciados.pdf",
+      "texto": "Junio de 2025, ejercicio 1",
+      "pagina": 19
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema3-enunciados.pdf",
+      "texto": "Junio de 2025, ejercicio 2",
+      "pagina": 22
+     },
+     {
+      "archivo": "pdf/ingenieria-estructural/tema4-enunciados.pdf",
+      "texto": "Junio de 2025, ejercicio 3",
+      "pagina": 16
+     }
+    ]
+   }
+  ]
+ }
 }
