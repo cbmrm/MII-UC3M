@@ -910,6 +910,16 @@
   },
   {
    "asignatura": "ingenieria-estructural",
+   "titulo": "Los 7 exámenes resueltos, en un solo PDF",
+   "tipo": "examen",
+   "convocatoria": "todos",
+   "fecha": "2027-01-01",
+   "archivo": "pdf/ingenieria-estructural/examenes-resueltos.pdf",
+   "paginas": 67,
+   "nota": "Con índice. Cada uno está también por separado, debajo. Resolución hecha con IA y comprobada con un segundo cálculo. No es oficial."
+  },
+  {
+   "asignatura": "ingenieria-estructural",
    "titulo": "Final: junio de 2025",
    "tipo": "examen",
    "convocatoria": "2025-06",
@@ -917,7 +927,7 @@
    "archivo": "pdf/ingenieria-estructural/examen-2025-06-enunciado.pdf",
    "solucion": "pdf/ingenieria-estructural/examen-2025-06-resuelto.pdf",
    "paginas": 3,
-   "paginasSolucion": 4,
+   "paginasSolucion": 9,
    "minutos": 150,
    "nota": "Resolución hecha con IA y comprobada con un segundo cálculo. No es oficial."
   },
@@ -930,7 +940,7 @@
    "archivo": "pdf/ingenieria-estructural/examen-2024-06-enunciado.pdf",
    "solucion": "pdf/ingenieria-estructural/examen-2024-06-resuelto.pdf",
    "paginas": 3,
-   "paginasSolucion": 5,
+   "paginasSolucion": 10,
    "minutos": 140,
    "nota": "Resolución hecha con IA y comprobada con un segundo cálculo. No es oficial."
   },
@@ -943,7 +953,7 @@
    "archivo": "pdf/ingenieria-estructural/examen-2023-01-enunciado.pdf",
    "solucion": "pdf/ingenieria-estructural/examen-2023-01-resuelto.pdf",
    "paginas": 3,
-   "paginasSolucion": 5,
+   "paginasSolucion": 11,
    "minutos": 170,
    "nota": "Resolución hecha con IA y comprobada con un segundo cálculo. No es oficial. En el ejercicio 1 c) hay que interpretar el apoyo del nudo 5: confírmalo con tu profesor."
   },
@@ -956,7 +966,7 @@
    "archivo": "pdf/ingenieria-estructural/examen-2022-06-enunciado.pdf",
    "solucion": "pdf/ingenieria-estructural/examen-2022-06-resuelto.pdf",
    "paginas": 3,
-   "paginasSolucion": 5,
+   "paginasSolucion": 9,
    "minutos": 135,
    "nota": "Resolución hecha con IA y comprobada con un segundo cálculo. No es oficial."
   },
@@ -969,7 +979,7 @@
    "archivo": "pdf/ingenieria-estructural/examen-2022-01-enunciado.pdf",
    "solucion": "pdf/ingenieria-estructural/examen-2022-01-resuelto.pdf",
    "paginas": 4,
-   "paginasSolucion": 5,
+   "paginasSolucion": 11,
    "minutos": 135,
    "nota": "Resolución hecha con IA y comprobada con un segundo cálculo. No es oficial. La tabla del ejercicio 1 no cuadra con su carga: está resuelto de las dos formas."
   },
@@ -982,7 +992,7 @@
    "archivo": "pdf/ingenieria-estructural/examen-2021-01-enunciado.pdf",
    "solucion": "pdf/ingenieria-estructural/examen-2021-01-resuelto.pdf",
    "paginas": 3,
-   "paginasSolucion": 4,
+   "paginasSolucion": 10,
    "minutos": 115,
    "nota": "Resolución hecha con IA y comprobada con un segundo cálculo. No es oficial."
   },
@@ -994,7 +1004,7 @@
    "archivo": "pdf/ingenieria-estructural/examen-sin-fecha-enunciado.pdf",
    "solucion": "pdf/ingenieria-estructural/examen-sin-fecha-resuelto.pdf",
    "paginas": 2,
-   "paginasSolucion": 3,
+   "paginasSolucion": 6,
    "nota": "Resolución hecha con IA y comprobada con un segundo cálculo. No es oficial. Llegó como «Ordinario 2023-2024», pero el archivo no lleva fecha y no podemos confirmarlo."
   },
   {
