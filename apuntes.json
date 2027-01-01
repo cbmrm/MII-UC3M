@@ -1078,7 +1078,7 @@
    "fecha": "2014-06-24",
    "archivo": "pdf/calor-y-frio/examen-2014-06-24-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2014-06-24-resuelto.pdf",
-   "paginasSolucion": 5,
+   "paginasSolucion": 6,
    "minutos": 90,
    "paginas": 1
   },
@@ -1103,7 +1103,7 @@
    "fecha": "2017-06-15",
    "archivo": "pdf/calor-y-frio/examen-2017-06-resuelto.pdf",
    "nota": "El material no trae las páginas del enunciado: solo está la resolución.",
-   "paginas": 5
+   "paginas": 4
   },
   {
    "asignatura": "calor-y-frio",
@@ -1127,7 +1127,7 @@
    "fecha": "2019-01-15",
    "archivo": "pdf/calor-y-frio/examen-2019-01-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2019-01-resuelto.pdf",
-   "paginasSolucion": 5,
+   "paginasSolucion": 4,
    "minutos": 120,
    "paginas": 1
   },
@@ -1140,7 +1140,7 @@
    "fecha": "2019-06-27",
    "archivo": "pdf/calor-y-frio/examen-2019-06-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2019-06-resuelto.pdf",
-   "paginasSolucion": 11,
+   "paginasSolucion": 10,
    "minutos": 150,
    "paginas": 4
   },
