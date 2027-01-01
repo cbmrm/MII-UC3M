@@ -310,7 +310,7 @@
    "titulo": "Calderas: exámenes explicados",
    "tema": "Calderas",
    "tipo": "examen",
-   "fecha": "2026-12-25",
+   "fecha": "2027-01-01",
    "paginas": 106,
    "archivo": "pdf/calor-y-frio/calderas-problemas.pdf"
   },
@@ -319,7 +319,7 @@
    "titulo": "Intercambiadores: exámenes y boletín",
    "tema": "Intercambiadores y torres de refrigeración",
    "tipo": "problemas",
-   "fecha": "2026-12-25",
+   "fecha": "2027-01-01",
    "paginas": 42,
    "archivo": "pdf/calor-y-frio/intercambiadores-problemas.pdf"
   },
@@ -328,7 +328,7 @@
    "titulo": "Frío: exámenes explicados",
    "tema": "Refrigeración por compresión mecánica",
    "tipo": "examen",
-   "fecha": "2026-12-25",
+   "fecha": "2027-01-01",
    "paginas": 33,
    "archivo": "pdf/calor-y-frio/frio-problemas.pdf"
   },
@@ -337,7 +337,7 @@
    "titulo": "Torres: exámenes y boletín",
    "tema": "Intercambiadores y torres de refrigeración",
    "tipo": "problemas",
-   "fecha": "2026-12-25",
+   "fecha": "2027-01-01",
    "paginas": 26,
    "archivo": "pdf/calor-y-frio/torres-problemas.pdf"
   },
@@ -1066,7 +1066,7 @@
    "fecha": "2014-01-24",
    "archivo": "pdf/calor-y-frio/examen-2014-01-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2014-01-resuelto.pdf",
-   "paginasSolucion": 5,
+   "paginasSolucion": 6,
    "paginas": 2
   },
   {
@@ -1078,7 +1078,7 @@
    "fecha": "2014-06-24",
    "archivo": "pdf/calor-y-frio/examen-2014-06-24-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2014-06-24-resuelto.pdf",
-   "paginasSolucion": 4,
+   "paginasSolucion": 5,
    "minutos": 90,
    "paginas": 1
   },
@@ -1091,7 +1091,7 @@
    "fecha": "2014-06-30",
    "archivo": "pdf/calor-y-frio/examen-2014-06-30-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2014-06-30-resuelto.pdf",
-   "paginasSolucion": 5,
+   "paginasSolucion": 6,
    "paginas": 2
   },
   {
@@ -1103,7 +1103,7 @@
    "fecha": "2017-06-15",
    "archivo": "pdf/calor-y-frio/examen-2017-06-resuelto.pdf",
    "nota": "El material no trae las páginas del enunciado: solo está la resolución.",
-   "paginas": 3
+   "paginas": 5
   },
   {
    "asignatura": "calor-y-frio",
@@ -1114,7 +1114,7 @@
    "fecha": "2018-06-14",
    "archivo": "pdf/calor-y-frio/examen-2018-06-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2018-06-resuelto.pdf",
-   "paginasSolucion": 7,
+   "paginasSolucion": 8,
    "minutos": 105,
    "paginas": 4
   },
@@ -1127,7 +1127,7 @@
    "fecha": "2019-01-15",
    "archivo": "pdf/calor-y-frio/examen-2019-01-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2019-01-resuelto.pdf",
-   "paginasSolucion": 3,
+   "paginasSolucion": 5,
    "minutos": 120,
    "paginas": 1
   },
@@ -1140,7 +1140,7 @@
    "fecha": "2019-06-27",
    "archivo": "pdf/calor-y-frio/examen-2019-06-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2019-06-resuelto.pdf",
-   "paginasSolucion": 9,
+   "paginasSolucion": 11,
    "minutos": 150,
    "paginas": 4
   },
@@ -1153,7 +1153,7 @@
    "fecha": "2020-01-14",
    "archivo": "pdf/calor-y-frio/examen-2020-01-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2020-01-resuelto.pdf",
-   "paginasSolucion": 11,
+   "paginasSolucion": 13,
    "minutos": 120,
    "nota": "La resolución está hecha a mano por un alumno: no es oficial.",
    "paginas": 2
@@ -1166,7 +1166,7 @@
    "convocatoria": "2020-06",
    "archivo": "pdf/calor-y-frio/examen-2020-06-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2020-06-resuelto.pdf",
-   "paginasSolucion": 5,
+   "paginasSolucion": 7,
    "minutos": 75,
    "paginas": 1
   },
@@ -1179,7 +1179,7 @@
    "fecha": "2021-01-29",
    "archivo": "pdf/calor-y-frio/examen-2021-01-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2021-01-resuelto.pdf",
-   "paginasSolucion": 4,
+   "paginasSolucion": 6,
    "minutos": 120,
    "paginas": 2
   },
@@ -1192,7 +1192,7 @@
    "fecha": "2021-06-29",
    "archivo": "pdf/calor-y-frio/examen-2021-06-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2021-06-resuelto.pdf",
-   "paginasSolucion": 8,
+   "paginasSolucion": 10,
    "minutos": 120,
    "paginas": 3
   },
@@ -1205,7 +1205,7 @@
    "fecha": "2022-01-14",
    "archivo": "pdf/calor-y-frio/examen-2022-01-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2022-01-resuelto.pdf",
-   "paginasSolucion": 13,
+   "paginasSolucion": 15,
    "minutos": 135,
    "paginas": 3
   },
@@ -1218,7 +1218,7 @@
    "fecha": "2023-01-13",
    "archivo": "pdf/calor-y-frio/examen-2023-01-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2023-01-resuelto.pdf",
-   "paginasSolucion": 5,
+   "paginasSolucion": 6,
    "paginas": 3
   },
   {
@@ -1230,7 +1230,7 @@
    "fecha": "2023-06-21",
    "archivo": "pdf/calor-y-frio/examen-2023-06-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2023-06-resuelto.pdf",
-   "paginasSolucion": 7,
+   "paginasSolucion": 8,
    "minutos": 135,
    "paginas": 3
   },
@@ -1242,7 +1242,7 @@
    "convocatoria": "2024-01",
    "archivo": "pdf/calor-y-frio/examen-2024-01-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2024-01-resuelto.pdf",
-   "paginasSolucion": 7,
+   "paginasSolucion": 9,
    "nota": "La resolución está hecha a mano por un alumno: no es oficial.",
    "paginas": 2
   },
@@ -1255,7 +1255,7 @@
    "fecha": "2025-06-20",
    "archivo": "pdf/calor-y-frio/examen-2025-06-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2025-06-resuelto.pdf",
-   "paginasSolucion": 7,
+   "paginasSolucion": 9,
    "minutos": 120,
    "paginas": 3
   },
@@ -1268,7 +1268,7 @@
    "fecha": "2026-06-19",
    "archivo": "pdf/calor-y-frio/examen-2026-06-enunciado.pdf",
    "solucion": "pdf/calor-y-frio/examen-2026-06-resuelto.pdf",
-   "paginasSolucion": 6,
+   "paginasSolucion": 8,
    "minutos": 120,
    "paginas": 3
   },
