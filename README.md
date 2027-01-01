@@ -23,3 +23,7 @@ Calendario: `calendario.json`. `entregas` es una lista de `{"asignatura": "<id>"
 `calendario` y `problemaDia` en `apuntes.json` enseñan (`true`) o esconden (`false`) el calendario con su plan y el problema del día. Con el calendario apagado, el tiempo de estudio sale en el inicio. Lo que cada uno tuviera guardado no se pierde.
 
 Visitas: `index.html` carga al final el contador de GoatCounter (sitio `cbmrm`). Para quitarlo, borra esa línea.
+
+## Sin conexión
+
+`sw.js` guarda la web y cada PDF que se abre para leerlos sin internet. Con internet todo se pide a la red, así que publicar cambios no necesita nada más.

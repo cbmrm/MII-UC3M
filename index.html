@@ -109,6 +109,8 @@ svg.e{display:block;width:100%;height:100%}
 #hero .esc{aspect-ratio:8/5;max-height:280px;margin:18px max(18px,4vw) 22px;border-radius:16px;overflow:hidden;background:linear-gradient(color-mix(in oklab,var(--k),#000 12%),color-mix(in oklab,var(--k),#fff 26%));color:#fff}
 #hero .esc .d{height:80%;margin:auto;stroke-width:1.4}
 @media(min-width:700px){#hero .w{padding-bottom:30px;min-height:300px}#hero .esc{position:absolute;right:max(4vw,calc(50% - 540px));top:50%;translate:0 -50%;z-index:2;width:min(43%,480px);max-height:none;margin:0}#hero .esc .d{height:100%;width:70%}#hero h1{max-width:12ch}#hero .prof,#hero h1+p,#hero .falta{max-width:min(500px,46vw)}}
+ /* En el móvil, la cabecera va recogida para que las pestañas salgan a la primera. */
+@media(max-width:699px){#hero .w{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}#hero .w>*{flex-basis:100%}#hero .falta{flex:0 0 auto;margin-top:12px}#hero .falta>p:not([role]),#hero .falta>p.fija{display:none}#hero .falta:has(>p[role]:not(.fija):not(:empty)){flex-basis:100%}#hero .subir,#hero .todo{padding:0 12px;gap:6px;font-size:15px;min-height:44px}#hero .falta{column-gap:0}#hero .prof{margin-top:8px}#hero .prof b,#hero .prof a{font-size:15px}#hero .prof button{font-size:15px}#hero h1+p{margin-top:6px;font-size:15px}#hero .esc{width:150px;height:94px;margin:12px 18px}#hero .esc .d{height:100%}}
 #tabs{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
 #tabs .w{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:10px}
 #tabs button{flex:none;min-height:44px;padding:0 17px;font-weight:600;font-size:17px;color:var(--ink);border-radius:22px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
@@ -325,7 +327,7 @@ footer.w{padding-block:28px max(36px,env(safe-area-inset-bottom));margin-top:48p
 <main id="indice">
 <div id="inicio">
 <header id="port"><div class="w"><img id="logo" src="logo.png" alt="uc3m, Universidad Carlos III de Madrid"><h1>Apuntes del máster</h1><p class="sub1">Máster en Ingeniería Industrial</p><button id="prox" hidden></button></div><div id="esc"></div></header>
-<div class="w"><div class="herr"><input id="q" type="search" placeholder="Buscar tema o tipo de problema" aria-label="Buscar un documento, un tema o un tipo de problema" autocomplete="off"><div class="seg" id="anios" role="group" aria-label="Año"><button data-n="1">Primer año</button><button data-n="2">Segundo año</button></div></div>
+<div class="w"><p class="ej" id="seguir" hidden></p><div class="herr"><input id="q" type="search" placeholder="Buscar tema o tipo de problema" aria-label="Buscar un documento, un tema o un tipo de problema" autocomplete="off"><div class="seg" id="anios" role="group" aria-label="Año"><button data-n="1">Primer año</button><button data-n="2">Segundo año</button></div></div>
 <p class="ej" id="ej">Busca problemas por tipo: <button>torre húmeda</button> <button>pórtico traslacional</button> <button>McCabe-Thiele</button> <button>turbina Francis</button></p>
 <div id="dias"></div>
 <div id="hoy"></div>
@@ -336,7 +338,7 @@ footer.w{padding-block:28px max(36px,env(safe-area-inset-bottom));margin-top:48p
 </div>
 <div id="ficha" hidden></div>
 <div id="cal" hidden></div>
-<footer class="w">Página hecha por un alumno para compartir apuntes. No es una web oficial de la UC3M. Las notas que escribes en la calculadora, los temas que marcas, tu tiempo de estudio y las fechas que pones se guardan solo en tu navegador: nadie más los ve, y no pasan de un dispositivo a otro. Para tenerla como una app en el iPhone, ábrela en Safari y elige Compartir y Añadir a pantalla de inicio.</footer>
+<footer class="w">Página hecha por un alumno para compartir apuntes. No es una web oficial de la UC3M. Las notas que escribes en la calculadora, los temas que marcas, tu tiempo de estudio y las fechas que pones se guardan solo en tu navegador: nadie más los ve, y no pasan de un dispositivo a otro. Los PDF que abres se guardan en este dispositivo para leerlos sin conexión. Para tenerla como una app en el iPhone, ábrela en Safari y elige Compartir y Añadir a pantalla de inicio.</footer>
 </main>
 <div id="lector" hidden>
 <div id="barra" role="toolbar" aria-label="Visor de documentos">
@@ -512,11 +514,16 @@ function pintaProbs(g){
     ...g.map(([a,l])=>{const c=el('div',{className:'pbs'},el('h3',{textContent:datos.asignaturas.find(x=>x.id===a).nombre}),...l.slice(0,6).map(x=>filaProb(x[1])));
       if(l.length>6){const m=el('details',{className:'mas'},el('summary',{textContent:'Ver '+(l.length-6)+' más'}));m.ontoggle=()=>{if(m.open&&m.children.length===1)m.append(...l.slice(6).map(x=>filaProb(x[1])))};c.append(m)}
       return c}))}
+function pintaSeguir(busca){
+  const c=$('seguir'),u=lee('ultimo'),d=!busca&&u&&datos.documentos.find(x=>x.archivo===u);c.hidden=!d;if(!d)return;
+  const n=+lee('pag:'+u)||1;
+  c.replaceChildren('Seguir leyendo: ',el('a',{href:'#'+idDoc(d),textContent:d.titulo+(n>1?', página '+n:'')}));
+}
 function pintaInicio(){
   const pal=norm($('q').value).split(/\s+/).filter(Boolean),out=[];$('inicio').classList.toggle('busca',!!pal.length);
   for(const b of $('anios').children)b.setAttribute('aria-pressed',!pal.length&&+b.dataset.n===anio);
   if(document.activeElement?.type!=='date')pintaExamenes();
-  pintaHoy();pintaProb();
+  pintaHoy();pintaProb();pintaSeguir(!!pal.length);
   if(pal.length){
     const va=s=>pal.every(p=>norm(s).includes(p)),nom=new Map(datos.asignaturas.map(a=>[a.id,a.nombre]));
     const ds=datos.documentos.filter(d=>!d.resuelve&&va([d.titulo,d.tema,NOMBRE[norm(d.tipo)],nom.get(d.asignatura)].join(' '))),as=datos.asignaturas.filter(a=>va(a.nombre));
@@ -574,13 +581,13 @@ function todoZip(a){
   if(cajasZip.has(a.id))return cajasZip.get(a.id);
   const b=el('button',{className:'todo'}),m=el('p',{}),c=el('div',{className:'falta'},b,m);cajasZip.set(a.id,c);m.setAttribute('role','status');
   let ctl=null,url=null;
-  const reposo=t=>{ctl=null;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar todo';m.replaceChildren(t)};
+  const reposo=t=>{ctl=null;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar todo';m.replaceChildren(t);m.className=t.startsWith?.('Todos los')?'fija':''};
   reposo('Todos los PDF de la asignatura, ordenados por carpetas en un zip.');
   b.onclick=async()=>{
     if(ctl){ctl.abort();reposo('Descarga cancelada.');return}
     const yo=ctl=new AbortController(),sig=yo.signal,l=paraZip(a),va=l.map(()=>0),pr=el('progress',{max:1,value:0}),tx=el('span',{textContent:'Preparando '+l.length+' documentos…'});
     if(url){URL.revokeObjectURL(url);url=null}
-    b.textContent='Cancelar';m.replaceChildren(tx,pr);
+    b.textContent='Cancelar';m.className='';m.replaceChildren(tx,pr);
     try{
       const tam=await Promise.all(l.map(f=>fetch(f.url,{method:'HEAD',cache:'no-cache',signal:sig}).then(r=>+r.headers.get('content-length')||0).catch(()=>0)));if(sig.aborted)return;
       const total=tam.every(Boolean)?tam.reduce((x,y)=>x+y,0):0,hechos=[];let i=0,mal=0,red=false;
@@ -1243,6 +1250,8 @@ async function abre(d,pag,otra){
     const p=await pdfjsLib.getDocument(f).promise;
     if(yo!==turno){p.destroy();return}
     pdf=p;
+    // Para «Seguir leyendo» y para tenerlo sin conexión.
+    if(!enSim(d)){guarda('ultimo',d.archivo);navigator.serviceWorker?.ready.then(x=>x.active.postMessage({guarda:d.archivo})).catch(()=>{})}
     const v=(await p.getPage(1)).getViewport({scale:1});if(yo!==turno)return;
     base=Array.from({length:p.numPages},()=>[v.width,v.height]);
     pags.replaceChildren(...base.map((_,i)=>{const h=el('div',{className:'hoja'});h.dataset.n=i+1;return h}));
@@ -1456,6 +1465,7 @@ function ruta(){
   else{activa=null;pintaInicio();scrollTo(0,scrollIndice)}
 }
 let scrollFicha=0;addEventListener('scroll',()=>{if(!$('ficha').hidden&&$('lector').hidden&&!$('indice').hidden)scrollFicha=scrollY},{passive:true});
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
 (async()=>{
   try{
     const j=await pide('apuntes.json');
