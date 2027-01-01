@@ -205,7 +205,7 @@ for k, c, n, pe, t, tp, w in [
   ('2021-01', 'final de enero de 2021', 3, 3, 'triángulo por cálculo matricial', [MC, MT], 'momento carga horizontal'),
   ('sin-fecha', 'sin fecha', 1, 1, 'celosía con temperatura', [EXT, INT, CT], 'articulada'),
   ('sin-fecha', 'sin fecha', 2, 2, 'nudo de tres barras con temperatura', [IN, RT, DE], 'reticulada gradiente')]:
-    pon(est, f'Examen {c}, ejercicio {n}: {t}', tp, w, f'E {X}{k}-enunciado {pe} ; R {X}{k}-resuelto =Ejercicio {n}.')
+    pon(est, f'Examen {c}, ejercicio {n}: {t}', tp, w, f'E {X}{k}-enunciado {pe} ; R {X}{k}-resuelto =Ejercicio {n}:')
 
 # ---------- Calor y Frío ----------
 cal, C = 'calor-y-frio', 'calor-y-frio/'
