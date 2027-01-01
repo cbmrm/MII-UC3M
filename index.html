@@ -1223,6 +1223,29 @@ async function fuente(url,sig){
   R.requestDataRange=(a,b)=>{bajando++;trozo(u,a,b,{sig,version:p.version,corte:sinRed}).then(t=>{if(!sig.aborted)R.onDataRange(a,t.datos)},e=>{
     if(!sig.aborted&&actual){console.warn(e.message);cambios++;abre(actual,nAct,true)}}).finally(()=>bajando--)};
   return{...op,range:R,rangeChunkSize:TROZO,disableAutoFetch:true,disableStream:true}}
+// Copia para leer sin conexión. Baja poco a poco y se para mientras el visor esté cargando algo, para no frenarlo.
+const porCopiar=new Set();let copiando=false;
+async function guardaCopia(url){
+  if(!window.caches||navigator.connection?.saveData)return;
+  porCopiar.add(url);if(copiando)return;copiando=true;
+  const version=r=>(r.headers.get('etag')||r.headers.get('last-modified')||'').replace(/^W\//,'');
+  for(const u of porCopiar){
+    try{
+      const c=await caches.open('pdf-1'),clave=new URL(u,location.href).href,hay=await c.match(clave);
+      const h=await fetch(u,{method:'HEAD',cache:'no-cache'});if(!h.ok||hay&&version(hay)===version(h))continue;
+      const partes=[];let a=0,total=1,ver='';
+      while(a<total){
+        while(bajando||ocupado)await new Promise(s=>setTimeout(s,250));
+        const r=await fetch(u,{headers:{Range:'bytes='+a+'-'+(a+524287)},cache:'no-store'}),m=/\/(\d+)$/.exec(r.headers.get('content-range')||'');
+        if(r.status!==206||!m||ver&&version(r)!==ver)throw Error('No se ha podido copiar '+u);
+        ver=version(r);total=+m[1];const b=await r.blob();partes.push(b);a+=b.size;
+      }
+      await c.put(clave,new Response(new Blob(partes),{headers:{'Content-Type':'application/pdf','Content-Length':total,ETag:ver}}));
+    }catch(e){console.warn(e.message)}
+    finally{porCopiar.delete(u)}
+  }
+  copiando=false;
+}
 // El navegador puede cerrar el lector para ahorrar memoria, sobre todo en el móvil: se crea otro.
 const motorNuevo=()=>{if(!motor)return;try{motor.destroy()}catch{}motor=new pdfjsLib.PDFWorker()};
 // Lector de PDF: solo dibuja las páginas cercanas a la pantalla, para no llenar la memoria del móvil.
@@ -1251,13 +1274,14 @@ async function abre(d,pag,otra){
     if(yo!==turno){p.destroy();return}
     pdf=p;
     // Para «Seguir leyendo» y para tenerlo sin conexión.
-    if(!enSim(d)){guarda('ultimo',d.archivo);navigator.serviceWorker?.ready.then(x=>x.active.postMessage({guarda:d.archivo})).catch(()=>{})}
+    if(!enSim(d)){guarda('ultimo',d.archivo);guardaCopia(d.archivo)}
     const v=(await p.getPage(1)).getViewport({scale:1});if(yo!==turno)return;
     base=Array.from({length:p.numPages},()=>[v.width,v.height]);
     pags.replaceChildren(...base.map((_,i)=>{const h=el('div',{className:'hoja'});h.dataset.n=i+1;return h}));
     if(p.numPages>1&&L.clientWidth>=900&&lee('lado')!=='0')abreLado(true,true);
     medidas();anchoVisto=hojas.clientWidth;
-    ojo=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?dibuja(e.target):borra(e.target)},{root:hojas,rootMargin:'120% 0px'});
+    // Espera un momento antes de dibujar: al pasar deprisa no se piden las páginas que no te paras a mirar.
+    ojo=new IntersectionObserver(es=>{for(const e of es){const h=e.target;clearTimeout(h.espera);if(e.isIntersecting)h.espera=setTimeout(dibuja,120,h);else borra(h)}},{root:hojas,rootMargin:'120% 0px'});
     for(const h of pags.children)ojo.observe(h);
     irA(pag||destino||+lee('pag:'+d.archivo)||1);
     marca();hojas.focus({preventScroll:true});
@@ -1273,7 +1297,7 @@ function mide1(h,i,w){const[a,b]=dim(i);h.style.width=w+'px';h.style.height=w*b/
 function medidas(){const w=ancho();[...pags.children].forEach((h,i)=>{if(base[i])mide1(h,i,w)});
   $('pct').value=Math.round(escala()*100)+' %';$('menos').disabled=escala()<=PASOS[0]+.004;$('mas').disabled=escala()>=5-.004;
   const aPag=modo==='ancho'||modo==='auto'&&w<900;$('ajusta').classList.toggle('pagina',aPag);nombra($('ajusta'),aPag?'Ajustar a la página':'Ajustar al ancho')}
-function borra(h){h.tarea?.cancel();h.tarea=null;h.token=0;h.k='';h.tl=null;h.querySelectorAll('canvas').forEach(c=>{c.width=c.height=0});h.replaceChildren()}
+function borra(h){clearTimeout(h.espera);h.tarea?.cancel();h.tarea=null;h.token=0;h.k='';h.tl=null;h.querySelectorAll('canvas').forEach(c=>{c.width=c.height=0});h.replaceChildren()}
 let cont=0;
 async function dibuja(h){
   const k=Math.round(ancho())+'/'+giro;if(h.k===k)return;

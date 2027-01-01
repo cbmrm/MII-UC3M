@@ -8,17 +8,8 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
   try{const j=await(await c.match('apuntes.json')).json();await Promise.all(j.asignaturas.map(a=>guardaUno(c,'asignaturas/'+a.id+'.json')))}catch{}
   self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-// La página pide guardar entero cada PDF que se abre.
-self.addEventListener('message',e=>{if(e.data?.guarda)e.waitUntil(guardaPdf(new URL(e.data.guarda,self.registration.scope).href))});
-const version=r=>(r.headers.get('etag')||r.headers.get('last-modified')||'').replace(/^W\//,'');
-async function guardaPdf(url){
-  try{
-    const c=await caches.open(PDF),hay=await c.match(url);
-    if(hay){const h=await fetch(url,{method:'HEAD',cache:'no-cache'});if(!h.ok||version(h)===version(hay))return}
-    const r=await fetch(url,{cache:'no-cache'});if(r.status===200)await c.put(url,r);
-  }catch{}
-}
-// Sin conexión, el visor sigue pidiendo el PDF por trozos: se cortan de la copia guardada.
+const version=r=>(r.headers.get('etag')||r.headers.get('last-modified')||'').replace(/^W\//,'').replace(/"/g,'');
+// El visor pide el PDF por trozos: de la copia guardada se cortan cuando no hay conexión y, si es la misma versión, siempre.
 async function deCopia(req){
   const u=new URL(req.url);u.search='';
   const r=await(await caches.open(PDF)).match(u.href);if(!r)return Response.error();
@@ -31,7 +22,10 @@ async function deCopia(req){
 self.addEventListener('fetch',e=>{
   const req=e.request,u=new URL(req.url);
   if(req.method!=='GET'||u.origin!==location.origin)return;
-  if(u.pathname.endsWith('.pdf')){e.respondWith(fetch(req).catch(()=>deCopia(req)));return}
+  if(u.pathname.endsWith('.pdf')){e.respondWith((async()=>{
+    const v=u.searchParams.get('v');
+    if(v&&req.headers.get('range')){const s=new URL(u);s.search='';const g=await(await caches.open(PDF)).match(s.href);if(g&&version(g)===v)return deCopia(req)}
+    return fetch(req).catch(()=>deCopia(req))})());return}
   if(u.pathname.endsWith('.zip'))return;
   u.search='';const clave=req.mode==='navigate'?new URL('./',self.registration.scope).href:u.href;
   e.respondWith((async()=>{
