@@ -190,6 +190,23 @@ for i, t, tp in [('Examen Extraordinario 2025', 'Examen extraordinario de 2025, 
                  ('Examen Extraordinario 2021/22', 'Examen extraordinario 2021/22, ejercicio 3: pórtico matricial', [MP]), ('Examen 23/06/2017', 'Examen de junio de 2017, problema 3: tres barras a un nudo', [MP])]:
     pon(est, t, tp, '', par(E4, A4, i))
 
+# Finales completos: los ejercicios que no están ya arriba.
+X = 'ingenieria-estructural/examen-'
+for k, c, n, pe, t, tp, w in [
+  ('2024-06', 'final de junio de 2024', 1, 1, 'suspensión de Fórmula 1', [INT], 'articulada coche'),
+  ('2024-06', 'final de junio de 2024', 2, 2, 'trampolín', [IN, RT, DE], 'reticulada voladizo'),
+  ('2024-06', 'final de junio de 2024', 3, 3, 'tres barras a un nudo, matricial', [MC, MT], ''),
+  ('2023-01', 'final de enero de 2023', 1, 1, 'celosía con dos apoyos fijos', [EXT, CS, CQ, CT], 'articulada'),
+  ('2023-01', 'final de enero de 2023', 3, 3, 'tres barras a un nudo, matricial', [MP], ''),
+  ('2022-06', 'final de junio de 2022', 1, 1, 'celosía con carga repartida', [EXT, INT, CQ, CT], 'articulada'),
+  ('2022-01', 'final de enero de 2022', 1, 1, 'puente articulado', [ISO, CS, CQ], 'método de las secciones'),
+  ('2021-01', 'final de enero de 2021', 1, 1, 'celosía con cable', [EXT, CAB, CQ, CS], 'articulada tensor'),
+  ('2021-01', 'final de enero de 2021', 2, 2, 'pórtico con columna', [IN, DE], 'reticulada'),
+  ('2021-01', 'final de enero de 2021', 3, 3, 'triángulo por cálculo matricial', [MC, MT], 'momento carga horizontal'),
+  ('sin-fecha', 'sin fecha', 1, 1, 'celosía con temperatura', [EXT, INT, CT], 'articulada'),
+  ('sin-fecha', 'sin fecha', 2, 2, 'nudo de tres barras con temperatura', [IN, RT, DE], 'reticulada gradiente')]:
+    pon(est, f'Examen {c}, ejercicio {n}: {t}', tp, w, f'E {X}{k}-enunciado {pe} ; R {X}{k}-resuelto =Ejercicio {n}.')
+
 # ---------- Calor y Frío ----------
 cal, C = 'calor-y-frio', 'calor-y-frio/'
 RC, CC, RA, BC, CE, FS, FD, FC, AB, AI, NT, SE, EN, ZO, TH, AP, AE, HI, CA, VB, RE, TS = [l.split(':')[0] for l in TIPOS[cal].strip().split('\n')]

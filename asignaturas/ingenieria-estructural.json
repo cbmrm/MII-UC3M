@@ -51,30 +51,31 @@
   }
  ],
  "examen": {
-  "base": "Recuento de los 5 exámenes finales de 2017 a 2025 que hay en el material",
-  "total": 5,
+  "base": "Recuento de los 7 exámenes finales con fecha, de 2017 a 2025, que hay en el material",
+  "total": 7,
   "datos": [
    {
     "tema": "Tema 2. Estructuras articuladas",
-    "veces": 4,
-    "nota": "Siempre es el ejercicio 1, con 10 puntos: enero y junio de 2022, enero de 2023 y junio de 2025"
+    "veces": 6,
+    "nota": "Siempre es el ejercicio 1: enero de 2021, enero y junio de 2022, enero de 2023, junio de 2024 y junio de 2025"
    },
    {
     "tema": "Tema 3. Estructuras reticuladas",
-    "veces": 4,
-    "nota": "Siempre es el ejercicio 2, con 10 puntos: enero y junio de 2022, enero de 2023 y junio de 2025. En enero de 2022, 3 de los 10 puntos son de un arco"
+    "veces": 6,
+    "nota": "Siempre es el ejercicio 2: enero de 2021, enero y junio de 2022, enero de 2023, junio de 2024 y junio de 2025. En enero de 2022, 3 de los 10 puntos son de un arco"
    },
    {
     "tema": "Tema 4. Cálculo matricial",
-    "veces": 4,
-    "nota": "Siempre es el ejercicio 3: enero y junio de 2022 y junio de 2025, con 10 puntos, y junio de 2017, sin puntuación en el enunciado"
+    "veces": 7,
+    "nota": "Siempre es el ejercicio 3: enero de 2021, enero y junio de 2022, enero de 2023, junio de 2024 y junio de 2025. También es el problema 3 de junio de 2017"
    }
   ],
   "avisos": [
-   "Solo están completos los de enero de 2022, junio de 2022 y junio de 2025: un ejercicio de articuladas, uno de reticuladas y uno de matricial en cada uno.",
-   "Del 19 de enero de 2023 faltan páginas: solo están los ejercicios 1 y 2. Del 23 de junio de 2017 solo está el problema 3. Los temas pueden salir más veces de lo que indica el recuento.",
-   "No hay exámenes de 2018 a 2021 ni de 2024.",
-   "Los temas 0 y 1 no tienen ejercicio propio en estos finales. El grado de hiperestatismo se pregunta como apartado en junio de 2022 (0,5 puntos), enero de 2023 (1 punto) y junio de 2025 (1,5 puntos, junto con la explicación del procedimiento).",
+   "Están completos seis finales, en la pestaña Exámenes. Los seis tienen un ejercicio de articuladas, uno de reticuladas y uno de matricial.",
+   "Del 23 de junio de 2017 solo está el problema 3.",
+   "No hay exámenes de 2018 a 2020, y falta alguna convocatoria de los demás años.",
+   "Hay otros dos ejercicios de examen sin fecha, uno de articuladas y otro de reticuladas. No entran en el recuento.",
+   "Los temas 0 y 1 no tienen ejercicio propio en estos finales. El grado de hiperestatismo se pregunta como apartado en los seis completos menos en el de enero de 2022.",
    "El parcial del 21 de octubre de 2026 (turno de tarde) no entra en el recuento: es un pórtico del tema 1, con 10 puntos.",
    "Asignar cada ejercicio a un tema es una deducción a partir del enunciado.",
    "Los enunciados vienen de copias de Wuolah, no de la universidad."
@@ -118,7 +119,7 @@
   "pasos": [
    {
     "titulo": "Mira cómo es el examen",
-    "texto": "Los tres finales completos que tenemos llevan un ejercicio de articuladas, uno de reticuladas y uno de matricial, con 10 puntos cada uno. No dejes ninguno sin estudiar.",
+    "texto": "Los seis finales completos que tenemos llevan un ejercicio de articuladas, uno de reticuladas y uno de matricial. No dejes ninguno sin estudiar.",
     "docs": [
      {
       "archivo": "pdf/ingenieria-estructural/hoja-rapida.pdf",
@@ -233,7 +234,7 @@
    },
    {
     "titulo": "Repaso final",
-    "texto": "Lee los errores típicos y haz seguidos los tres ejercicios de un mismo examen, sin mirar. El de junio de 2025 está en las tres guías.",
+    "texto": "Lee los errores típicos y haz seguido un final completo, sin mirar. Tienes seis, resueltos, en la pestaña Exámenes.",
     "docs": [
      {
       "archivo": "pdf/ingenieria-estructural/errores-tipicos.pdf",
@@ -241,19 +242,19 @@
       "pagina": 1
      },
      {
-      "archivo": "pdf/ingenieria-estructural/tema2-enunciados.pdf",
-      "texto": "Junio de 2025, ejercicio 1",
-      "pagina": 19
+      "archivo": "pdf/ingenieria-estructural/examen-2025-06-enunciado.pdf",
+      "texto": "Junio de 2025, examen",
+      "pagina": 1
      },
      {
-      "archivo": "pdf/ingenieria-estructural/tema3-enunciados.pdf",
-      "texto": "Junio de 2025, ejercicio 2",
-      "pagina": 22
+      "archivo": "pdf/ingenieria-estructural/examen-2024-06-enunciado.pdf",
+      "texto": "Junio de 2024, examen",
+      "pagina": 1
      },
      {
-      "archivo": "pdf/ingenieria-estructural/tema4-enunciados.pdf",
-      "texto": "Junio de 2025, ejercicio 3",
-      "pagina": 16
+      "archivo": "pdf/ingenieria-estructural/examen-2023-01-enunciado.pdf",
+      "texto": "Enero de 2023, examen",
+      "pagina": 1
      }
     ]
    }

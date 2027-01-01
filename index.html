@@ -1103,8 +1103,8 @@ function vExamenes(a,ds){
   if(sirven.length)out.push(caja);
   const x=info.get(a.id)||{},orden=[...(x.temas||[]).map(t=>t.nombre)],gr=new Map();
   for(const d of [...todos].sort((p,q)=>String(q.convocatoria).localeCompare(String(p.convocatoria)))){const t=d.tema||'Otros';gr.has(t)?gr.get(t).push(d):gr.set(t,[d])}
-  out.push(el('h3',{className:'sub',textContent:'Todos los exámenes'}),par('Están agrupados por el tema principal, según nuestra lectura del enunciado: casi todos mezclan varios. Las soluciones están como venían en el material y no podemos asegurar que sean todas oficiales.'));
-  for(const [t,l] of [...gr].sort((p,q)=>orden.indexOf(p[0])-orden.indexOf(q[0])))out.push(el('section',{className:'par'},el('h3',{textContent:t}),...l.map(d=>{
+  const solos=gr.size===1&&gr.has('Otros');out.push(el('h3',{className:'sub',textContent:'Todos los exámenes'}),par(solos?'Van del más reciente al más antiguo. Las resoluciones no son oficiales.':'Están agrupados por el tema principal, según nuestra lectura del enunciado: casi todos mezclan varios. Las soluciones están como venían en el material y no podemos asegurar que sean todas oficiales.'));
+  for(const [t,l] of [...gr].sort((p,q)=>orden.indexOf(p[0])-orden.indexOf(q[0])))out.push(el('section',{className:'par'},el('h3',{textContent:solos?'Exámenes completos':t}),...l.map(d=>{
     const c=el('div',{className:'docs'},fila(d));if(d.nota)c.append(par(d.nota));
     if(simHechos[d.archivo])c.append(par('Hecho en '+enMin(simHechos[d.archivo])+'.'));
     if(d.solucion&&docDe(d.solucion)&&!enSim(d)){const b=bt('Enseñar la solución',()=>verSol(d,b));c.append(b)}
