@@ -910,6 +910,16 @@
   },
   {
    "asignatura": "ingenieria-estructural",
+   "titulo": "Los 7 exámenes resueltos, en un solo PDF",
+   "tipo": "examen",
+   "convocatoria": "todos",
+   "fecha": "2027-01-01",
+   "archivo": "pdf/ingenieria-estructural/examenes-resueltos.pdf",
+   "paginas": 67,
+   "nota": "Con índice. Cada uno está también por separado, debajo. Resolución hecha con IA y comprobada con un segundo cálculo. No es oficial."
+  },
+  {
+   "asignatura": "ingenieria-estructural",
    "titulo": "Final: junio de 2025",
    "tipo": "examen",
    "convocatoria": "2025-06",
