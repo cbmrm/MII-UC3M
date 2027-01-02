@@ -1197,7 +1197,8 @@ async function trozo(url,a,b,{sig,version,veces=1e9,corte,llega}){
       if(r.status===404)throw Object.assign(Error('No encuentro el archivo.'),{fin:true});
       if(r.status===416)throw Object.assign(Error('El archivo ha cambiado.'),{cambia:true});
       if(!r.ok)throw Error('El servidor ha respondido '+r.status+'.');
-      const m=/\/(\d+)$/.exec(r.headers.get('content-range')||''),entero=r.status===200,ve=(r.headers.get('etag')||r.headers.get('last-modified')||'').replace(/^W\//,'');
+      // La versión es el tamaño: el servidor da etiquetas distintas a copias iguales del mismo archivo, y eso reabría el documento a media lectura.
+      const m=/\/(\d+)$/.exec(r.headers.get('content-range')||''),entero=r.status===200,ve=m?m[1]:'';
       if(v&&ve&&v!==ve)throw Object.assign(Error('El archivo ha cambiado.'),{cambia:true});v=ve||v;
       if(entero){partes=[];n=0;total=+r.headers.get('content-length')||0}else total=m?+m[1]:0;
       const l=r.body.getReader();for(;;){const{done,value}=await l.read();if(done)break;vivo();partes.push(value);n+=value.length;fallos=0;llega?.(n,total)}
@@ -1210,7 +1211,8 @@ async function trozo(url,a,b,{sig,version,veces=1e9,corte,llega}){
     }finally{clearTimeout(t);sig.removeEventListener('abort',para)}
     await descansa(Math.min(8000,400*2**fallos),sig)}
 }
-let bajando=0,cambios=0,reinicios=0;
+let bajando=0,cambios=0,reinicios=0,latido=0;
+document.addEventListener('visibilitychange',()=>latido=Date.now());
 const sinRed=si=>{$('sinred').hidden=!si};
 // Prepara el PDF para el lector: el primer trozo y, después, solo los de las páginas que se miran.
 async function fuente(url,sig){
@@ -1218,9 +1220,9 @@ async function fuente(url,sig){
   // Si la versión cambia una y otra vez, se baja entero, que siempre es de una sola pieza.
   if(cambios>2){const t=await trozo(url,0,0,{sig,veces:4});return{...op,data:t.datos}}
   const p=await trozo(url,0,TROZO,{sig,veces:4});if(p.todo||p.total<=TROZO)return{...op,data:p.todo||p.datos};
-  const u=p.version?url+'?v='+encodeURIComponent(p.version.replace(/"/g,'')):url;
+  const u=p.version?url+'?v='+p.version:url;
   const R=new pdfjsLib.PDFDataRangeTransport(p.total,p.datos);R.abort=()=>{};
-  R.requestDataRange=(a,b)=>{bajando++;trozo(u,a,b,{sig,version:p.version,corte:sinRed}).then(t=>{if(!sig.aborted)R.onDataRange(a,t.datos)},e=>{
+  R.requestDataRange=(a,b)=>{bajando++;trozo(u,a,b,{sig,version:p.version,corte:sinRed}).then(t=>{latido=Date.now();if(!sig.aborted)R.onDataRange(a,t.datos)},e=>{
     if(!sig.aborted&&actual){console.warn(e.message);cambios++;abre(actual,nAct,true)}}).finally(()=>bajando--)};
   return{...op,range:R,rangeChunkSize:TROZO,disableAutoFetch:true,disableStream:true}}
 // Copia para leer sin conexión. Baja poco a poco y se para mientras el visor esté cargando algo, para no frenarlo.
@@ -1228,19 +1230,19 @@ const porCopiar=new Set();let copiando=false;
 async function guardaCopia(url){
   if(!window.caches||navigator.connection?.saveData)return;
   porCopiar.add(url);if(copiando)return;copiando=true;
-  const version=r=>(r.headers.get('etag')||r.headers.get('last-modified')||'').replace(/^W\//,'');
+  const tam=r=>/\/(\d+)$/.exec(r.headers.get('content-range')||'')?.[1];
   for(const u of porCopiar){
     try{
       const c=await caches.open('pdf-1'),clave=new URL(u,location.href).href,hay=await c.match(clave);
-      const h=await fetch(u,{method:'HEAD',cache:'no-cache'});if(!h.ok||hay&&version(hay)===version(h))continue;
+      if(hay&&tam(await fetch(u,{headers:{Range:'bytes=0-0'},cache:'no-store'}))===hay.headers.get('content-length'))continue;
       const partes=[];let a=0,total=1,ver='';
       while(a<total){
         while(bajando||ocupado)await new Promise(s=>setTimeout(s,250));
         const r=await fetch(u,{headers:{Range:'bytes='+a+'-'+(a+524287)},cache:'no-store'}),m=/\/(\d+)$/.exec(r.headers.get('content-range')||'');
-        if(r.status!==206||!m||ver&&version(r)!==ver)throw Error('No se ha podido copiar '+u);
-        ver=version(r);total=+m[1];const b=await r.blob();partes.push(b);a+=b.size;
+        if(r.status!==206||!m||ver&&m[1]!==ver)throw Error('No se ha podido copiar '+u);
+        ver=m[1];total=+ver;const b=await r.blob();partes.push(b);a+=b.size;
       }
-      await c.put(clave,new Response(new Blob(partes),{headers:{'Content-Type':'application/pdf','Content-Length':total,ETag:ver}}));
+      await c.put(clave,new Response(new Blob(partes),{headers:{'Content-Type':'application/pdf','Content-Length':total}}));
     }catch(e){console.warn(e.message)}
     finally{porCopiar.delete(u)}
   }
@@ -1281,7 +1283,7 @@ async function abre(d,pag,otra){
     if(p.numPages>1&&L.clientWidth>=900&&lee('lado')!=='0')abreLado(true,true);
     medidas();anchoVisto=hojas.clientWidth;
     // Espera un momento antes de dibujar: al pasar deprisa no se piden las páginas que no te paras a mirar.
-    ojo=new IntersectionObserver(es=>{for(const e of es){const h=e.target;clearTimeout(h.espera);if(e.isIntersecting)h.espera=setTimeout(dibuja,120,h);else borra(h)}},{root:hojas,rootMargin:'120% 0px'});
+    ojo=new IntersectionObserver(es=>{for(const e of es){const h=e.target;clearTimeout(h.espera);if(e.isIntersecting)h.espera=setTimeout(pideDibujo,120,h);else borra(h)}},{root:hojas,rootMargin:'120% 0px'});
     for(const h of pags.children)ojo.observe(h);
     irA(pag||destino||+lee('pag:'+d.archivo)||1);
     marca();hojas.focus({preventScroll:true});
@@ -1297,13 +1299,20 @@ function mide1(h,i,w){const[a,b]=dim(i);h.style.width=w+'px';h.style.height=w*b/
 function medidas(){const w=ancho();[...pags.children].forEach((h,i)=>{if(base[i])mide1(h,i,w)});
   $('pct').value=Math.round(escala()*100)+' %';$('menos').disabled=escala()<=PASOS[0]+.004;$('mas').disabled=escala()>=5-.004;
   const aPag=modo==='ancho'||modo==='auto'&&w<900;$('ajusta').classList.toggle('pagina',aPag);nombra($('ajusta'),aPag?'Ajustar a la página':'Ajustar al ancho')}
-function borra(h){clearTimeout(h.espera);h.tarea?.cancel();h.tarea=null;h.token=0;h.k='';h.tl=null;h.querySelectorAll('canvas').forEach(c=>{c.width=c.height=0});h.replaceChildren()}
+function borra(h){clearTimeout(h.espera);h.tarea?.cancel();h.tarea=null;h.token=0;h.k='';h.hecho='';h.tl=null;h.querySelectorAll('canvas').forEach(c=>{c.width=c.height=0});h.replaceChildren()}
 let cont=0;
+// Primero las páginas que se ven; las de alrededor esperan a que estén, para no repartir la descarga.
+const seVe=h=>h.offsetTop<hojas.scrollTop+hojas.clientHeight&&h.offsetTop+h.offsetHeight>hojas.scrollTop;
+function pideDibujo(h){
+  const k=Math.round(ancho())+'/'+giro;
+  if(!seVe(h)&&[...pags.children].some(x=>x!==h&&seVe(x)&&x.hecho!==k)){h.espera=setTimeout(pideDibujo,150,h);return}
+  dibuja(h);
+}
 async function dibuja(h){
   const k=Math.round(ancho())+'/'+giro;if(h.k===k)return;
   h.tarea?.cancel();h.tarea=null;const t=h.token=++cont,yo=turno,i=h.dataset.n-1,vale=()=>yo===turno&&h.token===t;h.k=k;ocupado++;let listo=false;
   // Si pasa mucho tiempo sin dibujarse y no se está bajando nada, el lector se ha parado: se abre otra vez por la misma página.
-  const vigila=()=>setTimeout(()=>{if(listo||!vale())return;if(bajando||document.hidden||reinicios>1)return vigila();reinicios++;motorNuevo();abre(actual,nAct,true)},12000);vigila();
+  const vigila=()=>setTimeout(()=>{if(listo||!vale())return;if(bajando||document.hidden||reinicios>1||Date.now()-latido<12000)return vigila();reinicios++;motorNuevo();abre(actual,nAct,true)},12000);vigila();
   try{
     const pg=await pdf.getPage(i+1);if(!vale())return;
     const v=pg.getViewport({scale:1}),r=(pg.rotate+giro)%360;
@@ -1315,10 +1324,10 @@ async function dibuja(h){
     if(!viejo)h.prepend(c);
     h.tarea=pg.render({canvasContext:c.getContext('2d'),viewport:vp});await h.tarea.promise;if(!vale())return;
     if(viejo){viejo.replaceWith(c);viejo.width=viejo.height=0}
-    h.dataset.ok=1;deCanvas(i,c);
+    h.dataset.ok=1;h.hecho=k;latido=Date.now();deCanvas(i,c);
     if(h.tl?.giro!==giro)await capa(h,pg,pg.getViewport({scale:e,rotation:r}),vale);
     pg.cleanup();
-  }catch(e){if(e?.name!=='RenderingCancelledException'&&vale()){console.error(e);h.k='';h.replaceChildren(el('button',{textContent:'No se ha cargado esta página. Repetir',onclick:()=>abre(actual,+h.dataset.n)}))}}
+  }catch(e){if(e?.name!=='RenderingCancelledException'&&vale()){console.error(e);h.hecho=k;h.k='';h.replaceChildren(el('button',{textContent:'No se ha cargado esta página. Repetir',onclick:()=>abre(actual,+h.dataset.n)}))}}
   finally{listo=true;if(yo===turno)ocupado--}
 }
 // Encima de cada página: su texto, transparente, para poder seleccionarlo, y sus enlaces.

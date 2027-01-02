@@ -27,3 +27,7 @@ Visitas: `index.html` carga al final el contador de GoatCounter (sitio `cbmrm`).
 ## Sin conexión
 
 `sw.js` guarda la web y cada PDF que se abre para leerlos sin internet. Con internet todo se pide a la red, así que publicar cambios no necesita nada más.
+
+## PDF que tardan en abrir
+
+Después de añadir o rehacer un PDF grande: `python3 herramientas/optimizar.py pdf/asignatura/archivo.pdf`. Lo reordena por dentro sin cambiar el contenido, para que el visor lo abra pidiendo pocos trozos.

@@ -8,7 +8,8 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
   try{const j=await(await c.match('apuntes.json')).json();await Promise.all(j.asignaturas.map(a=>guardaUno(c,'asignaturas/'+a.id+'.json')))}catch{}
   self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-const version=r=>(r.headers.get('etag')||r.headers.get('last-modified')||'').replace(/^W\//,'').replace(/"/g,'');
+// La versión de un PDF es su tamaño (ver index.html).
+const version=r=>r.headers.get('content-length');
 // El visor pide el PDF por trozos: de la copia guardada se cortan cuando no hay conexión y, si es la misma versión, siempre.
 async function deCopia(req){
   const u=new URL(req.url);u.search='';
