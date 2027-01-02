@@ -171,6 +171,15 @@
   },
   {
    "asignatura": "calor-y-frio",
+   "titulo": "Formulario completo, de lo más a lo menos usado",
+   "tipo": "resumen",
+   "fecha": "2027-01-02",
+   "paginas": 8,
+   "archivo": "pdf/calor-y-frio/formulario.pdf",
+   "nota": "Cada fórmula una vez, con los exámenes en que sale y cómo leer las gráficas."
+  },
+  {
+   "asignatura": "calor-y-frio",
    "titulo": "Hoja rápida: fórmulas y pasos",
    "tipo": "resumen",
    "fecha": "2026-12-25",

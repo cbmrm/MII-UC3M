@@ -212,7 +212,7 @@ cal, C = 'calor-y-frio', 'calor-y-frio/'
 RC, CC, RA, BC, CE, FS, FD, FC, AB, AI, NT, SE, EN, ZO, TH, AP, AE, HI, CA, VB, RE, TS = [l.split(':')[0] for l in TIPOS[cal].strip().split('\n')]
 def ex(fecha, pe=1, pr=1): return f'E {C}examen-{fecha}-enunciado {pe} ; R {C}examen-{fecha}-resuelto {pr}'
 def expl(doc, i): return f' ; R {C}{doc}-problemas ={i}'
-pon(cal, 'Formulario de calderas, intercambiadores, frío y torres', [RC, AI, NT, FS, TH], 'fórmulas', f'M {C}calderas-problemas 1')
+pon(cal, 'Formulario de calderas, intercambiadores, frío y torres', [RC, AI, NT, FS, TH], 'fórmulas', f'M {C}formulario 1')
 pon(cal, 'Cómo dibujar el diagrama p-h', [FS, FD, FC], 'presión entalpía', f'M {C}frio-problemas 7')
 pon(cal, 'Cómo usar el diagrama psicrométrico', [TH, AE, HI], '', f'M {C}torres-problemas 8')
 for t, tp, w, d in [
